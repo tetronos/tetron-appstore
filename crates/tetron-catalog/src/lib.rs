@@ -493,7 +493,7 @@ pub fn listed_by(app: &CatalogApp) -> Vec<&'static str> {
 
 /// Terminal web browsers that open a URL given as their argument, in the
 /// order the Store tries them for a releases page (WMCAT-006).
-pub const WEB_BROWSERS: [&str; 5] = ["tetron-browser", "w3m", "lynx", "links", "elinks"];
+pub const WEB_BROWSERS: [&str; 6] = ["tetron-browser", "tetron-ladybird", "w3m", "lynx", "links", "elinks"];
 
 /// The releases page of an app with prebuilt binaries (WMCAT-006):
 /// `https://github.com/<owner>/<repo>/releases/latest`, built only from a
@@ -677,11 +677,11 @@ mod tests {
     use super::*;
 
     /// ASCAT-031: the TetronOS suite apps, the metapackages' dpkg check and
-    /// TetronOS-only flag, and tetron-browser listed in Web too.
+    /// TetronOS-only flag, and tetron-browser and tetron-ladybird listed in Web too.
     #[test]
     fn tetronos_suite_fields() {
         let by = |n: &str| catalog().iter().find(|a| a.name == n).unwrap_or_else(|| panic!("{n} in the catalog"));
-        for n in ["casttui", "tetron", "tetron-tui", "tetron-bmctui", "tetron-appstore", "tetron-browser", "tetron-stt"] {
+        for n in ["casttui", "tetron", "tetron-tui", "tetron-bmctui", "tetron-appstore", "tetron-browser", "tetron-ladybird", "tetron-stt"] {
             let a = by(n);
             assert_eq!(a.category, TETRONOS_CATEGORY, "{n}");
             assert!(a.launchable() && a.only_on.is_empty(), "{n}");
@@ -694,6 +694,8 @@ mod tests {
         }
         let b = by("tetron-browser");
         assert!(b.in_category("TetronOS") && b.in_category("Web") && !b.in_category("Games"));
+        let l = by("tetron-ladybird");
+        assert!(l.in_category("TetronOS") && l.in_category("Web"));
         assert_eq!(by("tetron").deb_check(), None);
     }
 

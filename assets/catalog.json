@@ -29246,6 +29246,32 @@
    ]
   },
   {
+   "id": "tetron-ladybird",
+   "name": "tetron-ladybird",
+   "bin": "tetron-ladybird",
+   "category": "TetronOS",
+   "also_in": [
+    "Web"
+   ],
+   "description": "Web browser for the terminal built on the Ladybird engine: page text as real text, mouse first, tabs and bookmarks (TetronOS package tetron-ladybird; early)",
+   "homepage": "https://github.com/tetronos/tetron-ladybird",
+   "recipe": {
+    "install": "if command -v apt-get >/dev/null 2>&1; then $S curl -fsSLo /usr/share/keyrings/tetronos-archive-keyring.gpg https://tetronos.github.io/apt/tetronos-archive-keyring.gpg && $S curl -fsSLo /etc/apt/sources.list.d/tetronos.sources https://tetronos.github.io/apt/tetronos.sources && $S apt-get update && $S apt-get install -y tetron-ladybird; else { command -v unzip >/dev/null 2>&1 || { echo 'Installing unzip, which tetron-ladybird needs'; if command -v dnf >/dev/null 2>&1; then $S dnf install -y unzip; elif command -v pacman >/dev/null 2>&1; then $S pacman -S --needed --noconfirm unzip; elif command -v zypper >/dev/null 2>&1; then $S zypper -n install unzip; elif command -v apk >/dev/null 2>&1; then $S apk add unzip; fi; command -v unzip >/dev/null 2>&1 || { echo 'unzip could not be installed; install it and try again'; false; }; }; } && { [ \"$(uname -m)\" = x86_64 ] || { echo 'tetron-ladybird has no build for this CPU yet'; false; }; } && { f=tetron-ladybird.linux-amd64.zip; u=https://github.com/tetronos/tetron-ladybird/releases/latest/download; d=$(mktemp -d) && cd \"$d\" && curl -fsSLO $u/$f && curl -fsSLO $u/$f.sha256 && sha256sum -c $f.sha256 && mkdir -p ~/.local/bin && mkdir -p ~/.local/share/tetron-ladybird && unzip -oq $f -d ~/.local/share/tetron-ladybird && b=$(find ~/.local/share/tetron-ladybird -path '*/bin/tetron-ladybird' -type f | head -1) && ln -sf \"$b\" ~/.local/bin/tetron-ladybird && cd / && rm -rf \"$d\"; }; fi",
+    "method": "binary",
+    "verified": true,
+    "os": [
+     "linux"
+    ]
+   },
+   "pkg": {
+    "apt": "tetron-ladybird"
+   },
+   "tier": "optional",
+   "sources": [
+    "tetron"
+   ]
+  },
+  {
    "id": "tetron-stt",
    "name": "tetron-stt",
    "bin": "tetron-stt",

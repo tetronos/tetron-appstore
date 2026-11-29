@@ -9,7 +9,7 @@ use std::process::Command;
 use tetron_catalog::CatalogApp;
 
 /// Terminal web browsers that open a URL given as their argument, first wins.
-pub const WEB_BROWSERS: [&str; 5] = tetron_catalog::WEB_BROWSERS;
+pub const WEB_BROWSERS: [&str; 6] = tetron_catalog::WEB_BROWSERS;
 
 /// Whether this Store runs inside a tetron-wm window.
 pub fn in_tetron_wm() -> bool {
