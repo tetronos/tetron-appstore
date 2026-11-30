@@ -1,0 +1,17 @@
+id = "tetronos-sound"
+name = "tetronos-sound"
+bin = "tetronos-sound"
+check = "deb:tetronos-sound"
+category = "TetronOS"
+only_on = "tetronos"
+description = "TetronOS sound support: PipeWire, the volume control and sound card firmware; tetron-wm's volume popover offers it when sound is missing"
+homepage = "https://github.com/tetronos/tetron-os"
+
+[install.pkg]
+apt = "tetronos-sound"
+dnf = ""
+pacman = ""
+brew = ""
+
+[source]
+lists = ["tetron"]

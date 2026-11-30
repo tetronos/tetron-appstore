@@ -687,7 +687,7 @@ mod tests {
             assert!(a.launchable() && a.only_on.is_empty(), "{n}");
             assert!(a.recipe.as_ref().is_some_and(|r| r.verified), "{n} installs off TetronOS");
         }
-        for n in ["tetronos-firmware", "tetronos-desktop"] {
+        for n in ["tetronos-firmware", "tetronos-sound", "tetronos-desktop"] {
             let a = by(n);
             assert_eq!((a.deb_check(), a.only_on.as_str()), (Some(n), "tetronos"));
             assert!(!a.launchable());

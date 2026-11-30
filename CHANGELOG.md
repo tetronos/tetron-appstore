@@ -5,6 +5,7 @@ All notable changes to tetron-appstore. The version follows the tetron core mino
 ## [Unreleased]
 
 ### Added
+- tetronos-sound (PipeWire, the volume control and sound card firmware) in the TetronOS category, TetronOS only, checked by its Debian package. tetron-wm's volume popover opens it from "Install sound support" when sound is missing.
 - tetron-ladybird (terminal web browser on the Ladybird engine) in the TetronOS category, also in Web. It installs with apt from the tetronos repository; on other Linux from its latest release zip into `~/.local/share/tetron-ladybird`, linked from `~/.local/bin`. The Store opens releases pages in it when tetron-browser is not installed (after tetron-browser, before w3m).
 - tetron-bmctui (terminal UI for server BMCs) in the TetronOS category. It installs with apt from the tetronos repository; on other Linux from its latest release into `~/.local/bin`, installing ipmitool first if it is missing.
 

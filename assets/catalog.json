@@ -29352,6 +29352,23 @@
    ]
   },
   {
+   "id": "tetronos-sound",
+   "name": "tetronos-sound",
+   "bin": "tetronos-sound",
+   "category": "TetronOS",
+   "only_on": "tetronos",
+   "check": "deb:tetronos-sound",
+   "description": "TetronOS sound support: PipeWire, the volume control and sound card firmware; tetron-wm's volume popover offers it when sound is missing",
+   "homepage": "https://github.com/tetronos/tetron-os",
+   "pkg": {
+    "apt": "tetronos-sound"
+   },
+   "tier": "optional",
+   "sources": [
+    "tetron"
+   ]
+  },
+  {
    "id": "ali",
    "name": "ali",
    "bin": "ali",
