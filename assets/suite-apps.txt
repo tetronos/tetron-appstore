@@ -22,7 +22,7 @@ essentials:apps:htop:htop:htop:htop:htop
 essentials:apps:sshfs:sshfs:fuse-sshfs:sshfs:
 essentials:apps:mc:mc:mc:mc:midnight-commander
 essentials:apps:vim:vim:vim-enhanced:vim:vim
-essentials:apps:tetron-browser:tetron-browser:::
+essentials:apps:tetron-ladybird:tetron-ladybird:::
 essentials:apps:tetron-appstore:tetron-appstore:::
 essentials:apps:fbi:fbi:fbida:fbida:
 essentials:services:wpctl:wireplumber:wireplumber:wireplumber:

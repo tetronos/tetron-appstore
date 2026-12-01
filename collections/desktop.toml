@@ -23,7 +23,7 @@ apps = [
   "sshfs",
   "mc",
   "vim",
-  "tetron-browser",
+  "tetron-ladybird",
   "tetron-appstore",
   "fbi",
   "wireplumber",
