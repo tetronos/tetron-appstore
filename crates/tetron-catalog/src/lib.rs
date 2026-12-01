@@ -493,7 +493,7 @@ pub fn listed_by(app: &CatalogApp) -> Vec<&'static str> {
 
 /// Terminal web browsers that open a URL given as their argument, in the
 /// order the Store tries them for a releases page (WMCAT-006).
-pub const WEB_BROWSERS: [&str; 6] = ["tetron-browser", "tetron-ladybird", "w3m", "lynx", "links", "elinks"];
+pub const WEB_BROWSERS: [&str; 6] = ["tetron-ladybird", "tetron-browser", "w3m", "lynx", "links", "elinks"];
 
 /// The releases page of an app with prebuilt binaries (WMCAT-006):
 /// `https://github.com/<owner>/<repo>/releases/latest`, built only from a

@@ -37,7 +37,10 @@ MERGED = {"claude-code": "Claude Code", "gemini-cli": "Gemini CLI"}
 # listed in Web) and gained an install recipe for systems without TetronOS.
 SUITE_NEW = {"casttui", "tetron", "tetron-bmctui", "tetron-ladybird", "tetron-tui", "tetron-stt", "tetron-appstore", "tetronos-firmware", "tetronos-sound",
              "tetronos-desktop"}
-SUITE_MOVED = {"tetron-browser": ("category", "also_in", "recipe")}
+# The desktop collection's web browser is tetron-ladybird (USER, 2026-11-30):
+# tetron-browser left the collection (no set, tier optional).
+SUITE_MOVED = {"tetron-browser": ("category", "also_in", "recipe", "set", "tier", "collection")}
+DESKTOP_BROWSER = ("essentials:apps:tetron-browser:tetron-browser:::", "essentials:apps:tetron-ladybird:tetron-ladybird:::")
 
 
 def before():
@@ -98,7 +101,8 @@ class MigrationKeepsTheCatalog(unittest.TestCase):
         self.assertEqual([x for x in sorted(TIER_FROM_COLLECTION) if old[x]["tier"] == new[x]["tier"]], [])
 
     def test_same_suite_lines_per_size(self):
-        self.assertEqual(suite_by_size(self.old["suite_apps"]), suite_by_size(self.new["suite_apps"]))
+        old = self.old["suite_apps"].replace(*DESKTOP_BROWSER)
+        self.assertEqual(suite_by_size(old), suite_by_size(self.new["suite_apps"]))
 
     def test_schema_unchanged(self):
         self.assertEqual(self.old["schema"], self.new["schema"])
