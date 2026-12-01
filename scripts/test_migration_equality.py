@@ -37,7 +37,7 @@ MERGED = {"claude-code": "Claude Code", "gemini-cli": "Gemini CLI"}
 # listed in Web) and gained an install recipe for systems without TetronOS.
 SUITE_NEW = {"casttui", "tetron", "tetron-bmctui", "tetron-ladybird", "tetron-tui", "tetron-stt", "tetron-appstore", "tetronos-firmware", "tetronos-sound",
              "tetronos-desktop"}
-# The desktop collection's web browser is tetron-ladybird (USER, 2026-11-30):
+# The desktop collection's web browser is tetron-ladybird:
 # tetron-browser left the collection (no set, tier optional).
 SUITE_MOVED = {"tetron-browser": ("category", "also_in", "recipe", "set", "tier", "collection")}
 DESKTOP_BROWSER = ("essentials:apps:tetron-browser:tetron-browser:::", "essentials:apps:tetron-ladybird:tetron-ladybird:::")
