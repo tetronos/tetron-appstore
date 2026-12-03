@@ -1,6 +1,6 @@
 # tetron-appstore
 
-A store for terminal apps: browse, search, install and launch 1,300+ TUIs and command line tools from one catalog, in any terminal. Inside tetron-wm (https://github.com/tetronos/tetron-wm) it opens installs and apps in tetron-wm windows; on its own it runs them in place.
+A store for terminal apps: browse, search, install and launch over a thousand TUIs and command line tools from one catalog, in any terminal. Inside tetron-wm (https://github.com/tetronos/tetron-wm) it opens installs and apps in tetron-wm windows; on its own it runs them in place.
 
 Status: early. It works on its own and inside tetron-wm, where it opens installs and apps in tetron-wm windows, follows the tetron-wm theme and shares its catalog. tetron-wm still has its own built-in Store; it will open this app instead, and the catalog sources will move here.
 
