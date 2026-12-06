@@ -2,6 +2,11 @@
 
 All notable changes to tetron-appstore. The version follows the tetron core minor (0.15.x).
 
+## [0.15.4] — 2026-12-06
+
+### Changed
+- The Web entry "Start Page" is now "Web Browser" (same id and script): it opens the best browser installed, tetron-ladybird else w3m. tetron-browser is no longer in its order (deprecated, old Chromium).
+
 ## [0.15.3] — 2026-11-30
 
 ### Changed

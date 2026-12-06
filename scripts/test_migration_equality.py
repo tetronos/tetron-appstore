@@ -40,6 +40,8 @@ SUITE_NEW = {"casttui", "tetron", "tetron-bmctui", "tetron-ladybird", "tetron-tu
 # The desktop collection's web browser is tetron-ladybird:
 # tetron-browser left the collection (no set, tier optional).
 SUITE_MOVED = {"tetron-browser": ("category", "also_in", "recipe", "set", "tier", "collection")}
+# The Web entry "Start Page" is "Web Browser" (new name, description and tip).
+RENAMED = {"Web Browser": "Start Page"}
 DESKTOP_BROWSER = ("essentials:apps:tetron-browser:tetron-browser:::", "essentials:apps:tetron-ladybird:tetron-ladybird:::")
 
 
@@ -64,7 +66,8 @@ class MigrationKeepsTheCatalog(unittest.TestCase):
         cls.new = json.loads(build_catalog.build()["assets/catalog.json"])
 
     def test_same_apps(self):
-        old = [a["name"] for a in self.old["apps"] if a["name"] not in MERGED]
+        was = {v: k for k, v in RENAMED.items()}
+        old = [was.get(a["name"], a["name"]) for a in self.old["apps"] if a["name"] not in MERGED]
         self.assertEqual(sorted(old), sorted(a["name"] for a in self.new["apps"] if a["name"] not in SUITE_NEW))
 
     def test_same_fields_apart_from_the_named_changes(self):
@@ -73,7 +76,11 @@ class MigrationKeepsTheCatalog(unittest.TestCase):
         for n in self.new["apps"]:
             if n["name"] in SUITE_NEW:
                 continue
-            o = dict(old[n["name"]])
+            o = dict(old[RENAMED.get(n["name"], n["name"])])
+            if n["name"] in RENAMED:
+                o["name"], o["description"] = n["name"], n["description"]
+                o["recipe"] = {k: v for k, v in o["recipe"].items() if k != "tip"}
+                n["recipe"] = {k: v for k, v in n["recipe"].items() if k != "tip"}
             for k in SUITE_MOVED.get(n["name"], ()):
                 o.pop(k, None), n.pop(k, None)
             n = {k: v for k, v in n.items() if k not in ADDED}
