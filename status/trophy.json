@@ -1,0 +1,20 @@
+{
+ "platforms": {
+  "debian-13": {
+   "method": "apt",
+   "result": "fail",
+   "since": "2026-12-07",
+   "tail": [
+    "apt installed trophy, but 'trophy' is not on PATH"
+   ]
+  },
+  "ubuntu-24.04": {
+   "method": "apt",
+   "result": "fail",
+   "since": "2026-12-07",
+   "tail": [
+    "apt installed trophy, but 'trophy' is not on PATH"
+   ]
+  }
+ }
+}
