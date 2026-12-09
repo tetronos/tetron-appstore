@@ -55,7 +55,10 @@ def suite_by_size(text):
     out = {}
     for line in text.splitlines():
         if line and not line.startswith("#"):
-            out.setdefault(line.split(":")[0], []).append(line)
+            size, rest = line.split(":", 1)
+            # desktop lines read as essentials in every suite installer.
+            size = "essentials" if size == "desktop" else size
+            out.setdefault(size, []).append(f"{size}:{rest}")
     return {k: sorted(v) for k, v in out.items()}
 
 

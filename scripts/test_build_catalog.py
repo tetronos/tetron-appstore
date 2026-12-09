@@ -118,8 +118,8 @@ class Build(Fixture):
 
     def test_suite_lines(self):
         suite = bc.build(self.root)["assets/suite-apps.txt"]
-        self.assertEqual(suite, bc.HEADER + "essentials:apps:7z|7zz:7zip:7zip:7zip:sevenzip\n"
-                         "essentials:apps:htop:htop:htop::\n"
+        self.assertEqual(suite, bc.HEADER + "desktop:apps:7z|7zz:7zip:7zip:7zip:sevenzip\n"
+                         "desktop:apps:htop:htop:htop::\n"
                          "recommended:apps:batcat|bat:bat:::\n"
                          "essentials:script:nerd-font\n"
                          "recommended:release:batcat|bat:sharkdp/bat:bat-*-x86_64.tar.gz:\n")

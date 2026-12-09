@@ -24,13 +24,13 @@ impl Line {
 }
 
 /// The lines of a suite list; comments, blanks and short lines are skipped.
-/// "desktop" in the first field of a list written before the collections
-/// reads as essentials.
+/// The first field is the collection (suite installers read desktop as
+/// essentials; here it is its own collection).
 pub fn parse(list: &str) -> Vec<Line> {
     let mut out = Vec::new();
     for l in list.lines().map(str::trim).filter(|l| !l.is_empty() && !l.starts_with('#')) {
         let f: Vec<&str> = l.split(':').collect();
-        let c = if f[0] == "desktop" { "essentials" } else { f[0] }.to_string();
+        let c = f[0].to_string();
         let s = |i: usize| f.get(i).unwrap_or(&"").to_string();
         match f.get(1).copied() {
             Some("script") if f.len() >= 3 => out.push(Line::Script { collection: c, name: s(2) }),
@@ -56,6 +56,8 @@ pub struct Host {
     pub mouse: bool,
     /// tetron-wm is the deb, which ships the helper scripts.
     pub packaged: bool,
+    /// The package manager: `apt`, `dnf`, `pacman`, `brew`, or empty.
+    pub pm: &'static str,
 }
 
 impl Host {
@@ -66,24 +68,59 @@ impl Host {
             graphical: set("DISPLAY") || set("WAYLAND_DISPLAY"),
             mouse: Path::new("/dev/input/mice").exists(),
             packaged: crate::deb_installed("tetron-wm"),
+            pm: if cfg!(target_os = "macos") {
+                if crate::is_installed("brew") { "brew" } else { "" }
+            } else {
+                ["apt-get", "dnf", "pacman"].into_iter().find(|c| crate::is_installed(c)).map_or("", |c| c.trim_end_matches("-get"))
+            },
         }
     }
 }
 
-/// A missing app: its name, the package to install (empty for scripts and
-/// releases) and its collection.
-#[derive(Clone, Debug, PartialEq)]
-pub struct Missing {
-    pub name: String,
-    pub pkg: String,
-    pub collection: String,
+/// How an app of a collection installs.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Kind {
+    /// With the host's package manager (`pkg`).
+    Package,
+    /// With its own steps (install-script-app.sh NAME).
+    Script,
+    /// From its GitHub release (install-script-app.sh release ...).
+    Release,
 }
 
-/// The apps of `lines` in one of `collections` that `present` says are
-/// missing on `host`. Services never count: they are a separate,
-/// default-no choice.
-pub fn missing(lines: &[Line], collections: &[&str], host: &Host, present: &dyn Fn(&str) -> bool) -> Vec<Missing> {
-    let mut out = Vec::new();
+impl Kind {
+    pub fn as_str(self) -> &'static str {
+        match self {
+            Kind::Package => "package",
+            Kind::Script => "script",
+            Kind::Release => "release",
+        }
+    }
+}
+
+/// One app of a collection on this host: its name, the package to install
+/// with the host's manager (empty when it has none or for scripts and
+/// releases), how it installs, its collection and whether it is present.
+#[derive(Clone, Debug, PartialEq)]
+pub struct Row {
+    /// The collection member's id (the catalog's app id); the key until
+    /// [`rows_here`] resolves it.
+    pub id: String,
+    /// Its key in the suite list: the check command or the script name.
+    pub name: String,
+    pub pkg: String,
+    pub kind: Kind,
+    pub collection: String,
+    pub present: bool,
+}
+
+/// The apps of `lines` in one of `collections` that apply on `host`, each
+/// with what `present` says. Services never count: they are a separate,
+/// default-no choice; gui lines need a desktop session, gpm a mouse. A
+/// package line whose app also has a release line comes once, as the
+/// package, with the release as its fallback.
+pub fn rows(lines: &[Line], collections: &[&str], host: &Host, present: &dyn Fn(&str) -> bool) -> Vec<Row> {
+    let mut out: Vec<Row> = Vec::new();
     for line in lines.iter().filter(|l| collections.contains(&l.collection())) {
         let collection = line.collection().to_string();
         match line {
@@ -93,34 +130,53 @@ pub fn missing(lines: &[Line], collections: &[&str], host: &Host, present: &dyn 
                     "helpers" => ("helpers", "tetron-wm-startpage"),
                     n => (n, n),
                 };
-                if !present(check) {
-                    out.push(Missing { name: name.to_string(), pkg: String::new(), collection });
-                }
+                out.push(Row { id: name.to_string(), name: name.to_string(), pkg: String::new(), kind: Kind::Script, collection, present: present(check) });
             }
             Line::Release { check, .. } => {
-                if host.linux && !present(check) {
-                    out.push(Missing { name: check.clone(), pkg: String::new(), collection });
+                if !host.linux || out.iter().any(|r| r.name == *check && r.collection == collection) {
+                    continue;
                 }
+                out.push(Row { id: check.clone(), name: check.clone(), pkg: String::new(), kind: Kind::Release, collection, present: present(check) });
             }
             Line::Pkg { group, check, apt, dnf, pacman, brew, .. } => {
                 if group == "services" || (group == "gui" && !host.graphical) || (check == "gpm" && !host.mouse) {
                     continue;
                 }
-                let names = if host.linux { vec![apt, dnf, pacman] } else { vec![brew] };
-                let Some(name) = names.into_iter().find(|n| !n.is_empty()) else { continue };
-                if !present(check) {
-                    out.push(Missing { name: name.clone(), pkg: name.clone(), collection });
+                let pkg = match host.pm {
+                    "apt" => apt,
+                    "dnf" => dnf,
+                    "pacman" => pacman,
+                    "brew" => brew,
+                    _ => "",
+                };
+                // No name on this platform and no release: nothing installs it here.
+                let names = if host.linux { [apt, dnf, pacman] } else { [brew, brew, brew] };
+                let has_release = lines.iter().any(|l| matches!(l, Line::Release { check: c, collection: lc, .. } if c == check && *lc == collection));
+                if names.iter().all(|n| n.is_empty()) && !has_release {
+                    continue;
                 }
+                out.push(Row { id: check.clone(), name: check.clone(), pkg: pkg.to_string(), kind: Kind::Package, collection, present: present(check) });
             }
         }
     }
     out
 }
 
-/// [`missing`] for this machine and the catalog in use (runs the checks, so
+/// The apps of `lines` in one of `collections` that are missing on `host`.
+pub fn missing(lines: &[Line], collections: &[&str], host: &Host, present: &dyn Fn(&str) -> bool) -> Vec<Row> {
+    rows(lines, collections, host, present).into_iter().filter(|r| !r.present).collect()
+}
+
+/// [`rows`] for this machine and the catalog in use (runs the checks, so
 /// not per frame).
-pub fn missing_here(collections: &[&str]) -> Vec<Missing> {
-    missing(&parse(crate::suite_apps()), collections, &Host::probe(), &check_present)
+pub fn rows_here(collections: &[&str]) -> Vec<Row> {
+    let mut r = rows(&parse(crate::suite_apps()), collections, &Host::probe(), &check_present);
+    for row in &mut r {
+        if let Some(c) = crate::collections().iter().find(|c| c.name == row.collection) {
+            row.id = c.id_of(&row.name).to_string();
+        }
+    }
+    r
 }
 
 /// The XDG data directories (`XDG_DATA_DIRS`, its default when unset).
@@ -195,17 +251,19 @@ essentials:script:helpers\n\
 essentials:script:fresh\n\
 recommended:release:glow:charmbracelet/glow:glow_*_amd64.deb:glow_*_arm64.deb\n\
 recommended:apps:jq:jq:jq:jq:jq\n\
+recommended:apps:fastfetch:fastfetch:::fastfetch\n\
+recommended:release:fastfetch:fastfetch-cli/fastfetch:ff-amd64.deb:ff-aarch64.deb\n\
 short:line\n";
 
-    fn names(m: Vec<Missing>) -> Vec<String> {
+    fn names(m: Vec<Row>) -> Vec<String> {
         m.into_iter().map(|m| m.name).collect()
     }
 
     #[test]
-    fn parse_reads_three_formats_and_old_desktop() {
+    fn parse_reads_three_formats() {
         let l = parse(LIST);
-        assert_eq!(l.len(), 9);
-        assert_eq!(l[4].collection(), "essentials");
+        assert_eq!(l.len(), 11);
+        assert_eq!(l[4].collection(), "desktop");
         assert_eq!(l[6], Line::Script { collection: "essentials".into(), name: "fresh".into() });
         assert!(matches!(&l[7], Line::Release { check, repo, .. } if check == "glow" && repo == "charmbracelet/glow"));
     }
@@ -213,10 +271,10 @@ short:line\n";
     #[test]
     fn nothing_present_lists_per_collection_and_host() {
         let l = parse(LIST);
-        let h = Host { linux: true, graphical: false, mouse: false, packaged: true };
-        assert_eq!(names(missing(&l, &["essentials"], &h, &|_| false)), ["mpv", "htop", "fresh"]);
-        let h = Host { linux: true, graphical: true, mouse: true, packaged: false };
-        assert_eq!(names(missing(&l, &["essentials"], &h, &|_| false)), ["mpv", "xclip", "gpm", "htop", "helpers", "fresh"]);
+        let h = Host { linux: true, graphical: false, mouse: false, packaged: true, pm: "apt" };
+        assert_eq!(names(missing(&l, &["essentials"], &h, &|_| false)), ["mpv", "fresh"]);
+        let h = Host { linux: true, graphical: true, mouse: true, packaged: false, pm: "apt" };
+        assert_eq!(names(missing(&l, &["essentials", "desktop"], &h, &|_| false)), ["mpv", "xclip", "gpm", "htop", "helpers", "fresh"]);
     }
 
     #[test]
@@ -224,13 +282,19 @@ short:line\n";
         let l = parse(LIST);
         let h = Host { linux: true, ..Host::default() };
         let m = missing(&l, &["recommended"], &h, &|c| c != "glow");
-        assert_eq!(m, [Missing { name: "glow".into(), pkg: String::new(), collection: "recommended".into() }]);
+        assert_eq!(m, [Row { id: "glow".into(), name: "glow".into(), pkg: String::new(), kind: Kind::Release, collection: "recommended".into(), present: false }]);
+        // A package with a release fallback comes once, as the package; on
+        // dnf it has no package name, only the release.
+        let h = Host { linux: true, pm: "dnf", ..Host::default() };
+        let r = rows(&l, &["recommended"], &h, &|_| true);
+        let ff: Vec<_> = r.iter().filter(|r| r.name == "fastfetch").collect();
+        assert_eq!((ff.len(), ff[0].kind, ff[0].pkg.as_str()), (1, Kind::Package, ""));
     }
 
     #[test]
     fn brew_names_off_linux() {
         let l = parse(LIST);
-        assert_eq!(names(missing(&l, &["essentials"], &Host::default(), &|_| false)), ["mpv", "htop", "helpers", "fresh"]);
+        assert_eq!(names(missing(&l, &["essentials"], &Host::default(), &|_| false)), ["mpv", "helpers", "fresh"]);
     }
 
     #[test]
