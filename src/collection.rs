@@ -28,15 +28,18 @@ Usage: tetron-appstore collection COMMAND [--json]
                                 releases and the apps with their own installers
   remove NAME... [--yes]        remove what this command installed for NAME and no
                                 other chosen collection uses; never anything else
-  migrate                       once, on Debian and Ubuntu: mark the collection
-                                metapackages as manually installed, so apt keeps
-                                each when the one above stops depending on it
+  migrate                       on Debian and Ubuntu: mark the collection
+                                metapackages apt installed only as a dependency
+                                of another as manually installed, so apt keeps
+                                each now that none depends on another (install
+                                and remove do this first)
 
   --json   one JSON document on stdout
   --yes    do not ask (needed with --json for install and remove)
 
-Collections advise the ones below them (recommended advises essentials and
-desktop): choosing one ticks the advised ones too, and they can be unticked.
+Each collection stands alone. Some advise others (recommended advises
+essentials and tetron-wm-tools): choosing one ticks the advised ones too, and
+they can be unticked. desktop, the old name of tetron-wm-tools, still works.
 ";
 
 struct Opts {
@@ -65,7 +68,7 @@ pub fn run(args: &[String]) -> i32 {
                 return 0;
             }
             f if f.starts_with('-') => return fail(&o, &format!("unknown option {f}")),
-            n => o.names.push(n.to_string()),
+            n => o.names.push(tetron_catalog::collection_name(n).to_string()),
         }
     }
     if let Some(bad) = o.names.iter().find(|n| find(n).is_none()) {
@@ -137,7 +140,8 @@ impl State {
         let dir = std::env::var_os("XDG_STATE_HOME").filter(|v| !v.is_empty()).map(PathBuf::from).unwrap_or_else(|| home().join(".local/state"));
         let path = dir.join("tetron-appstore/collections.json");
         let doc = std::fs::read_to_string(&path).ok().and_then(|t| serde_json::from_str(&t).ok());
-        let doc = doc.unwrap_or_else(|| json!({ "collections": imported() }));
+        let mut doc = doc.unwrap_or_else(|| json!({ "collections": imported() }));
+        rename_desktop(&mut doc);
         State { path, doc }
     }
 
@@ -181,7 +185,13 @@ fn imported() -> Value {
 }
 
 fn imported_from(suite_state: &str, has_deb: &dyn Fn(&str) -> bool) -> Value {
-    const ALL: [&str; 4] = ["desktop", "essentials", "recommended", "extras"];
+    // Each collection with the deb that brings it (tetron-wm-tools: tetron-wm-desktop).
+    const ALL: [(&str, &str); 4] = [
+        (tetron_catalog::TOOLS, "tetron-wm-desktop"),
+        ("essentials", "tetron-wm-essentials"),
+        ("recommended", "tetron-wm-recommended"),
+        ("extras", "tetron-wm-extras"),
+    ];
     let size = suite_state.lines().filter_map(|l| l.strip_prefix("size=")).next_back().unwrap_or("");
     let upto = match size {
         "essentials" | "desktop" => 2,
@@ -189,8 +199,17 @@ fn imported_from(suite_state: &str, has_deb: &dyn Fn(&str) -> bool) -> Value {
         "extras" => 4,
         _ => 0,
     };
-    let chosen = ALL.iter().enumerate().filter(|&(i, n)| i < upto || has_deb(&format!("tetron-wm-{n}")));
-    Value::Object(chosen.map(|(_, n)| (n.to_string(), json!({ "installed": [] }))).collect())
+    let chosen = ALL.iter().enumerate().filter(|&(i, (_, deb))| i < upto || has_deb(deb));
+    Value::Object(chosen.map(|(_, (n, _))| (n.to_string(), json!({ "installed": [] }))).collect())
+}
+
+/// A state file written before the rename calls tetron-wm-tools `desktop`.
+fn rename_desktop(doc: &mut Value) {
+    if let Some(m) = doc["collections"].as_object_mut() {
+        if let Some(v) = m.remove("desktop") {
+            m.entry(tetron_catalog::TOOLS).or_insert(v);
+        }
+    }
 }
 
 // ── list and state ─────────────────────────────────────────────────────
@@ -239,8 +258,8 @@ fn state(o: &Opts, st: &State) -> i32 {
 
 // ── plan ───────────────────────────────────────────────────────────────
 
-/// The collection metapackage on Debian and Ubuntu (desktop has none: its
-/// deb, tetron-wm-desktop, also brings tetron-wm).
+/// The collection metapackage on Debian and Ubuntu (tetron-wm-tools has
+/// none: its deb, tetron-wm-desktop, also brings tetron-wm).
 fn metapackage(name: &str) -> Option<String> {
     matches!(name, "essentials" | "recommended" | "extras").then(|| format!("tetron-wm-{name}"))
 }
@@ -415,6 +434,9 @@ fn install(o: &Opts, st: &mut State) -> i32 {
     if !nothing && !confirm(o, "Install these?") {
         return fail(o, if o.json { "install needs --yes with --json" } else { "not installed" });
     }
+    if !nothing {
+        migrate_first(o);
+    }
     let refs: Vec<&str> = o.names.iter().map(String::as_str).collect();
     let was_missing: BTreeSet<String> = presence::rows_here(&refs).into_iter().filter(|r| !r.present).map(|r| r.id).collect();
     let metas = strs(&p["metapackages"]);
@@ -541,6 +563,9 @@ fn remove(o: &Opts, st: &mut State) -> i32 {
     if (!apps.is_empty() || !metas.is_empty()) && !confirm(o, "Remove these?") {
         return fail(o, if o.json { "remove needs --yes with --json" } else { "nothing removed" });
     }
+    if !apps.is_empty() || !metas.is_empty() {
+        migrate_first(o);
+    }
     let mut removed = Vec::new();
     let mut failed = Vec::new();
     if !metas.is_empty() && !apt_removes_only(&metas) {
@@ -569,20 +594,51 @@ fn remove(o: &Opts, st: &mut State) -> i32 {
     i32::from(saved.is_err() || !failed.is_empty())
 }
 
-/// Mark the installed collection metapackages as manually installed: when
-/// recommended stops depending on essentials, apt then keeps essentials
-/// (and the apps it recommends) instead of offering to autoremove them.
-fn migrate(o: &Opts) -> i32 {
-    let metas: Vec<String> = ["essentials", "recommended", "extras"].iter().filter_map(|n| metapackage(n)).filter(|m| tetron_catalog::deb_installed(m)).collect();
+/// The installed collection metapackages apt marks as installed only as a
+/// dependency: an older recommended depended on essentials, which depended
+/// on tetron-wm-desktop. Now that none depends on another, apt would offer
+/// to autoremove these and the apps they recommend.
+fn auto_metas() -> Vec<String> {
+    let Ok(o) = Command::new("apt-mark").arg("showauto").output() else { return Vec::new() };
+    auto_metas_in(&String::from_utf8_lossy(&o.stdout))
+}
+
+fn auto_metas_in(showauto: &str) -> Vec<String> {
+    const METAS: [&str; 4] = ["tetron-wm-desktop", "tetron-wm-essentials", "tetron-wm-recommended", "tetron-wm-extras"];
+    METAS.iter().filter(|m| showauto.lines().any(|l| l.trim() == **m)).map(|m| m.to_string()).collect()
+}
+
+/// Mark [`auto_metas`] as manually installed; whether that worked, and which.
+fn mark_manual(o: &Opts) -> (bool, Vec<String>) {
+    let metas = auto_metas();
     if metas.is_empty() {
-        out(o, &json!({ "marked": [] }), "No collection metapackage installed; nothing to do.\n");
-        return 0;
+        return (true, metas);
     }
     let mut a = sudo();
     a.extend(["apt-mark".into(), "manual".into()]);
     a.extend(metas.iter().cloned());
-    let ok = sh(o, &a[0].clone(), &a[1..]);
-    out(o, &json!({ "marked": if ok { metas.clone() } else { Vec::new() }, "ok": ok }), &format!("{} {}\n", if ok { "Marked manual:" } else { "apt-mark failed for:" }, metas.join(" ")));
+    (sh(o, &a[0].clone(), &a[1..]), metas)
+}
+
+/// Before install or remove touches apt: quietly mark the collection
+/// metapackages manual, so the flat ones never orphan a collection.
+fn migrate_first(o: &Opts) {
+    if Host::probe().pm == "apt" {
+        let (ok, metas) = mark_manual(o);
+        if !ok {
+            eprintln!("apt-mark manual failed for: {}", metas.join(" "));
+        }
+    }
+}
+
+fn migrate(o: &Opts) -> i32 {
+    let (ok, metas) = mark_manual(o);
+    let text = match (ok, metas.is_empty()) {
+        (_, true) => "No collection metapackage is marked as a dependency; nothing to do.\n".to_string(),
+        (true, _) => format!("Marked manual: {}\n", metas.join(" ")),
+        (false, _) => format!("apt-mark failed for: {}\n", metas.join(" ")),
+    };
+    out(o, &json!({ "marked": if ok { metas.clone() } else { Vec::new() }, "ok": ok }), &text);
     i32::from(!ok)
 }
 
@@ -604,7 +660,7 @@ mod tests {
         std::env::set_var("HOME", &d);
         std::env::set_var("XDG_STATE_HOME", d.join("state"));
         let mut st = State::load();
-        assert!(st.chosen("desktop") && st.chosen("recommended") && !st.chosen("extras"));
+        assert!(st.chosen("tetron-wm-tools") && st.chosen("recommended") && !st.chosen("extras"));
         assert!(st.installed("recommended").is_empty());
         st.choose("extras", &["glow".into()]);
         st.choose("extras", &["xh".into(), "glow".into()]);
@@ -620,7 +676,7 @@ mod tests {
     #[test]
     fn metapackages_only_for_the_three_collections() {
         assert_eq!(metapackage("recommended").as_deref(), Some("tetron-wm-recommended"));
-        assert_eq!(metapackage("desktop"), None);
+        assert_eq!(metapackage("tetron-wm-tools"), None);
     }
 
     #[test]
@@ -637,9 +693,9 @@ mod tests {
         let names = |v: Value| v.as_object().unwrap().keys().cloned().collect::<Vec<_>>();
         let none = |_: &str| false;
         assert!(names(imported_from("", &none)).is_empty());
-        assert_eq!(names(imported_from("size=desktop\n", &none)), ["desktop", "essentials"], "desktop meant essentials");
+        assert_eq!(names(imported_from("size=desktop\n", &none)), ["essentials", "tetron-wm-tools"], "desktop meant essentials");
         let debs = |p: &str| matches!(p, "tetron-wm-desktop" | "tetron-wm-essentials" | "tetron-wm-recommended");
-        assert_eq!(names(imported_from("", &debs)), ["desktop", "essentials", "recommended"], "TetronOS Desktop: debs, no suite state");
+        assert_eq!(names(imported_from("", &debs)), ["essentials", "recommended", "tetron-wm-tools"], "TetronOS Desktop: debs, no suite state");
         assert_eq!(names(imported_from("size=extras\n", &|p| p == "tetron-wm-desktop")).len(), 4);
     }
 
@@ -663,5 +719,24 @@ mod tests {
     #[test]
     fn script_installer_is_embedded() {
         assert!(SCRIPT.starts_with("#!/usr/bin/env bash") && SCRIPT.contains("install_from_release"));
+    }
+
+    /// A state file from before the rename keeps its tetron-wm-tools choice
+    /// and what it installed.
+    #[test]
+    fn state_desktop_is_read_as_tetron_wm_tools() {
+        let mut doc = json!({ "collections": { "desktop": { "installed": ["x"] }, "extras": { "installed": [] } } });
+        rename_desktop(&mut doc);
+        assert_eq!(doc["collections"]["tetron-wm-tools"]["installed"], json!(["x"]));
+        assert!(doc["collections"].get("desktop").is_none() && doc["collections"].get("extras").is_some());
+    }
+
+    /// Only the collection metapackages apt marks as dependencies are
+    /// marked manual.
+    #[test]
+    fn migrate_marks_only_auto_collection_metapackages() {
+        let auto = "libfoo1\ntetron-wm-essentials\ntetron-wm-desktop\ntetron-wm-essentials-x\n";
+        assert_eq!(auto_metas_in(auto), ["tetron-wm-desktop", "tetron-wm-essentials"]);
+        assert!(auto_metas_in("").is_empty());
     }
 }

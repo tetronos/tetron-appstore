@@ -2,6 +2,14 @@
 
 All notable changes to tetron-appstore. The version follows the tetron core minor (0.15.x).
 
+## [Unreleased]
+
+### Changed
+- The desktop collection is now tetron-wm-tools, a visible collection of its own. The suite list still names its lines `desktop`, so released suite installers read them as before; older catalogs and state files with `desktop` are read as tetron-wm-tools.
+- Collections stand alone: `advises` replaces `includes`. recommended advises essentials and tetron-wm-tools; extras advises recommended, essentials and tetron-wm-tools. A picker ticks the advised ones too, and they can be unticked.
+- The metapackages tetron-wm-essentials, -recommended and -extras no longer depend on each other or on tetron-wm-desktop. `tetron-appstore collection install` and `remove` first mark a collection metapackage apt installed as a dependency as manually installed (`collection migrate`), so apt does not offer to autoremove it.
+- An app may sit in two collections; the build warns instead of failing. Its home collection is the first that lists it.
+
 ## [0.15.4] — 2026-12-06
 
 ### Changed

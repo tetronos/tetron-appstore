@@ -1,5 +1,5 @@
 name = "extras"
 description = "Further apps for special needs"
-includes = "recommended"
+advises = ["recommended", "essentials", "tetron-wm-tools"]
 apps = [
 ]

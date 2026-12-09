@@ -30,7 +30,7 @@ APPS = {
     "zed": {"id": "zed", "name": "Zed", "bin": "zed", "category": "Editors", "description": "Not in a collection",
             "homepage": "https://zed.dev"},
 }
-COLLECTIONS = {"desktop": ["7zip", "htop"], "essentials": ["nerd-font"], "recommended": ["bat"], "extras": []}
+COLLECTIONS = {"tetron-wm-tools": ["7zip", "htop"], "essentials": ["nerd-font"], "recommended": ["bat"], "extras": []}
 REPOLOGY = {"names": {"htop": {"apt": "htop", "dnf": "htop", "brew": "htop"}, "bat": {"apt": "bat"}}}
 RELEASES = {"repos": ["sharkdp/bat"]}
 
@@ -53,8 +53,8 @@ class Fixture(unittest.TestCase):
     def write_collections(self, members):
         for i, name in enumerate(af.COLLECTION_NAMES):
             c = {"name": name, "description": f"The {name} apps", "apps": members[name]}
-            if i:
-                c["includes"] = af.COLLECTION_NAMES[i - 1]
+            if i > 1:
+                c["advises"] = list(af.COLLECTION_NAMES[i - 1:0:-1]) + [af.COLLECTION_NAMES[0]]
             (self.root / "collections" / f"{name}.toml").write_text(af.dump_collection(c, {"htop": "why"}))
 
     def doc(self):
@@ -66,9 +66,9 @@ class AppFiles(Fixture):
         self.assertEqual(af.load_apps(self.root / "apps"), APPS)
 
     def test_collection_line_comments_are_kept_out_of_the_data(self):
-        c = tomllib.loads((self.root / "collections" / "desktop.toml").read_text())
+        c = tomllib.loads((self.root / "collections" / "tetron-wm-tools.toml").read_text())
         self.assertEqual(c["apps"], ["7zip", "htop"])
-        self.assertIn("# why", (self.root / "collections" / "desktop.toml").read_text())
+        self.assertIn("# why", (self.root / "collections" / "tetron-wm-tools.toml").read_text())
 
     def test_schema_problem_names_the_file_and_the_field(self):
         (self.root / "apps" / "htop.toml").write_text('id = "htop"\nname = "htop"\nclii = true\n')
@@ -104,7 +104,7 @@ class Build(Fixture):
     def test_package_names_override_repology_name_by_name(self):
         htop = next(a for a in self.doc()["apps"] if a["id"] == "htop")
         self.assertEqual(htop["pkg"], {"apt": "htop", "dnf": "htop"})
-        self.assertEqual((htop["tier"], htop["set"], htop["collection"]), ("default", "essentials", "desktop"))
+        self.assertEqual((htop["tier"], htop["set"], htop["collection"]), ("default", "essentials", "tetron-wm-tools"))
 
     def test_no_collection_is_optional(self):
         zed = next(a for a in self.doc()["apps"] if a["id"] == "zed")
@@ -112,9 +112,11 @@ class Build(Fixture):
         self.assertNotIn("set", zed)
 
     def test_collections_listed_in_order(self):
-        self.assertEqual([(c["name"], c.get("includes"), c["apps"]) for c in self.doc()["collections"]],
-                         [("desktop", None, ["7zip", "htop"]), ("essentials", "desktop", ["nerd-font"]),
-                          ("recommended", "essentials", ["bat"]), ("extras", "recommended", [])])
+        self.assertEqual([(c["name"], c.get("advises"), c["apps"]) for c in self.doc()["collections"]],
+                         [("tetron-wm-tools", None, ["7zip", "htop"]), ("essentials", None, ["nerd-font"]),
+                          ("recommended", ["essentials", "tetron-wm-tools"], ["bat"]),
+                          ("extras", ["recommended", "essentials", "tetron-wm-tools"], [])])
+        self.assertNotIn("includes", self.doc()["collections"][2])
 
     def test_suite_lines(self):
         suite = bc.build(self.root)["assets/suite-apps.txt"]
@@ -127,9 +129,9 @@ class Build(Fixture):
 
     def test_recommends_deb_relation_else_apt_name_scripts_and_services_out(self):
         af.write_app(dict(APPS["htop"], id="nm", name="nm", bin="nmcli", group="services"), self.root / "apps")
-        self.write_collections(dict(COLLECTIONS, desktop=["7zip", "htop", "nm"]))
+        self.write_collections(dict(COLLECTIONS, **{"tetron-wm-tools": ["7zip", "htop", "nm"]}))
         cols = {c["name"]: c["recommends"] for c in self.doc()["collections"]}
-        self.assertEqual(cols, {"desktop": ["7zip | p7zip-full", "htop"], "essentials": [], "recommended": ["bat"],
+        self.assertEqual(cols, {"tetron-wm-tools": ["7zip | p7zip-full", "htop"], "essentials": [], "recommended": ["bat"],
                                 "extras": []})
 
     def test_packaging_recommends_written(self):
@@ -137,7 +139,7 @@ class Build(Fixture):
         (self.root / "packaging" / "recommended.toml").write_text('name = "x"\nrecommends = [\n  "old",\n]\nsection = "s"\n')
         out = bc.build(self.root)
         self.assertEqual(out["packaging/recommended.toml"], 'name = "x"\nrecommends = [\n  "bat",\n]\nsection = "s"\n')
-        self.assertNotIn("packaging/desktop.toml", out)
+        self.assertNotIn("packaging/tetron-wm-tools.toml", out)
 
     def test_same_files_same_bytes(self):
         self.assertEqual(bc.build(self.root), bc.build(self.root))
@@ -154,10 +156,15 @@ class Build(Fixture):
         with self.assertRaisesRegex(bc.BuildError, r"collections/extras.toml: 'nope' has no apps/nope.toml"):
             bc.build(self.root)
 
-    def test_app_in_two_collections(self):
+    def test_app_in_two_collections_is_warned_and_keeps_its_home(self):
         self.write_collections(dict(COLLECTIONS, extras=["htop"]))
-        with self.assertRaisesRegex(bc.BuildError, r"htop: in collections 'desktop' and 'extras'"):
-            bc.build(self.root)
+        warned = []
+        apps, cols = af.load_apps(self.root / "apps"), af.load_collections(self.root / "collections")
+        self.assertEqual(bc.membership(apps, cols, warned.append)["htop"], "tetron-wm-tools")
+        self.assertEqual(warned, ["htop: in collections 'tetron-wm-tools' and 'extras'"])
+        suite = bc.build(self.root)["assets/suite-apps.txt"]
+        self.assertIn("desktop:apps:htop:", suite)
+        self.assertIn("extras:apps:htop:", suite)
 
     def test_member_nothing_installs(self):
         af.write_app({"id": "ghost", "name": "ghost", "store": False}, self.root / "apps")
@@ -165,10 +172,16 @@ class Build(Fixture):
         with self.assertRaisesRegex(bc.BuildError, "apps/ghost.toml: in a collection with no check"):
             bc.build(self.root)
 
-    def test_wrong_includes(self):
+    def test_includes_is_no_longer_a_field(self):
         p = self.root / "collections" / "extras.toml"
-        p.write_text(p.read_text().replace('includes = "recommended"', 'includes = "desktop"'))
-        with self.assertRaisesRegex(af.FileError, "collections/extras.toml: includes must be 'recommended'"):
+        p.write_text('includes = "recommended"\n' + p.read_text())
+        with self.assertRaisesRegex(af.FileError, "collections/extras.toml: .*includes"):
+            bc.build(self.root)
+
+    def test_advising_itself(self):
+        p = self.root / "collections" / "extras.toml"
+        p.write_text(p.read_text().replace('advises = ["recommended"', 'advises = ["extras", "recommended"'))
+        with self.assertRaisesRegex(af.FileError, "collections/extras.toml: advises itself"):
             bc.build(self.root)
 
 

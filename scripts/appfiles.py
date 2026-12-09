@@ -15,8 +15,8 @@ COLLECTIONS = ROOT / "collections"
 SCHEMA = ROOT / "schema"
 CATALOG = ROOT / "assets" / "catalog.json"
 MANAGERS = ("apt", "dnf", "pacman", "brew")
-# Collections, smallest first; each includes the one before it (ASCAT-007).
-COLLECTION_NAMES = ("desktop", "essentials", "recommended", "extras")
+# Collections in the order shown; each stands alone and may advise others (ASCAT-007).
+COLLECTION_NAMES = ("tetron-wm-tools", "essentials", "recommended", "extras")
 
 # The layout of an app file: top-level keys, then tables, in this order.
 TOP = ("id", "aliases", "name", "bin", "check", "shares_bin", "category", "also_in", "only_on", "description", "homepage", "license",
@@ -128,7 +128,7 @@ def load_apps(apps_dir=APPS):
 def load_collections(coll_dir=COLLECTIONS):
     """[collection] in COLLECTION_NAMES order (each file must exist)."""
     schema, out, problems = _schema("collection.schema.json"), [], []
-    for i, name in enumerate(COLLECTION_NAMES):
+    for name in COLLECTION_NAMES:
         p = Path(coll_dir) / f"{name}.toml"
         if not p.exists():
             problems.append(f"collections/{name}.toml: missing")
@@ -137,9 +137,6 @@ def load_collections(coll_dir=COLLECTIONS):
         problems += [f"collections/{p.name}: {m}" for m in validate(doc, schema)]
         if doc.get("name") != name:
             problems.append(f"collections/{p.name}: name must be {name!r}")
-        want = COLLECTION_NAMES[i - 1] if i else None
-        if doc.get("includes") != want:
-            problems.append(f"collections/{p.name}: includes must be {want!r}")
         if name in doc.get("advises", []):
             problems.append(f"collections/{p.name}: advises itself")
         out.append(doc)
@@ -202,8 +199,6 @@ def dump_collection(c, why=None):
     """The text of collections/<name>.toml; why maps an id to its line comment."""
     why = why or {}
     lines = [f"name = {_val(c['name'])}", f"description = {_val(c['description'])}"]
-    if c.get("includes"):
-        lines.append(f"includes = {_val(c['includes'])}")
     if c.get("advises"):
         lines.append(f"advises = {_val(c['advises'])}")
     lines.append("apps = [")

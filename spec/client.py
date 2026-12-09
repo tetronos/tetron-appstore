@@ -55,7 +55,8 @@ class CollectionsApi(Requirement):
     """REQUIREMENT-ID: ASCLI-003
 
     The crate exposes the collections (`collections()`, in order, with what
-    each includes) and an app's collection (`collection_of(id)`), read from
+    each advises; a catalog's `desktop` collection is read as
+    tetron-wm-tools) and an app's collection (`collection_of(id)`), read from
     the document's `collections`, so tetron-wm's Settings > App
     Collections, its assistant and the Store use the catalog's collections
     and no list of their own.

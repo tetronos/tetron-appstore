@@ -1,4 +1,4 @@
-name = "desktop"
+name = "tetron-wm-tools"
 description = "The tools tetron-wm's own features call"
 apps = [
   "mpv",

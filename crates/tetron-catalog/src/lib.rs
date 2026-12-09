@@ -134,13 +134,16 @@ impl Status {
     }
 }
 
-/// A collection (ASCLI-003): its apps in order, the collection it
-/// includes, and the Debian Recommends of its metapackage.
+/// A collection (ASCLI-003): its apps in order, the collections it
+/// advises, and the Debian Recommends of its metapackage. Each stands
+/// alone: installing one installs only its own apps.
 #[derive(Clone, Debug, Default, Deserialize, PartialEq)]
 pub struct Collection {
     pub name: String,
     #[serde(default)]
     pub description: String,
+    /// The next smaller collection, in catalogs before `advises`; read
+    /// only as the advised chain.
     #[serde(default)]
     pub includes: Option<String>,
     /// The collections advised with this one: a picker ticks them too, the
@@ -327,6 +330,7 @@ pub fn parse(text: &str) -> Result<Catalog, String> {
     }
     let mut c: Catalog = serde_json::from_str(text).map_err(|e| format!("bad catalog ({e})"))?;
     c.schema = SCHEMA;
+    rename_desktop(&mut c);
     if c.apps.is_empty() {
         return Err("no apps".into());
     }
@@ -443,8 +447,7 @@ pub fn version() -> Option<&'static str> {
     active().version.as_deref()
 }
 
-/// The collections of the catalog in use, in order, each with the one it
-/// includes (ASCLI-003).
+/// The collections of the catalog in use, in order (ASCLI-003).
 pub fn collections() -> &'static [Collection] {
     &active().collections
 }
@@ -454,15 +457,31 @@ pub fn collection_of(id: &str) -> Option<&'static Collection> {
     collections().iter().find(|c| c.apps.iter().any(|a| a == id))
 }
 
-/// A collection with the ones it includes: their apps, innermost first.
+/// A collection's own apps, in order: collections stand alone.
 pub fn collection_apps(name: &str) -> Vec<&'static str> {
-    let mut chain = Vec::new();
-    let mut at = collections().iter().find(|c| c.name == name);
-    while let Some(c) = at.filter(|c| !chain.iter().any(|x: &&Collection| x.name == c.name)) {
-        chain.push(c);
-        at = c.includes.as_deref().and_then(|i| collections().iter().find(|x| x.name == i));
+    collections().iter().find(|c| c.name == name).map(|c| c.apps.iter().map(String::as_str).collect()).unwrap_or_default()
+}
+
+/// The collection of the tools tetron-wm's own features call.
+pub const TOOLS: &str = "tetron-wm-tools";
+
+/// A collection's name as this crate knows it: older catalogs and every
+/// suite list call tetron-wm-tools `desktop`.
+pub fn collection_name(n: &str) -> &str {
+    if n == "desktop" { TOOLS } else { n }
+}
+
+/// Older catalogs name tetron-wm-tools `desktop`: read it by its name.
+fn rename_desktop(c: &mut Catalog) {
+    let fix = |s: &mut String| *s = collection_name(s).to_string();
+    for col in &mut c.collections {
+        fix(&mut col.name);
+        col.includes.iter_mut().for_each(fix);
+        col.advises.iter_mut().for_each(fix);
     }
-    chain.iter().rev().flat_map(|c| c.apps.iter().map(String::as_str)).collect()
+    for a in &mut c.apps {
+        a.collection.iter_mut().for_each(fix);
+    }
 }
 
 /// The Store category of the TetronOS suite, listed right after "All" (ASCAT-031).
@@ -792,23 +811,37 @@ mod tests {
         assert_eq!(schema_major(&minor.replace("1.3", "2.0")), Some(2));
     }
 
-    /// ASCLI-003: the collections in order with what each includes, and an
-    /// app's collection by id.
+    /// An older catalog's desktop collection is read as tetron-wm-tools,
+    /// its includes chain as what each advises.
+    #[test]
+    fn older_catalog_desktop_is_tetron_wm_tools() {
+        let text = r#"{"schema":1,"apps":[{"name":"x","bin":"x","category":"c","description":"d","homepage":"h","collection":"desktop"}],
+            "collections":[{"name":"desktop","apps":["x"]},{"name":"essentials","includes":"desktop","apps":[]}],
+            "suite_apps":"desktop:apps:x:x:x:x:x\n"}"#;
+        let c = parse(text).unwrap();
+        assert_eq!(c.collections[0].name, TOOLS);
+        assert_eq!(c.collections[1].includes.as_deref(), Some(TOOLS));
+        assert_eq!(c.apps[0].collection.as_deref(), Some(TOOLS));
+        assert_eq!((collection_name("desktop"), collection_name("extras")), (TOOLS, "extras"));
+    }
+
+    /// ASCLI-003: the collections in order, each standing alone with what it
+    /// advises, and an app's collection by id.
     #[test]
     fn collections_and_collection_of() {
         let names: Vec<&str> = collections().iter().map(|c| c.name.as_str()).collect();
-        assert_eq!(names, ["desktop", "essentials", "recommended", "extras"]);
-        assert_eq!(collections()[1].includes.as_deref(), Some("desktop"));
+        assert_eq!(names, ["tetron-wm-tools", "essentials", "recommended", "extras"]);
+        assert!(collections().iter().all(|c| c.includes.is_none()));
         assert_eq!(collection_of("lazygit").map(|c| c.name.as_str()), Some("recommended"));
         assert_eq!(collection_of("zed"), None);
         let lazygit = catalog().iter().find(|a| a.id == "lazygit").unwrap();
         assert_eq!(lazygit.collection.as_deref(), Some("recommended"));
         let all = collection_apps("recommended");
-        assert!(all.contains(&"lazygit") && all.contains(&"git") && all.iter().position(|a| *a == "git") < all.iter().position(|a| *a == "lazygit"));
+        assert!(all.contains(&"lazygit") && !all.contains(&"git"), "its own apps only");
         assert!(collection_apps("nope").is_empty());
-        assert_eq!(collections()[2].advised(), ["essentials", "desktop"]);
+        assert_eq!(collections()[2].advised(), ["essentials", "tetron-wm-tools"]);
         assert!(collections()[0].advised().is_empty());
-        let c = Collection { name: "x".into(), advises: vec!["essentials".into()], includes: Some("desktop".into()), ..Default::default() };
+        let c = Collection { name: "x".into(), advises: vec!["essentials".into()], includes: Some("tetron-wm-tools".into()), ..Default::default() };
         assert_eq!(c.advised(), ["essentials"]);
     }
 
