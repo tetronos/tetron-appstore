@@ -27,9 +27,12 @@ ROOT = af.ROOT
 
 # The catalog schema the released clients parse (ASCAT-012).
 SCHEMA = 1
-# The suite installer size of each collection (ASCAT-014): desktop is part
-# of essentials. The catalog tier of each size.
-SIZE = {"desktop": "essentials", "essentials": "essentials", "recommended": "recommended", "extras": "extras"}
+# The suite installer size of each collection (ASCAT-014): tetron-wm-tools is
+# part of essentials. The catalog tier of each size.
+SIZE = {"tetron-wm-tools": "essentials", "essentials": "essentials", "recommended": "recommended", "extras": "extras"}
+# The name a collection has in the suite list, where it differs: released
+# suite installers know tetron-wm-tools by its old name, desktop (ASCAT-014).
+SUITE_NAME = {"tetron-wm-tools": "desktop"}
 TIER = {"essentials": "default", "recommended": "recommended", "extras": "optional"}
 ORDER = ["id", "name", "bin", "variants", "category", "also_in", "only_on", "check", "description", "homepage",
          "releases", "cli", "needs_url", "recipe", "agent", "pkg", "tier", "set", "collection", "sources", "status"]
@@ -48,20 +51,26 @@ def _json(path, key, default):
     return json.loads(path.read_text(encoding="utf-8"))[key] if path.exists() else default
 
 
-def membership(apps, collections):
-    """{id: collection name}; BuildError on an unknown id or an app in two collections (ASCAT-022)."""
+def membership(apps, collections, warn=None):
+    """{id: home collection}, the first that lists it; BuildError on an
+    unknown id. An app in two collections is allowed and warned about
+    (ASCAT-022)."""
     where, problems = {}, []
     for c in collections:
         for i in c["apps"]:
             if i not in apps:
                 problems.append(f"collections/{c['name']}.toml: {i!r} has no apps/{i}.toml")
             elif i in where:
-                problems.append(f"{i}: in collections {where[i]!r} and {c['name']!r}")
+                (warn or _warn)(f"{i}: in collections {where[i]!r} and {c['name']!r}")
             else:
                 where[i] = c["name"]
     if problems:
         raise BuildError("\n".join(problems))
     return where
+
+
+def _warn(msg):
+    print(f"warning: {msg}", file=sys.stderr)
 
 
 def package_names(app, repology):
@@ -126,7 +135,7 @@ def suite_lines(apps, collections, repology):
     pkgs, scripts, releases = [], [], []
     for c in collections:
         # The collection names the line; released suite installers read desktop as essentials.
-        size = c["name"]
+        size = SUITE_NAME.get(c["name"], c["name"])
         for i in c["apps"]:
             a = apps[i]
             inst = a.get("install", {})
@@ -211,7 +220,7 @@ def build(root=ROOT, version=None):
         "schema": SCHEMA,
         **({"version": version} if version else {}),
         "apps": entries,
-        "collections": [dict({k: c[k] for k in ("name", "description", "includes", "advises", "apps") if k in c},
+        "collections": [dict({k: c[k] for k in ("name", "description", "advises", "apps") if k in c},
                              recommends=recommends(apps, c, repology), checks=member_checks(apps, c))
                         for c in collections],
         "suite_apps": suite,
@@ -221,7 +230,7 @@ def build(root=ROOT, version=None):
         "assets/suite-apps.txt": suite,
     }
     # The metapackages built here; tetron-wm-desktop stays in tetron-wm, which
-    # reads its recommends from the catalog's desktop collection (ASPUB-004).
+    # reads its recommends from the catalog's tetron-wm-tools collection (ASPUB-004).
     for c in collections:
         p = root / "packaging" / f"{c['name']}.toml"
         if c["name"] in PACKAGES and p.exists():

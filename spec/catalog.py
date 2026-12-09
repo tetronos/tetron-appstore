@@ -76,8 +76,8 @@ class CollectionFile(Requirement):
     """REQUIREMENT-ID: ASCAT-006
 
     A collection is one TOML file `collections/<name>.toml`: `name`,
-    `description`, `includes` (the next smaller collection, absent for the
-    smallest) and `apps`, an ordered list of app ids, each line with an
+    `description`, `advises` (the collections a picker ticks with this one;
+    the user may untick them) and `apps`, an ordered list of app ids, each line with an
     optional comment saying why the app is there. Adding an app to a
     collection is one line in one file. The format is
     `schema/collection.schema.json`.
@@ -87,9 +87,11 @@ class CollectionFile(Requirement):
 class TheFourCollections(Requirement):
     """REQUIREMENT-ID: ASCAT-007
 
-    The collections are `desktop` (the tools tetron-wm's own features
-    call), `essentials` (includes desktop), `recommended` (includes
-    essentials) and `extras` (includes recommended).
+    The collections are `tetron-wm-tools` (the tools tetron-wm's own
+    features call; its old name `desktop` is still read), `essentials`,
+    `recommended` (advises essentials and tetron-wm-tools) and `extras`
+    (advises recommended, essentials and tetron-wm-tools). Each stands
+    alone: installing one installs only its own apps.
     """
 
 
@@ -97,8 +99,9 @@ class CollectionOrderAndMembership(Requirement):
     """REQUIREMENT-ID: ASCAT-008
 
     The order of `apps` in a collection file is the order shown to users. An
-    app is in at most one collection; a larger collection reaches it through
-    `includes`.
+    app may sit in more than one collection, kept rare and deliberate (an
+    app that serves two roles, such as w3m); its home collection, the
+    catalog entry's `collection`, is the first that lists it.
     """
 
 
@@ -141,7 +144,7 @@ class CatalogDocument(Requirement):
     `version` (the catalog release, ASPUB-001), `apps` (one entry per app
     file shown in the Store, with `id`, its `collection` when it is in one,
     and its `status` from ASCAT-016), `collections` (name, description,
-    includes, app ids in order, and the Debian Recommends of its
+    advises, app ids in order, and the Debian Recommends of its
     metapackage, ASPUB-003) and `suite_apps` (ASCAT-014), so one fetch
     updates the Store and the collections together. Until the client of
     ASCLI-001 is released, `schema` stays the integer 1 the released clients
@@ -167,9 +170,10 @@ class SuiteListFormatUnchanged(Requirement):
     or `size:release:check:repo:amd64:arm64` line per member, `#`
     comments), generated from the collections and the app files, so a suite
     installer released before this change installs the same apps for each
-    size. The first field names the member's collection: desktop, which
-    every suite installer reads as essentials, essentials, recommended or
-    extras.
+    size. The first field names the member's collection: desktop (the old
+    name of tetron-wm-tools, which every suite installer reads as
+    essentials), essentials, recommended or extras. An app in two
+    collections has a line for each.
     """
 
 
@@ -264,8 +268,8 @@ class CheckUniqueness(Requirement):
 class CheckCollectionReferences(Requirement):
     """REQUIREMENT-ID: ASCAT-022
 
-    CI fails when a collection names an id that has no app file, or an app
-    sits in two collections.
+    CI fails when a collection names an id that has no app file, or advises
+    itself. An app in two collections is a warning.
     """
 
 

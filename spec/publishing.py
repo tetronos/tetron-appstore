@@ -35,8 +35,12 @@ class CollectionPackages(Requirement):
     `packaging/{essentials,recommended,extras}.toml`, whose recommends
     `build_catalog.py` writes from the collections in collection order (an
     app's `deb` relation, or its apt name; service members, offered
-    separately, and members with their own suite method are left out). Each depends on the next smaller one and on
-    `tetron-wm (>= MAJOR.MINOR)`. Nobody sets their version by hand: a
+    separately, and members with their own suite method are left out). Each
+    stands alone: none depends on another collection package or on
+    tetron-wm, so installing one installs only its own apps. Systems with
+    the older chained packages are kept whole by `tetron-appstore collection
+    migrate`, which install and remove run first: it marks a collection
+    package apt installed as a dependency as manually installed. Nobody sets their version by hand: a
     collection change is only a change to `collections/`. The catalog
     release compares each metapackage's Depends and Recommends with the
     newest one published (the tetronos apt repository and this repository's
@@ -57,8 +61,8 @@ class CollectionPackages(Requirement):
 class DesktopCollectionOwnedHere(Requirement):
     """REQUIREMENT-ID: ASPUB-004
 
-    `collections/desktop.toml` lists the tools tetron-wm's own features
-    call. tetron-wm builds `tetron-wm-desktop` itself, reading the desktop
-    collection's `recommends` from the catalog release at its own release
+    `collections/tetron-wm-tools.toml` lists the tools tetron-wm's own
+    features call. tetron-wm builds `tetron-wm-desktop` itself, reading the
+    tetron-wm-tools collection's `recommends` from the catalog release at its own release
     time, so data flows one way: from this repository to tetron-wm.
     """

@@ -1,17 +1,16 @@
 # tetron-wm-recommended: a metapackage for mkdeb (no binary, Architecture all).
 # Built by the catalog release (ASPUB-003) when a collection changed.
 #
-# The recommended collection: tetron-wm-essentials plus a curated pick in
-# every category.
+# The recommended collection: a curated pick in every category. It stands
+# alone: no other collection package.
 # The recommends array is written by scripts/build_catalog.py from
 # collections/recommended.toml: each member's Debian relation (`[install] deb`,
 # else its apt name). Members no distribution packages come with the
 # suite installer (`[install] script`).
 name = "tetron-wm-recommended"
-description = "tetron-wm with the essential and recommended terminal apps"
+description = "A curated pick of terminal apps in every category"
 long_description = """
-Installs tetron-wm-essentials and a curated pick of terminal apps in every
-category: disks and backup, system monitors, containers (podman,
+Installs a curated pick of terminal apps in every category: disks and backup, system monitors, containers (podman,
 distrobox), office and writing, mail, feeds and chat, a calendar, tasks
 and passwords, network tools, image tools, programming tools (lazygit,
 neovim, a compiler, gh) and media (cmus, ffmpeg).
@@ -22,7 +21,7 @@ the apps bring are installed, never enabled by this package."""
 section = "metapackages"
 license = "MIT"
 homepage = "https://github.com/tetronos/tetron-wm"
-depends = ["tetron-wm-essentials (>= {minor})"]
+depends = []
 recommends = [
   "tetron-aimode",
   "duf",

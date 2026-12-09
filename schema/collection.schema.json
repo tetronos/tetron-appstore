@@ -6,10 +6,9 @@
   "additionalProperties": false,
   "required": ["name", "description", "apps"],
   "properties": {
-    "name": {"enum": ["desktop", "essentials", "recommended", "extras"]},
+    "name": {"enum": ["tetron-wm-tools", "essentials", "recommended", "extras"]},
     "description": {"type": "string", "minLength": 1},
-    "includes": {"enum": ["desktop", "essentials", "recommended"]},
-    "advises": {"type": "array", "uniqueItems": true, "items": {"enum": ["desktop", "essentials", "recommended", "extras"]}},
+    "advises": {"type": "array", "uniqueItems": true, "items": {"enum": ["tetron-wm-tools", "essentials", "recommended", "extras"]}},
     "apps": {"type": "array", "items": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$"}}
   }
 }

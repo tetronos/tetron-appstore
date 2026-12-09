@@ -25,12 +25,12 @@ impl Line {
 
 /// The lines of a suite list; comments, blanks and short lines are skipped.
 /// The first field is the collection (suite installers read desktop as
-/// essentials; here it is its own collection).
+/// essentials; here it is tetron-wm-tools, its own collection).
 pub fn parse(list: &str) -> Vec<Line> {
     let mut out = Vec::new();
     for l in list.lines().map(str::trim).filter(|l| !l.is_empty() && !l.starts_with('#')) {
         let f: Vec<&str> = l.split(':').collect();
-        let c = f[0].to_string();
+        let c = crate::collection_name(f[0]).to_string();
         let s = |i: usize| f.get(i).unwrap_or(&"").to_string();
         match f.get(1).copied() {
             Some("script") if f.len() >= 3 => out.push(Line::Script { collection: c, name: s(2) }),
@@ -263,7 +263,7 @@ short:line\n";
     fn parse_reads_three_formats() {
         let l = parse(LIST);
         assert_eq!(l.len(), 11);
-        assert_eq!(l[4].collection(), "desktop");
+        assert_eq!(l[4].collection(), "tetron-wm-tools");
         assert_eq!(l[6], Line::Script { collection: "essentials".into(), name: "fresh".into() });
         assert!(matches!(&l[7], Line::Release { check, repo, .. } if check == "glow" && repo == "charmbracelet/glow"));
     }
@@ -274,7 +274,7 @@ short:line\n";
         let h = Host { linux: true, graphical: false, mouse: false, packaged: true, pm: "apt" };
         assert_eq!(names(missing(&l, &["essentials"], &h, &|_| false)), ["mpv", "fresh"]);
         let h = Host { linux: true, graphical: true, mouse: true, packaged: false, pm: "apt" };
-        assert_eq!(names(missing(&l, &["essentials", "desktop"], &h, &|_| false)), ["mpv", "xclip", "gpm", "htop", "helpers", "fresh"]);
+        assert_eq!(names(missing(&l, &["essentials", "tetron-wm-tools"], &h, &|_| false)), ["mpv", "xclip", "gpm", "htop", "helpers", "fresh"]);
     }
 
     #[test]

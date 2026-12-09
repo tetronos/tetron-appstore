@@ -1,6 +1,5 @@
 name = "essentials"
 description = "The apps a working terminal machine should have, one good pick per need"
-includes = "desktop"
 apps = [
   "git",
   "tree",

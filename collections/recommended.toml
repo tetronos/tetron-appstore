@@ -1,6 +1,6 @@
 name = "recommended"
 description = "More good terminal apps for daily work"
-includes = "essentials"
+advises = ["essentials", "tetron-wm-tools"]
 apps = [
   "ai-mode",
   "duf",

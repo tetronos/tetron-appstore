@@ -2910,7 +2910,7 @@
    },
    "tier": "default",
    "set": "essentials",
-   "collection": "desktop",
+   "collection": "tetron-wm-tools",
    "sources": [
     "awesome-tuis",
     "terminaltrove",
@@ -5839,7 +5839,7 @@
    },
    "tier": "default",
    "set": "essentials",
-   "collection": "desktop",
+   "collection": "tetron-wm-tools",
    "sources": [
     "terminaltrove",
     "tetron"
@@ -14157,7 +14157,7 @@
    },
    "tier": "default",
    "set": "essentials",
-   "collection": "desktop",
+   "collection": "tetron-wm-tools",
    "sources": [
     "terminaltrove",
     "tetron"
@@ -14575,7 +14575,7 @@
    },
    "tier": "default",
    "set": "essentials",
-   "collection": "desktop",
+   "collection": "tetron-wm-tools",
    "sources": [
     "awesome-tuis",
     "terminaltrove",
@@ -24109,7 +24109,7 @@
    },
    "tier": "default",
    "set": "essentials",
-   "collection": "desktop",
+   "collection": "tetron-wm-tools",
    "sources": [
     "awesome-tuis",
     "tetron"
@@ -24735,7 +24735,7 @@
    },
    "tier": "default",
    "set": "essentials",
-   "collection": "desktop",
+   "collection": "tetron-wm-tools",
    "sources": [
     "terminaltrove",
     "tetron"
@@ -29481,7 +29481,7 @@
    },
    "tier": "default",
    "set": "essentials",
-   "collection": "desktop",
+   "collection": "tetron-wm-tools",
    "sources": [
     "tetron"
    ],
@@ -29571,7 +29571,7 @@
    },
    "tier": "default",
    "set": "essentials",
-   "collection": "desktop",
+   "collection": "tetron-wm-tools",
    "sources": [
     "tetron"
    ],
@@ -30890,7 +30890,7 @@
    },
    "tier": "default",
    "set": "essentials",
-   "collection": "desktop",
+   "collection": "tetron-wm-tools",
    "sources": [
     "awesome-tuis",
     "terminaltrove",
@@ -30926,7 +30926,7 @@
  ],
  "collections": [
   {
-   "name": "desktop",
+   "name": "tetron-wm-tools",
    "description": "The tools tetron-wm's own features call",
    "apps": [
     "mpv",
@@ -31004,7 +31004,6 @@
   {
    "name": "essentials",
    "description": "The apps a working terminal machine should have, one good pick per need",
-   "includes": "desktop",
    "apps": [
     "git",
     "tree",
@@ -31086,7 +31085,10 @@
   {
    "name": "recommended",
    "description": "More good terminal apps for daily work",
-   "includes": "essentials",
+   "advises": [
+    "essentials",
+    "tetron-wm-tools"
+   ],
    "apps": [
     "ai-mode",
     "duf",
@@ -31263,7 +31265,11 @@
   {
    "name": "extras",
    "description": "Further apps for special needs",
-   "includes": "recommended",
+   "advises": [
+    "recommended",
+    "essentials",
+    "tetron-wm-tools"
+   ],
    "apps": [],
    "recommends": [],
    "checks": {}
