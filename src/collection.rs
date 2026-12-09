@@ -197,7 +197,7 @@ fn list(o: &Opts, st: &State) -> i32 {
     let mut text = String::new();
     for c in tetron_catalog::collections() {
         let mine: Vec<&Row> = rows.iter().filter(|r| r.collection == c.name).collect();
-        let missing: Vec<&str> = mine.iter().filter(|r| !r.present).map(|r| r.id.as_str()).collect();
+        let missing: Vec<Value> = mine.iter().filter(|r| !r.present).map(|r| row_json(r)).collect();
         v.push(json!({
             "name": c.name, "description": c.description, "advises": c.advised(),
             "chosen": st.chosen(&c.name), "apps": mine.len(), "missing": missing,
@@ -461,6 +461,21 @@ fn install(o: &Opts, st: &mut State) -> i32 {
     }
 }
 
+/// The packages `apt-get -s remove PKGS` would remove (its "Remv NAME" lines).
+fn remv_lines(sim: &str) -> BTreeSet<String> {
+    sim.lines().filter_map(|l| l.strip_prefix("Remv ")).filter_map(|l| l.split_whitespace().next()).map(String::from).collect()
+}
+
+/// Whether apt removes only `pkgs` (and none of their dependents) when asked
+/// to remove them: else another package needs one, and nothing is removed.
+fn apt_removes_only(pkgs: &[String]) -> bool {
+    let mut c = Command::new("apt-get");
+    c.args(["-s", "remove"]).args(pkgs).env("LC_ALL", "C");
+    let Ok(out) = c.output() else { return false };
+    let want: BTreeSet<String> = pkgs.iter().cloned().collect();
+    out.status.success() && remv_lines(&String::from_utf8_lossy(&out.stdout)).is_subset(&want)
+}
+
 /// Remove one app that this command installed: its package, else what its
 /// own installer put in the home directory.
 fn remove_app(o: &Opts, host: &Host, r: &Value) -> bool {
@@ -468,6 +483,10 @@ fn remove_app(o: &Opts, host: &Host, r: &Value) -> bool {
     let pkg = r["package"].as_str().unwrap_or_default().to_string();
     let local = home().join(".local/bin").join(&name);
     if !pkg.is_empty() && (host.pm != "apt" || tetron_catalog::deb_installed(&pkg)) {
+        if host.pm == "apt" && !apt_removes_only(std::slice::from_ref(&pkg)) {
+            eprintln!("{pkg}: kept, another installed package needs it");
+            return false;
+        }
         let mut a = sudo();
         match host.pm {
             "apt" => a.extend(["apt-get".into(), "remove".into(), "-y".into(), pkg]),
@@ -516,7 +535,10 @@ fn remove(o: &Opts, st: &mut State) -> i32 {
     }
     let mut removed = Vec::new();
     let mut failed = Vec::new();
-    if !metas.is_empty() {
+    if !metas.is_empty() && !apt_removes_only(&metas) {
+        eprintln!("{}: kept, another installed package needs them", metas.join(" "));
+        failed.extend(metas.clone());
+    } else if !metas.is_empty() {
         let mut a = sudo();
         a.extend(["apt-get".into(), "remove".into(), "-y".into()]);
         a.extend(metas.iter().cloned());
@@ -600,6 +622,15 @@ mod tests {
         assert_eq!(plan_text(&p), "Advised, not chosen: essentials\nMetapackages: tetron-wm-recommended\nPackages: jq\nFrom releases: glow\nOwn installers: opencode\n");
         let p = json!({ "action": "remove", "metapackages": [], "apps": [], "kept_for_other_collections": [] });
         assert_eq!(plan_text(&p), "Nothing this command installed to remove.\n");
+    }
+
+    /// Removing jq where yq needs it would take yq too: such a remove is skipped.
+    #[test]
+    fn simulated_remove_names_every_package_apt_would_take() {
+        let sim = "Reading package lists...\nRemv yq [3.1.0-3]\nRemv jq [1.7.1-3]\n";
+        let r = remv_lines(sim);
+        assert_eq!(r.iter().map(String::as_str).collect::<Vec<_>>(), ["jq", "yq"]);
+        assert!(!r.is_subset(&BTreeSet::from(["jq".to_string()])));
     }
 
     #[test]
