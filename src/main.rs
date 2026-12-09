@@ -3,6 +3,7 @@
 //! apps matching SEARCH.
 
 mod actions;
+mod collection;
 mod menu;
 mod screen;
 mod store;
@@ -20,6 +21,7 @@ use store::{Click, Store};
 const HELP: &str = "tetron-appstore: browse, install and launch terminal apps
 
 Usage: tetron-appstore [SEARCH]
+       tetron-appstore collection COMMAND [--json]   (see collection --help)
 
   Type to search (from:NAME shows one list: from:trove, from:awesome,
   from:tetron), arrows move, Left/Right change category, Enter installs or
@@ -175,6 +177,9 @@ impl App {
 
 fn main() -> std::io::Result<()> {
     let args: Vec<String> = std::env::args().skip(1).collect();
+    if args.first().is_some_and(|a| a == "collection") {
+        std::process::exit(collection::run(&args[1..]));
+    }
     if args.iter().any(|a| a == "--help" || a == "-h") {
         print!("{HELP}");
         return Ok(());
