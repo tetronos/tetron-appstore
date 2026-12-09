@@ -151,6 +151,17 @@ pub struct Collection {
     pub apps: Vec<String>,
     #[serde(default)]
     pub recommends: Vec<String>,
+    /// A member's key in the suite list (its script name or check command)
+    /// where that differs from its id.
+    #[serde(default)]
+    pub checks: std::collections::BTreeMap<String, String>,
+}
+
+impl Collection {
+    /// The member id of a suite list key (check command or script name).
+    pub fn id_of<'a>(&'a self, key: &'a str) -> &'a str {
+        self.checks.iter().find(|(_, k)| *k == key).map_or(key, |(id, _)| id)
+    }
 }
 
 impl Collection {

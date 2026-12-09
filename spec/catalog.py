@@ -167,7 +167,9 @@ class SuiteListFormatUnchanged(Requirement):
     or `size:release:check:repo:amd64:arm64` line per member, `#`
     comments), generated from the collections and the app files, so a suite
     installer released before this change installs the same apps for each
-    size.
+    size. The first field names the member's collection: desktop, which
+    every suite installer reads as essentials, essentials, recommended or
+    extras.
     """
 
 

@@ -125,7 +125,8 @@ def suite_lines(apps, collections, repology):
     per member with a release to fall back on."""
     pkgs, scripts, releases = [], [], []
     for c in collections:
-        size = SIZE[c["name"]]
+        # The collection names the line; released suite installers read desktop as essentials.
+        size = c["name"]
         for i in c["apps"]:
             a = apps[i]
             inst = a.get("install", {})
@@ -147,6 +148,18 @@ def suite_lines(apps, collections, repology):
         if any(":" in x for x in f):
             raise BuildError(f"{f[2]}: ':' is the suite list's field separator")
     return HEADER + "".join(":".join(f) + "\n" for f in lines)
+
+
+def member_checks(apps, collection):
+    """Each member's key in the suite list, where it differs from its id:
+    the script name, else the check command (how the CLI names a line)."""
+    out = {}
+    for i in collection["apps"]:
+        a = apps[i]
+        key = a.get("install", {}).get("script") or a.get("check", a.get("bin", ""))
+        if key and key != i:
+            out[i] = key
+    return out
 
 
 def recommends(apps, collection, repology):
@@ -199,7 +212,8 @@ def build(root=ROOT, version=None):
         **({"version": version} if version else {}),
         "apps": entries,
         "collections": [dict({k: c[k] for k in ("name", "description", "includes", "advises", "apps") if k in c},
-                             recommends=recommends(apps, c, repology)) for c in collections],
+                             recommends=recommends(apps, c, repology), checks=member_checks(apps, c))
+                        for c in collections],
         "suite_apps": suite,
     }
     out = {
