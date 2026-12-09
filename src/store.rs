@@ -1,16 +1,37 @@
 //! The Store screen: categories, the app list and the selected app's details,
 //! with search, keys and clicks. The same layout as tetron-wm's built-in
 //! Store; render and hit-test share the geometry functions at the bottom.
+//! The sidebar lists All, TetronOS, the collections (ASSTO-003), then the
+//! other categories.
 
 use crate::menu::Links;
 use crate::screen::{Cell, Screen};
 use crate::theme::Palette;
 use tetron_catalog::{self as catalog, CatalogApp};
 
-const SIDEBAR_W: i32 = 16;
+const SIDEBAR_W: i32 = 19;
 const LIST_W: i32 = 30;
 const CLI_BADGE: &str = "CLI";
 const UPDATE_BTN: &str = "[ Update list ]";
+const HELP_BTN: &str = "[ Help ]";
+/// The mark before a collection in the sidebar.
+const COLL_MARK: &str = "\u{25C6} ";
+
+/// A sidebar entry: a category (All included) or a collection.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub enum Side {
+    Category(String),
+    Collection(String),
+}
+
+impl Side {
+    fn label(&self) -> String {
+        match self {
+            Side::Category(c) => c.clone(),
+            Side::Collection(n) => format!("{COLL_MARK}{n}"),
+        }
+    }
+}
 
 /// What a click asks the program to do.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -22,15 +43,19 @@ pub enum Click {
     UpdateList,
     /// Open the menu of the selected app with these links.
     Menu(Links),
+    /// Show the help view.
+    Help,
 }
 
 pub struct Store {
-    categories: Vec<String>,
+    categories: Vec<Side>,
     cat_index: usize,
     query: String,
     selected: usize,
     scroll: usize,
     status: String,
+    /// The top row for the selected collection: chosen, apps missing.
+    coll_line: String,
 }
 
 impl Default for Store {
@@ -41,7 +66,7 @@ impl Default for Store {
 
 impl Store {
     pub fn new() -> Self {
-        Store { categories: category_list(), cat_index: 0, query: String::new(), selected: 0, scroll: 0, status: String::new() }
+        Store { categories: sides(), cat_index: 0, query: String::new(), selected: 0, scroll: 0, status: String::new(), coll_line: String::new() }
     }
 
     /// Show `msg` on row 0 instead of the app count.
@@ -53,8 +78,31 @@ impl Store {
     /// keeping the selected one when it still exists.
     pub fn catalog_changed(&mut self) {
         let cat = self.categories.get(self.cat_index).cloned();
-        self.categories = category_list();
+        self.categories = sides();
         self.cat_index = cat.and_then(|c| self.categories.iter().position(|x| *x == c)).unwrap_or(0);
+        self.side_changed();
+    }
+
+    /// The selected collection, when the sidebar shows one.
+    pub fn collection(&self) -> Option<&str> {
+        match &self.categories[self.cat_index] {
+            Side::Collection(n) => Some(n),
+            Side::Category(_) => None,
+        }
+    }
+
+    pub fn query(&self) -> &str {
+        &self.query
+    }
+
+    /// Re-read the selected collection's state (after an install or remove).
+    pub fn refresh_collection(&mut self) {
+        self.coll_line = self.collection().map(crate::collection::summary).unwrap_or_default();
+    }
+
+    fn side_changed(&mut self) {
+        self.status.clear();
+        self.refresh_collection();
         self.reset_list();
     }
 
@@ -62,21 +110,7 @@ impl Store {
     /// apps whose shown lists match NAME (WMCAT-010); the other words search
     /// names and descriptions.
     pub fn filtered(&self) -> Vec<&'static CatalogApp> {
-        let cat = &self.categories[self.cat_index];
-        let q = self.query.to_lowercase();
-        let (from, words): (Vec<&str>, Vec<&str>) = q.split(' ').partition(|w| w.starts_with("from:"));
-        let from: Vec<&str> = from.iter().map(|w| &w[5..]).filter(|w| !w.is_empty()).collect();
-        let text = words.join(" ");
-        let text = text.trim();
-        catalog::catalog()
-            .iter()
-            .filter(|c| {
-                catalog::runs_on_current_os(&c.name)
-                    && (cat == "All" || c.in_category(cat))
-                    && (text.is_empty() || c.name.to_lowercase().contains(text) || c.description.to_lowercase().contains(text))
-                    && from.iter().all(|f| catalog::listed_by(c).iter().any(|l| l.to_lowercase().replace(' ', "").contains(f)))
-            })
-            .collect()
+        filter(&self.categories[self.cat_index], &self.query)
     }
 
     pub fn selected_app(&self) -> Option<&'static CatalogApp> {
@@ -102,13 +136,13 @@ impl Store {
     pub fn prev_category(&mut self) {
         if self.cat_index > 0 {
             self.cat_index -= 1;
-            self.reset_list();
+            self.side_changed();
         }
     }
     pub fn next_category(&mut self) {
         if self.cat_index + 1 < self.categories.len() {
             self.cat_index += 1;
-            self.reset_list();
+            self.side_changed();
         }
     }
     pub fn type_char(&mut self, c: char) {
@@ -123,7 +157,7 @@ impl Store {
     pub fn set_query(&mut self, q: &str) {
         self.cat_index = 0;
         self.query = q.to_string();
-        self.reset_list();
+        self.side_changed();
     }
 
     fn reset_list(&mut self) {
@@ -152,9 +186,14 @@ impl Store {
         let (w, h) = (s.w, s.h);
         s.fill(0, 0, w, h, p.fg, p.bg);
         s.text(1, 0, &format!("Search: {}\u{2588}", self.query), p.accent, p.bg);
-        let bx = update_btn_x(w);
-        s.text(bx, 0, UPDATE_BTN, p.accent, p.bg);
-        let meta = if self.status.is_empty() { format!("{} apps", self.filtered().len()) } else { self.status.clone() };
+        let bx = help_btn_x(w);
+        s.text(bx, 0, HELP_BTN, p.accent, p.bg);
+        s.text(update_btn_x(w), 0, UPDATE_BTN, p.accent, p.bg);
+        let meta = match (self.status.is_empty(), self.coll_line.is_empty()) {
+            (false, _) => self.status.clone(),
+            (true, false) => self.coll_line.clone(),
+            (true, true) => format!("{} apps", self.filtered().len()),
+        };
         let room = (bx - 2 - SIDEBAR_W - 10).max(0) as usize;
         let meta = truncate(&meta, room);
         s.text((bx - 2 - meta.chars().count() as i32).max(0), 0, meta, p.dim, p.bg);
@@ -169,7 +208,7 @@ impl Store {
             }
             let (fg, bg) = if i == self.cat_index { (p.accent, p.sel) } else { (p.dim, p.bg) };
             s.fill(0, y, SIDEBAR_W, 1, fg, bg);
-            s.text(1, y, truncate(cat, SIDEBAR_W as usize - 2), fg, bg);
+            s.text(1, y, truncate(&cat.label(), SIDEBAR_W as usize - 2), fg, bg);
         }
         vline(s, SIDEBAR_W, h, p);
 
@@ -250,14 +289,17 @@ impl Store {
         if y == 0 && x >= update_btn_x(w) && x < update_btn_x(w) + UPDATE_BTN.len() as i32 {
             return Click::UpdateList;
         }
+        if y == 0 && x >= help_btn_x(w) && x < help_btn_x(w) + HELP_BTN.len() as i32 {
+            return Click::Help;
+        }
         if y < 2 {
             return Click::None;
         }
         if x < SIDEBAR_W {
             let i = (y - 2) as usize;
-            if i < self.categories.len() {
+            if i < self.categories.len() && i != self.cat_index {
                 self.cat_index = i;
-                self.reset_list();
+                self.side_changed();
             }
             return Click::None;
         }
@@ -305,9 +347,10 @@ impl Store {
     }
 }
 
-/// "All", then the TetronOS suite when it has apps here (ASCAT-031), then the
-/// other categories A to Z. An app's `also_in` categories count too.
-fn category_list() -> Vec<String> {
+/// The sidebar: "All", then the TetronOS suite when it has apps here
+/// (ASCAT-031), then the collections (ASSTO-003), then the other categories
+/// A to Z. An app's `also_in` categories count too.
+pub fn sides() -> Vec<Side> {
     let mut cats: Vec<String> = Vec::new();
     for c in catalog::catalog().iter().filter(|c| catalog::runs_on_current_os(&c.name)) {
         for cat in std::iter::once(&c.category).chain(&c.also_in) {
@@ -317,12 +360,41 @@ fn category_list() -> Vec<String> {
         }
     }
     cats.sort();
+    let mut v = vec![Side::Category("All".into())];
     if let Some(i) = cats.iter().position(|c| c == catalog::TETRONOS_CATEGORY) {
-        let t = cats.remove(i);
-        cats.insert(0, t);
+        v.push(Side::Category(cats.remove(i)));
     }
-    cats.insert(0, "All".to_string());
-    cats
+    v.extend(catalog::collections().iter().map(|c| Side::Collection(c.name.clone())));
+    v.extend(cats.into_iter().map(Side::Category));
+    v
+}
+
+/// The apps of sidebar entry `side` matching search `query`, as the Store
+/// and `tetron-appstore search` list them. A `from:NAME` word keeps apps
+/// whose shown lists match NAME (WMCAT-010); the other words search names
+/// and descriptions.
+pub fn filter(side: &Side, query: &str) -> Vec<&'static CatalogApp> {
+    let q = query.to_lowercase();
+    let (from, words): (Vec<&str>, Vec<&str>) = q.split(' ').partition(|w| w.starts_with("from:"));
+    let from: Vec<&str> = from.iter().map(|w| &w[5..]).filter(|w| !w.is_empty()).collect();
+    let text = words.join(" ");
+    let text = text.trim();
+    let members = match side {
+        Side::Collection(n) => catalog::collection_apps(n),
+        Side::Category(_) => Vec::new(),
+    };
+    catalog::catalog()
+        .iter()
+        .filter(|c| {
+            catalog::runs_on_current_os(&c.name)
+                && match side {
+                    Side::Category(cat) => cat == "All" || c.in_category(cat),
+                    Side::Collection(_) => members.iter().any(|m| *m == c.id || *m == c.name),
+                }
+                && (text.is_empty() || c.name.to_lowercase().contains(text) || c.description.to_lowercase().contains(text))
+                && from.iter().all(|f| catalog::listed_by(c).iter().any(|l| l.to_lowercase().replace(' ', "").contains(f)))
+        })
+        .collect()
 }
 
 fn list_rows(h: i32) -> usize {
@@ -330,6 +402,9 @@ fn list_rows(h: i32) -> usize {
 }
 fn update_btn_x(w: i32) -> i32 {
     (w - UPDATE_BTN.len() as i32 - 1).max(0)
+}
+fn help_btn_x(w: i32) -> i32 {
+    (update_btn_x(w) - HELP_BTN.len() as i32 - 1).max(0)
 }
 /// The column where the details start.
 pub fn details_x() -> i32 {
@@ -405,12 +480,13 @@ mod tests {
     #[test]
     fn tetronos_category_follows_all() {
         let in_cat = |st: &mut Store, cat: &str| -> Vec<String> {
-            st.cat_index = st.categories.iter().position(|c| c == cat).expect(cat);
+            st.cat_index = st.categories.iter().position(|c| *c == Side::Category(cat.into())).expect(cat);
             st.filtered().iter().map(|a| a.name.clone()).collect()
         };
         std::env::set_var("TETRON_CATALOG_TETRONOS", "1");
         let mut st = Store::new();
-        assert_eq!(&st.categories[..2], ["All", "TetronOS"]);
+        assert_eq!(&st.categories[..2], [Side::Category("All".into()), Side::Category("TetronOS".into())]);
+        assert_eq!(st.categories[2], Side::Collection(catalog::collections()[0].name.clone()), "the collections follow");
         let suite = in_cat(&mut st, "TetronOS");
         for n in ["casttui", "tetron", "tetron-tui", "tetron-bmctui", "tetron-appstore", "tetron-browser", "tetron-stt", "tetronos-firmware",
                   "tetronos-desktop"] {
@@ -485,6 +561,29 @@ mod tests {
         assert!(both.iter().all(|a| (a.name.to_lowercase() + &a.description.to_lowercase()).contains("git")));
         st.set_query("from:tetron");
         assert!(st.filtered().iter().all(|a| catalog::listed_by(a) == ["tetron"]));
+    }
+
+    /// ASSTO-003: a collection in the sidebar lists its own apps, and the top
+    /// row says whether it is chosen and how many apps are missing.
+    #[test]
+    fn collection_sidebar_entry_lists_its_apps() {
+        let mut st = Store::new();
+        st.cat_index = st.categories.iter().position(|c| *c == Side::Collection("recommended".into())).unwrap();
+        st.side_changed();
+        assert_eq!(st.collection(), Some("recommended"));
+        let apps = st.filtered();
+        let members = catalog::collection_apps("recommended");
+        assert!(!apps.is_empty() && apps.iter().all(|a| members.contains(&a.id.as_str()) || members.contains(&a.name.as_str())));
+        let mut s = Screen::new(120, 30);
+        st.render(&mut s, &Palette::default());
+        assert!(s.row(0).contains("recommended: ") && s.row(0).contains(" missing"), "{}", s.row(0));
+        assert!(s.row(0).contains(HELP_BTN));
+        assert!((2..30).any(|y| s.row(y).contains("\u{25C6} tetron-wm-tools")), "the full name fits the sidebar");
+        assert_eq!(st.click((help_btn_x(120) + 1, 0), 120, 30), Click::Help);
+        while st.collection().is_some() {
+            st.prev_category();
+        }
+        assert!(st.coll_line.is_empty(), "a category has no collection line");
     }
 
     #[test]

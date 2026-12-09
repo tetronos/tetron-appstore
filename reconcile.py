@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # reconcile.py -- run from the tetron-appstore repo root.
 # Checks the automatable constraints (CON-AS*) in spec/constraints.py.
-# Requirements (ASCAT-*, ASPUB-*, ASCLI-*) are verified by the tests, CI and review.
+# Requirements (ASCAT-*, ASPUB-*, ASCLI-*, ASSTO-*) are verified by the tests, CI and review.
 import json
 import re
 import subprocess

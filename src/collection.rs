@@ -230,10 +230,22 @@ fn list(o: &Opts, st: &State) -> i32 {
             "chosen": st.chosen(&c.name), "apps": mine.len(), "missing": missing,
         }));
         let mark = if st.chosen(&c.name) { "[x]" } else { "[ ]" };
-        text += &format!("{mark} {:<12} {:>3} apps, {:>3} missing  {}\n", c.name, mine.len(), missing.len(), c.description);
+        text += &format!("{mark} {:<15} {:>3} apps, {:>3} missing  {}\n", c.name, mine.len(), missing.len(), c.description);
     }
     out(o, &json!({ "collections": v }), &text);
     0
+}
+
+/// The Store's top row for collection `name` (ASSTO-003): chosen or not, and
+/// how many of its apps are missing here.
+pub fn summary(name: &str) -> String {
+    let rows = presence::rows_here(&[name]);
+    let missing = rows.iter().filter(|r| !r.present).count();
+    let chosen = if State::load().chosen(name) { "chosen" } else { "not chosen" };
+    if rows.is_empty() {
+        return format!("{name}: {chosen}, no apps in the list in use");
+    }
+    format!("{name}: {chosen}, {missing} of {} missing", rows.len())
 }
 
 fn state(o: &Opts, st: &State) -> i32 {

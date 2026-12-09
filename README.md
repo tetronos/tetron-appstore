@@ -14,7 +14,9 @@ That puts the prebuilt binary for your system in `~/.local/bin`, checked against
 
 ## Use
 
-Type to search; `from:trove`, `from:awesome` or `from:tetron` shows one list. Arrows move, Left/Right change category, Enter installs or launches, Alt+O or a right click opens the app menu (open or copy the project and releases links), F5 updates the catalog (it also updates on its own once a day; a bad download never replaces the copy in use), Esc quits. `tetron-appstore --help` lists it all.
+Type to search; `from:trove`, `from:awesome` or `from:tetron` shows one list. Arrows move, Left/Right change the sidebar entry (All, TetronOS, the collections, then the categories), Enter installs or launches, Alt+O or a right click opens the app menu (open or copy the project and releases links; in a collection, install or remove the collection), F5 updates the catalog (it also updates on its own once a day; a bad download never replaces the copy in use), F1 or `?` shows the help, Esc quits.
+
+Every Store action is also a command, for scripts and terminals without the full screen: `search`, `categories`, `info`, `install`, `launch`, `open`, `update` and `collection` (the commands Settings > App Collections in tetron-wm runs). The ones that report take `--json`. `tetron-appstore help` lists them with the Store keys; `tetron-appstore help COMMAND` gives one.
 
 ## Catalog
 
@@ -22,7 +24,7 @@ The catalog merges imported lists (awesome-tuis https://github.com/rothgar/aweso
 
 ## Maintaining the catalog
 
-Every app is one file, `apps/<id>.toml` (format: `schema/app.schema.json`), imported apps included. Each collection is one list of app ids, `collections/<name>.toml` (`desktop`, `essentials`, `recommended`, `extras`; format: `schema/collection.schema.json`). Adding an app is one new file; adding it to a collection is one line. An app that is in a collection but is not a Store app (a library or service package) has `store = false`.
+Every app is one file, `apps/<id>.toml` (format: `schema/app.schema.json`), imported apps included. Each collection is one list of app ids, `collections/<name>.toml` (`tetron-wm-tools`, `essentials`, `recommended`, `extras`; format: `schema/collection.schema.json`). Adding an app is one new file; adding it to a collection is one line. An app that is in a collection but is not a Store app (a library or service package) has `store = false`.
 
 `scripts/build_catalog.py` builds `assets/catalog.json` (compiled in, and published for Update list) and `assets/suite-apps.txt` (tetron-wm's suite installer list) from those files and:
 

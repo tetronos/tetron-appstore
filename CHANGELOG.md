@@ -4,6 +4,11 @@ All notable changes to tetron-appstore. The version follows the tetron core mino
 
 ## [Unreleased]
 
+### Added
+- Every Store action is a command: `tetron-appstore search`, `categories`, `info`, `install`, `launch`, `open` and `update`, besides `collection`; the ones that report take `--json`. `tetron-appstore QUERY` still opens the Store unless QUERY is a command name, and the catalog checks keep app names off the command names.
+- `tetron-appstore help` (the commands and the Store keys), `help COMMAND` and `COMMAND --help`; in the Store, F1, `?` with an empty search, or `[ Help ]` opens the same help.
+- The Store sidebar lists the collections after TetronOS. One selected shows its apps and whether it is chosen and complete; the app menu installs or removes it with `tetron-appstore collection`.
+
 ### Changed
 - The desktop collection is now tetron-wm-tools, a visible collection of its own. The suite list still names its lines `desktop`, so released suite installers read them as before; older catalogs and state files with `desktop` are read as tetron-wm-tools.
 - Collections stand alone: `advises` replaces `includes`. recommended advises essentials and tetron-wm-tools; extras advises recommended, essentials and tetron-wm-tools. A picker ticks the advised ones too, and they can be unticked.

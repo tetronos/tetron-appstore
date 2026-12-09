@@ -1,5 +1,6 @@
 //! The app menu (right-click, Alt+O, or a click on a link): Install or Launch,
-//! Open and Copy for the project link and the releases link. A boxed list
+//! Open and Copy for the project link and the releases link; in a
+//! collection, Install and Remove for the collection (ASSTO-003). A boxed list
 //! kept inside the screen; render and hit-test share [`Menu::rect`].
 
 use crate::screen::{Cell, Screen};
@@ -14,14 +15,18 @@ pub enum Action {
     Open(String, String),
     /// Copy a link (label, URL) to the clipboard.
     Copy(String, String),
+    /// Install (true) or remove a collection by name.
+    Collection(bool, String),
 }
 
 impl Action {
-    pub fn label(&self) -> &str {
+    pub fn label(&self) -> String {
         match self {
-            Action::Install(true) => "Launch",
-            Action::Install(false) => "Install",
-            Action::Open(l, _) | Action::Copy(l, _) => l,
+            Action::Install(true) => "Launch".into(),
+            Action::Install(false) => "Install".into(),
+            Action::Open(l, _) | Action::Copy(l, _) => l.clone(),
+            Action::Collection(true, n) => format!("Install collection {n}"),
+            Action::Collection(false, n) => format!("Remove collection {n}"),
         }
     }
 }
@@ -117,7 +122,7 @@ impl Menu {
         for (i, a) in self.items.iter().enumerate() {
             let (fg, rbg) = if i == self.sel { (pal.accent, pal.sel) } else { (pal.fg, bg) };
             s.fill(x + 1, y + 1 + i as i32, bw - 2, 1, fg, rbg);
-            s.text(x + 2, y + 1 + i as i32, a.label(), fg, rbg);
+            s.text(x + 2, y + 1 + i as i32, &a.label(), fg, rbg);
         }
     }
 }
@@ -132,13 +137,15 @@ mod tests {
 
     #[test]
     fn app_menu_and_link_menus() {
-        let labels = |v: Vec<Action>| v.iter().map(|a| a.label().to_string()).collect::<Vec<_>>();
+        let labels = |v: Vec<Action>| v.iter().map(|a| a.label()).collect::<Vec<_>>();
         assert_eq!(
             labels(actions(&demo(), Links::App, false, true)),
             ["Install", "Open project page", "Copy project link", "Open releases page", "Copy releases link"]
         );
         assert_eq!(labels(actions(&demo(), Links::Releases, true, false)), ["Copy releases link"]);
         assert_eq!(labels(actions(&demo(), Links::Project, true, true)), ["Open project page", "Copy project link"]);
+        assert_eq!(labels(vec![Action::Collection(true, "extras".into()), Action::Collection(false, "extras".into())]),
+                   ["Install collection extras", "Remove collection extras"]);
     }
 
     #[test]
