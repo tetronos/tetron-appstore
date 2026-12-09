@@ -169,20 +169,28 @@ impl State {
     }
 }
 
-/// The collections chosen with tetron-wm's suite installer
-/// (`size=` in `~/.config/tetron-wm/suite-state`), read once when this
-/// command has no state yet. Their apps were not installed by this
-/// command, so none is offered for removal.
+/// The collections chosen before this command kept state, read once when it
+/// has none: the size of tetron-wm's suite installer (`size=` in
+/// `~/.config/tetron-wm/suite-state`) and the installed collection debs
+/// (tetron-wm-desktop, -essentials, -recommended, -extras; a TetronOS
+/// Desktop install has these and no suite state). Their apps were not
+/// installed by this command, so none is offered for removal.
 fn imported() -> Value {
     let text = std::fs::read_to_string(home().join(".config/tetron-wm/suite-state")).unwrap_or_default();
-    let size = text.lines().filter_map(|l| l.strip_prefix("size=")).next_back().unwrap_or("");
-    let ladder: &[&str] = match size {
-        "essentials" | "desktop" => &["desktop", "essentials"],
-        "recommended" => &["desktop", "essentials", "recommended"],
-        "extras" => &["desktop", "essentials", "recommended", "extras"],
-        _ => &[],
+    imported_from(&text, &|p| tetron_catalog::deb_installed(p))
+}
+
+fn imported_from(suite_state: &str, has_deb: &dyn Fn(&str) -> bool) -> Value {
+    const ALL: [&str; 4] = ["desktop", "essentials", "recommended", "extras"];
+    let size = suite_state.lines().filter_map(|l| l.strip_prefix("size=")).next_back().unwrap_or("");
+    let upto = match size {
+        "essentials" | "desktop" => 2,
+        "recommended" => 3,
+        "extras" => 4,
+        _ => 0,
     };
-    Value::Object(ladder.iter().map(|n| (n.to_string(), json!({ "installed": [] }))).collect())
+    let chosen = ALL.iter().enumerate().filter(|&(i, n)| i < upto || has_deb(&format!("tetron-wm-{n}")));
+    Value::Object(chosen.map(|(_, n)| (n.to_string(), json!({ "installed": [] }))).collect())
 }
 
 // ── list and state ─────────────────────────────────────────────────────
@@ -622,6 +630,17 @@ mod tests {
         assert_eq!(plan_text(&p), "Advised, not chosen: essentials\nMetapackages: tetron-wm-recommended\nPackages: jq\nFrom releases: glow\nOwn installers: opencode\n");
         let p = json!({ "action": "remove", "metapackages": [], "apps": [], "kept_for_other_collections": [] });
         assert_eq!(plan_text(&p), "Nothing this command installed to remove.\n");
+    }
+
+    #[test]
+    fn import_reads_the_suite_size_and_the_collection_debs() {
+        let names = |v: Value| v.as_object().unwrap().keys().cloned().collect::<Vec<_>>();
+        let none = |_: &str| false;
+        assert!(names(imported_from("", &none)).is_empty());
+        assert_eq!(names(imported_from("size=desktop\n", &none)), ["desktop", "essentials"], "desktop meant essentials");
+        let debs = |p: &str| matches!(p, "tetron-wm-desktop" | "tetron-wm-essentials" | "tetron-wm-recommended");
+        assert_eq!(names(imported_from("", &debs)), ["desktop", "essentials", "recommended"], "TetronOS Desktop: debs, no suite state");
+        assert_eq!(names(imported_from("size=extras\n", &|p| p == "tetron-wm-desktop")).len(), 4);
     }
 
     /// Removing jq where yq needs it would take yq too: such a remove is skipped.
