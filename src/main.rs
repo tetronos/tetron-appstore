@@ -1,9 +1,12 @@
 //! tetron-appstore: browse, search, install and launch terminal apps from the
 //! tetron catalog, in any terminal. `tetron-appstore [SEARCH]` opens with the
-//! apps matching SEARCH.
+//! apps matching SEARCH; `tetron-appstore COMMAND` does the same things
+//! without the full screen (cli.rs, ASSTO-001).
 
 mod actions;
+mod cli;
 mod collection;
+mod help;
 mod menu;
 mod screen;
 mod store;
@@ -17,20 +20,6 @@ use std::io::{Stdout, Write};
 use std::sync::mpsc;
 use std::time::{Duration, Instant};
 use store::{Click, Store};
-
-const HELP: &str = "tetron-appstore: browse, install and launch terminal apps
-
-Usage: tetron-appstore [SEARCH]
-       tetron-appstore collection COMMAND [--json]   (see collection --help)
-
-  Type to search (from:NAME shows one list: from:trove, from:awesome,
-  from:tetron), arrows move, Left/Right change category, Enter installs or
-  launches, Alt+O (or a right click) opens the app menu: open or copy the
-  project and releases links. F5 or [ Update list ] downloads the newest
-  catalog. Esc quits.
-
-Inside tetron-wm, installs and apps open in tetron-wm windows.
-";
 
 struct Term {
     out: Stdout,
@@ -61,6 +50,7 @@ impl actions::Suspend for Term {
 struct App {
     store: Store,
     menu: Option<Menu>,
+    help: Option<help::HelpView>,
     theme: theme::Theme,
     update: Option<mpsc::Receiver<String>>,
     quit: bool,
@@ -68,8 +58,14 @@ struct App {
 
 impl App {
     fn open_menu(&mut self, links: Links, at: (i32, i32)) {
-        let Some(app) = self.store.selected_app() else { return };
-        let items = menu::actions(app, links, tetron_catalog::app_installed(app), actions::browser().is_some());
+        let mut items = match self.store.selected_app() {
+            Some(app) => menu::actions(app, links, tetron_catalog::app_installed(app), actions::browser().is_some()),
+            None => Vec::new(),
+        };
+        if let (Links::App, Some(n)) = (links, self.store.collection()) {
+            items.push(Action::Collection(true, n.to_string()));
+            items.push(Action::Collection(false, n.to_string()));
+        }
         if !items.is_empty() {
             self.menu = Some(Menu::new(at, items));
         }
@@ -86,6 +82,11 @@ impl App {
                 let _ = write!(t.out, "{}", actions::osc52(&url));
                 let _ = t.out.flush();
                 format!("{label}: copied")
+            }
+            Action::Collection(install, name) => {
+                let m = actions::collection(t, install, &name);
+                self.store.refresh_collection();
+                m
             }
         };
         self.store.set_status(&msg);
@@ -105,6 +106,16 @@ impl App {
     fn key(&mut self, t: &mut Term, k: KeyEvent, h: i32) {
         let alt = k.modifiers.contains(KeyModifiers::ALT);
         let ctrl = k.modifiers.contains(KeyModifiers::CONTROL);
+        if let Some(v) = &mut self.help {
+            match k.code {
+                KeyCode::Up | KeyCode::PageUp => v.scroll(false, h),
+                KeyCode::Down | KeyCode::PageDown => v.scroll(true, h),
+                KeyCode::Char('c') if ctrl => self.quit = true,
+                KeyCode::Esc | KeyCode::F(1) | KeyCode::Char('q' | '?') => self.help = None,
+                _ => {}
+            }
+            return;
+        }
         if let Some(m) = &mut self.menu {
             match k.code {
                 KeyCode::Up | KeyCode::BackTab => m.up(),
@@ -124,6 +135,8 @@ impl App {
             KeyCode::Char('c') if ctrl => self.quit = true,
             KeyCode::Enter => self.run_action(t, Action::Install(false)),
             KeyCode::F(5) => self.start_update(),
+            KeyCode::F(1) => self.help = Some(help::HelpView::new()),
+            KeyCode::Char('?') if self.store.query().is_empty() => self.help = Some(help::HelpView::new()),
             KeyCode::Char('o' | 'O') if alt => self.open_menu(Links::App, (store::details_x(), 3)),
             KeyCode::Up => self.store.move_up(),
             KeyCode::Down => self.store.move_down(),
@@ -138,6 +151,15 @@ impl App {
     }
 
     fn mouse(&mut self, t: &mut Term, kind: MouseEventKind, p: (i32, i32), w: i32, h: i32) {
+        if let Some(v) = &mut self.help {
+            match kind {
+                MouseEventKind::ScrollUp => v.scroll(false, h),
+                MouseEventKind::ScrollDown => v.scroll(true, h),
+                MouseEventKind::Down(_) => self.help = None,
+                _ => {}
+            }
+            return;
+        }
         if let Some(m) = &mut self.menu {
             match kind {
                 MouseEventKind::Moved => {
@@ -160,11 +182,12 @@ impl App {
             MouseEventKind::Down(MouseButton::Left) => match self.store.click(p, w, h) {
                 Click::Activate => self.run_action(t, Action::Install(false)),
                 Click::UpdateList => self.start_update(),
+                Click::Help => self.help = Some(help::HelpView::new()),
                 Click::Menu(links) => self.open_menu(links, p),
                 Click::None => {}
             },
             MouseEventKind::Down(MouseButton::Right) => {
-                if self.store.right_click(p, h) {
+                if self.store.right_click(p, h) || (self.store.collection().is_some() && p.0 > store::details_x() - 2) {
                     self.open_menu(Links::App, p);
                 }
             }
@@ -177,18 +200,18 @@ impl App {
 
 fn main() -> std::io::Result<()> {
     let args: Vec<String> = std::env::args().skip(1).collect();
-    if args.first().is_some_and(|a| a == "collection") {
-        std::process::exit(collection::run(&args[1..]));
+    if args.first().is_some_and(|a| cli::is_command(a)) {
+        std::process::exit(cli::run(&args));
     }
     if args.iter().any(|a| a == "--help" || a == "-h") {
-        print!("{HELP}");
+        print!("{}", cli::help_text());
         return Ok(());
     }
     if args.iter().any(|a| a == "--version" || a == "-V") {
         println!("tetron-appstore {}", env!("CARGO_PKG_VERSION"));
         return Ok(());
     }
-    let mut app = App { store: Store::new(), menu: None, theme: theme::Theme::load(), update: None, quit: false };
+    let mut app = App { store: Store::new(), menu: None, help: None, theme: theme::Theme::load(), update: None, quit: false };
     if !args.is_empty() {
         app.store.set_query(&args.join(" "));
     }
@@ -207,6 +230,9 @@ fn main() -> std::io::Result<()> {
             app.store.settle_scroll(h);
             let mut s = Screen::new(w, h);
             app.store.render(&mut s, &app.theme.pal);
+            if let Some(v) = &app.help {
+                v.render(&mut s, &app.theme.pal);
+            }
             if let Some(m) = &app.menu {
                 m.render(&mut s, &app.theme.pal);
             }

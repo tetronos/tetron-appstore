@@ -40,6 +40,11 @@ class Uniqueness(unittest.TestCase):
         self.assertEqual(cc.uniqueness({"a": app("a", shares_bin=["gone"])}),
                          ["apps/a.toml: shares_bin names 'gone', which has no app file"])
 
+    def test_no_app_is_called_by_a_command_name(self):
+        self.assertEqual(cc.uniqueness({"open": app("open"), "x": app("x", name="update")}),
+                         ["apps/open.toml: 'open' is a tetron-appstore command name",
+                          "apps/x.toml: 'update' is a tetron-appstore command name"])
+
 
 SCRIPT = {"install": {"recipe": {"install": "curl -fsSL https://x/i.sh | sh", "method": "script"}}}
 

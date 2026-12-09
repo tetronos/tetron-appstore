@@ -8,8 +8,9 @@
 
 Offline: every app and collection file matches its schema (ASCAT-020); no
 id or alias is used twice and no command is used by two apps unless both
-name the other in shares_bin (ASCAT-021); every collection names real apps
-and no app is in two collections (ASCAT-022); the generated files are
+name the other in shares_bin, and no app is called by a tetron-appstore
+command name (ASCAT-021, ASSTO-001); every collection names real apps
+(ASCAT-022); the generated files are
 current (ASCAT-024). Exits 1 naming each problem's file. GITHUB_TOKEN, when
 set, raises the GitHub API limit; release lookups are cached for a day in
 target/release-assets.json. Stdlib only (Python 3.11+).
@@ -33,6 +34,9 @@ ROOT = af.ROOT
 CACHE = ROOT / "target" / "release-assets.json"
 CACHE_SECONDS = 86400
 LABEL = "reviewed-script"
+# The tetron-appstore commands (ASSTO-001, src/cli.rs): `tetron-appstore NAME`
+# opens the Store for app NAME, so no app is called by a command name.
+COMMAND_NAMES = ("search", "categories", "info", "install", "launch", "open", "update", "collection", "help")
 
 
 def commands(app):
@@ -48,6 +52,8 @@ def uniqueness(apps):
     """ASCAT-021 problems."""
     problems, names = [], {}
     for i, a in sorted(apps.items()):
+        for n in {i, a.get("name", i)} & set(COMMAND_NAMES):
+            problems.append(f"apps/{i}.toml: {n!r} is a tetron-appstore command name")
         for alias in a.get("aliases", []):
             other = names.get(alias) or (alias if alias in apps and alias != i else None)
             if other:

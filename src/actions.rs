@@ -97,6 +97,29 @@ pub fn activate(t: &mut impl Suspend, app: &CatalogApp) -> String {
     }
 }
 
+/// The shell line that installs or removes collection `name` with this
+/// program's own `collection` command (ASSTO-003), as Settings does.
+pub fn collection_script(exe: &str, install: bool, name: &str) -> String {
+    format!("{} collection {} {}", sh_quote(exe), if install { "install" } else { "remove" }, sh_quote(name))
+}
+
+/// Install or remove collection `name`. Returns the status line.
+pub fn collection(t: &mut impl Suspend, install: bool, name: &str) -> String {
+    let exe = std::env::current_exe().map(|p| p.display().to_string()).unwrap_or_else(|_| "tetron-appstore".into());
+    let cmd = collection_script(&exe, install, name);
+    let verb = if install { "install" } else { "remove" };
+    let r = if in_tetron_wm() {
+        let script = format!("{cmd}; echo; echo '── finished — close this window (x) ──'; exec \"$SHELL\"");
+        tetron_wm_launch(&format!("collection: {verb} {name}"), "sh", &["-lc".into(), script], false).map(|_| format!("Collection {name}: {verb} in a new window"))
+    } else {
+        let script = format!("{cmd}; printf '\\nPress Enter to return to the Store '; read _");
+        let r = run_here(t, "sh", &["-lc".into(), script]).map(|_| format!("Collection {name}: {verb} finished"));
+        tetron_catalog::refresh_installed();
+        r
+    };
+    r.unwrap_or_else(|e| e)
+}
+
 /// Open `url` in the first installed terminal browser.
 pub fn open(t: &mut impl Suspend, label: &str, url: &str) -> String {
     let Some(b) = browser() else { return format!("{label}: no terminal web browser installed") };
@@ -148,6 +171,12 @@ mod tests {
         assert_eq!(m["Launch"]["name"], "install: x");
         assert_eq!(m["Launch"]["args"][1], "a 'b'");
         assert_eq!(m["Launch"]["cwd_prompt"], true);
+    }
+
+    #[test]
+    fn collection_runs_this_programs_collection_command() {
+        assert_eq!(collection_script("/usr/bin/tetron-appstore", true, "extras"), "'/usr/bin/tetron-appstore' collection install 'extras'");
+        assert_eq!(collection_script("/x", false, "tetron-wm-tools"), "'/x' collection remove 'tetron-wm-tools'");
     }
 
     #[test]
