@@ -13,6 +13,7 @@
 //! detection is restricted to this curated set rather than scanning all of `$PATH`.
 
 pub mod install;
+pub mod presence;
 pub mod toolchain;
 pub mod update;
 
@@ -142,10 +143,31 @@ pub struct Collection {
     pub description: String,
     #[serde(default)]
     pub includes: Option<String>,
+    /// The collections advised with this one: a picker ticks them too, the
+    /// user may untick them. Replaces `includes`.
+    #[serde(default)]
+    pub advises: Vec<String>,
     #[serde(default)]
     pub apps: Vec<String>,
     #[serde(default)]
     pub recommends: Vec<String>,
+}
+
+impl Collection {
+    /// The collections advised with this one: `advises`, else the one it
+    /// `includes` and what that one advises, innermost last.
+    pub fn advised(&self) -> Vec<String> {
+        if !self.advises.is_empty() {
+            return self.advises.clone();
+        }
+        let mut out: Vec<String> = Vec::new();
+        let mut at = self.includes.clone();
+        while let Some(n) = at.filter(|n| *n != self.name && !out.contains(n)) {
+            at = collections().iter().find(|c| c.name == n).and_then(|c| c.includes.clone());
+            out.push(n);
+        }
+        out
+    }
 }
 
 /// How the ✦ Assistant runs a catalogued agent CLI (the entry's `agent`
@@ -773,6 +795,10 @@ mod tests {
         let all = collection_apps("recommended");
         assert!(all.contains(&"lazygit") && all.contains(&"git") && all.iter().position(|a| *a == "git") < all.iter().position(|a| *a == "lazygit"));
         assert!(collection_apps("nope").is_empty());
+        assert_eq!(collections()[2].advised(), ["essentials", "desktop"]);
+        assert!(collections()[0].advised().is_empty());
+        let c = Collection { name: "x".into(), advises: vec!["essentials".into()], includes: Some("desktop".into()), ..Default::default() };
+        assert_eq!(c.advised(), ["essentials"]);
     }
 
     #[test]

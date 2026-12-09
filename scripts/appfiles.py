@@ -140,6 +140,8 @@ def load_collections(coll_dir=COLLECTIONS):
         want = COLLECTION_NAMES[i - 1] if i else None
         if doc.get("includes") != want:
             problems.append(f"collections/{p.name}: includes must be {want!r}")
+        if name in doc.get("advises", []):
+            problems.append(f"collections/{p.name}: advises itself")
         out.append(doc)
     if problems:
         raise FileError("\n".join(problems))
@@ -202,6 +204,8 @@ def dump_collection(c, why=None):
     lines = [f"name = {_val(c['name'])}", f"description = {_val(c['description'])}"]
     if c.get("includes"):
         lines.append(f"includes = {_val(c['includes'])}")
+    if c.get("advises"):
+        lines.append(f"advises = {_val(c['advises'])}")
     lines.append("apps = [")
     for i in c["apps"]:
         lines.append(f"  {_val(i)},{'  # ' + why[i] if why.get(i) else ''}")

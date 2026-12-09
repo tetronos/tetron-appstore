@@ -198,7 +198,7 @@ def build(root=ROOT, version=None):
         "schema": SCHEMA,
         **({"version": version} if version else {}),
         "apps": entries,
-        "collections": [dict({k: c[k] for k in ("name", "description", "includes", "apps") if k in c},
+        "collections": [dict({k: c[k] for k in ("name", "description", "includes", "advises", "apps") if k in c},
                              recommends=recommends(apps, c, repology)) for c in collections],
         "suite_apps": suite,
     }
