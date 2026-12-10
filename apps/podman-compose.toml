@@ -1,10 +1,17 @@
 id = "podman-compose"
 name = "podman-compose"
+bin = "podman-compose"
 check = "podman-compose"
-store = false
+category = "Docker/LXC/K8s"
+description = "Run docker-compose.yml using podman"
+homepage = "https://github.com/containers/podman-compose"
+cli = true
 
 [install.pkg]
 apt = "podman-compose"
 dnf = "podman-compose"
 pacman = "podman-compose"
 brew = "podman-compose"
+
+[source]
+lists = ["tetron"]

@@ -87,7 +87,8 @@ pub struct CatalogApp {
     #[serde(default)]
     pub only_on: String,
     /// `deb:NAME`: installed when the Debian package NAME is installed, for a
-    /// package with no command of its own such as a metapackage (ASCAT-031).
+    /// package with no command of its own such as a metapackage (ASCAT-031);
+    /// `font=NAME` or `consolefonts`: the suite installer's font checks.
     /// Empty: installed when `bin` is on `$PATH`.
     #[serde(default)]
     pub check: String,
@@ -99,9 +100,10 @@ impl CatalogApp {
         self.check.strip_prefix("deb:").filter(|n| !n.is_empty())
     }
 
-    /// Whether the app has a command to open (a metapackage has none).
+    /// Whether the app has a command to open (a metapackage, a dictionary or
+    /// a font has none: its check is `deb:NAME`, `font=NAME` or `consolefonts`).
     pub fn launchable(&self) -> bool {
-        self.deb_check().is_none()
+        self.deb_check().is_none() && !self.check.starts_with("font=") && self.check != "consolefonts"
     }
 
     /// Whether the app is listed under `category` (its own or one of `also_in`).
@@ -506,10 +508,12 @@ pub fn deb_installed(name: &str) -> bool {
 }
 
 /// Whether the app is installed: its Debian package for `check = "deb:NAME"`,
-/// else its command on `$PATH` ([`is_installed`]).
+/// the font check for `font=NAME` and `consolefonts`, else its command on
+/// `$PATH` ([`is_installed`]).
 pub fn app_installed(app: &CatalogApp) -> bool {
     match app.deb_check() {
         Some(n) => deb_installed(n),
+        None if !app.launchable() => presence::check_present(&app.check),
         None => is_installed(&app.bin),
     }
 }
@@ -863,6 +867,6 @@ mod tests {
         assert_eq!(listed_by(&app(r#"["tetron"]"#)), ["tetron"]);
         assert!(listed_by(&app("[]")).is_empty(), "older catalogs carry no sources");
         let n = catalog().iter().filter(|a| listed_by(a) == ["tetron"]).count();
-        assert!(n > 10 && n < 100, "our own additions: {n}");
+        assert!(n > 10 && n < 250, "our own additions (collection members included): {n}");
     }
 }

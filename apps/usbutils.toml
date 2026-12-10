@@ -1,10 +1,17 @@
 id = "usbutils"
 name = "usbutils"
+bin = "lsusb"
 check = "lsusb"
-store = false
+category = "Miscellaneous"
+description = "List and inspect USB devices (lsusb)"
+homepage = "https://github.com/gregkh/usbutils"
+cli = true
 
 [install.pkg]
 apt = "usbutils"
 dnf = "usbutils"
 pacman = "usbutils"
 brew = ""
+
+[source]
+lists = ["tetron"]

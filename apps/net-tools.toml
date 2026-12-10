@@ -1,10 +1,17 @@
 id = "net-tools"
 name = "net-tools"
+bin = "netstat"
 check = "netstat"
-store = false
+category = "Miscellaneous"
+description = "Classic network tools: ifconfig, netstat, route"
+homepage = "http://sourceforge.net/projects/net-tools/"
+cli = true
 
 [install.pkg]
 apt = "net-tools"
 dnf = "net-tools"
 pacman = "net-tools"
 brew = ""
+
+[source]
+lists = ["tetron"]

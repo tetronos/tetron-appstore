@@ -1,10 +1,17 @@
 id = "ethtool"
 name = "ethtool"
+bin = "ethtool"
 check = "ethtool"
-store = false
+category = "Miscellaneous"
+description = "Display or change Ethernet device settings"
+homepage = "https://www.kernel.org/pub/software/network/ethtool/"
+cli = true
 
 [install.pkg]
 apt = "ethtool"
 dnf = "ethtool"
 pacman = "ethtool"
 brew = ""
+
+[source]
+lists = ["tetron"]

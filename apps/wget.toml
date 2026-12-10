@@ -1,10 +1,17 @@
 id = "wget"
 name = "wget"
+bin = "wget"
 check = "wget"
-store = false
+category = "Web"
+description = "Retrieves files from the web"
+homepage = "https://www.gnu.org/software/wget/"
+cli = true
 
 [install.pkg]
 apt = "wget"
 dnf = "wget2-wget"
 pacman = "wget"
 brew = "wget"
+
+[source]
+lists = ["tetron"]

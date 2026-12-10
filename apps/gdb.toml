@@ -1,10 +1,16 @@
 id = "gdb"
 name = "gdb"
+bin = "gdb"
 check = "gdb"
-store = false
+category = "Development"
+description = "GNU Debugger"
+homepage = "https://www.gnu.org/s/gdb/"
 
 [install.pkg]
 apt = "gdb"
 dnf = "gdb"
 pacman = "gdb"
 brew = ""
+
+[source]
+lists = ["tetron"]

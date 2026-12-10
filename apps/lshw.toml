@@ -1,10 +1,17 @@
 id = "lshw"
 name = "lshw"
+bin = "lshw"
 check = "lshw"
-store = false
+category = "Miscellaneous"
+description = "Information about hardware configuration"
+homepage = "https://github.com/lyonel/lshw"
+cli = true
 
 [install.pkg]
 apt = "lshw"
 dnf = "lshw"
 pacman = "lshw"
 brew = ""
+
+[source]
+lists = ["tetron"]

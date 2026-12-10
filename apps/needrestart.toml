@@ -1,10 +1,17 @@
 id = "needrestart"
 name = "needrestart"
+bin = "needrestart"
 check = "needrestart"
-store = false
+category = "Miscellaneous"
+description = "Check which daemons need to be restarted after library upgrades"
+homepage = "https://github.com/liske/needrestart"
+cli = true
 
 [install.pkg]
 apt = "needrestart"
 dnf = ""
 pacman = ""
 brew = ""
+
+[source]
+lists = ["tetron"]

@@ -1,10 +1,17 @@
 id = "nmap"
 name = "nmap"
+bin = "nmap"
 check = "nmap"
-store = false
+category = "Miscellaneous"
+description = "The Network Mapper"
+homepage = "https://nmap.org/"
+cli = true
 
 [install.pkg]
 apt = "nmap"
 dnf = "nmap"
 pacman = "nmap"
 brew = "nmap"
+
+[source]
+lists = ["tetron"]

@@ -1,10 +1,17 @@
 id = "avahi-utils"
 name = "avahi-utils"
+bin = "avahi-browse"
 check = "avahi-browse"
-store = false
+category = "Miscellaneous"
+description = "Avahi browsing, publishing and discovery utilities"
+homepage = "https://avahi.org/"
+cli = true
 
 [install.pkg]
 apt = "avahi-utils"
 dnf = "avahi-tools"
 pacman = "avahi"
 brew = ""
+
+[source]
+lists = ["tetron"]

@@ -1,10 +1,17 @@
 id = "iperf3"
 name = "iperf3"
+bin = "iperf3"
 check = "iperf3"
-store = false
+category = "Miscellaneous"
+description = "Internet Protocol bandwidth measuring tool"
+homepage = "http://software.es.net/iperf/"
+cli = true
 
 [install.pkg]
 apt = "iperf3"
 dnf = "iperf3"
 pacman = "iperf3"
 brew = "iperf3"
+
+[source]
+lists = ["tetron"]

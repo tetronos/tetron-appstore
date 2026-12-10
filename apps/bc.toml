@@ -1,10 +1,16 @@
 id = "bc"
 name = "bc"
+bin = "bc"
 check = "bc"
-store = false
+category = "Productivity"
+description = "GNU bc arbitrary precision calculator language"
+homepage = "https://www.gnu.org/software/bc/"
 
 [install.pkg]
 apt = "bc"
 dnf = "bc"
 pacman = "bc"
 brew = "bc"
+
+[source]
+lists = ["tetron"]

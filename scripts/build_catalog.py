@@ -102,8 +102,10 @@ def catalog_entry(app, coll, repology, released, status=None):
     for k in ("also_in", "only_on"):
         if app.get(k):
             e[k] = app[k]
-    if app.get("check", "").startswith("deb:"):
-        e["check"] = app["check"]
+    # ASCAT-031: a check that is not a command tells the Store the app is installed.
+    chk = app.get("check", "")
+    if chk.startswith(("deb:", "font=")) or chk == "consolefonts":
+        e["check"] = chk
     if af.gh_repo(app.get("homepage")) in released:
         e["releases"] = True
     r = app.get("install", {}).get("recipe")
@@ -139,7 +141,8 @@ def suite_lines(apps, collections, repology):
         for i in c["apps"]:
             a = apps[i]
             inst = a.get("install", {})
-            check = a.get("check", a.get("bin", ""))
+            # deb:NAME is deb=NAME in the suite list, where ':' separates fields.
+            check = a.get("check", a.get("bin", "")).replace("deb:", "deb=", 1)
             if inst.get("script"):
                 scripts.append([size, "script", inst["script"]])
             elif check:

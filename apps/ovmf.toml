@@ -1,9 +1,16 @@
 id = "ovmf"
 name = "ovmf"
-store = false
+bin = "ovmf"
+check = "deb:ovmf"
+category = "Docker/LXC/K8s"
+description = "UEFI firmware for 64-bit x86 virtual machines"
+homepage = "http://www.tianocore.org"
 
 [install.pkg]
 apt = "ovmf"
 dnf = "edk2-ovmf"
 pacman = "edk2-ovmf"
 brew = ""
+
+[source]
+lists = ["tetron"]

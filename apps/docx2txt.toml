@@ -1,10 +1,17 @@
 id = "docx2txt"
 name = "docx2txt"
+bin = "docx2txt"
 check = "docx2txt"
-store = false
+category = "Productivity"
+description = "Convert Microsoft OOXML files to plain text"
+homepage = "http://docx2txt.sourceforge.net"
+cli = true
 
 [install.pkg]
 apt = "docx2txt"
 dnf = ""
 pacman = ""
 brew = ""
+
+[source]
+lists = ["tetron"]

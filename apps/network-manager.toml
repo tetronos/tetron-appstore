@@ -1,11 +1,18 @@
 id = "network-manager"
 name = "network-manager"
+bin = "nmcli"
 check = "nmcli"
+category = "Miscellaneous"
+description = "Network management framework (daemon and userspace tools)"
+homepage = "https://wiki.gnome.org/Projects/NetworkManager"
+cli = true
 group = "services"
-store = false
 
 [install.pkg]
 apt = "network-manager"
 dnf = "NetworkManager"
 pacman = "networkmanager"
 brew = ""
+
+[source]
+lists = ["tetron"]

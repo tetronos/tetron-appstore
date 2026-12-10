@@ -1,10 +1,16 @@
 id = "pulsemixer"
 name = "pulsemixer"
+bin = "pulsemixer"
 check = "pulsemixer"
-store = false
+category = "Multimedia"
+description = "Command-line mixer for PulseAudio with a curses interface"
+homepage = "https://github.com/GeorgeFilipkin/pulsemixer"
 
 [install.pkg]
 apt = "pulsemixer"
 dnf = ""
 pacman = "pulsemixer"
 brew = ""
+
+[source]
+lists = ["tetron"]

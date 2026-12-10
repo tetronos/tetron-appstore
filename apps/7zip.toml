@@ -1,7 +1,11 @@
 id = "7zip"
 name = "7zip"
+bin = "7z"
 check = "7z|7zz"
-store = false
+category = "File Managers"
+description = "7-Zip file archiver with a high compression ratio"
+homepage = "https://www.7-zip.org/"
+cli = true
 
 [install]
 deb = "7zip | p7zip-full"
@@ -11,3 +15,6 @@ apt = "7zip"
 dnf = "7zip"
 pacman = "7zip"
 brew = "sevenzip"
+
+[source]
+lists = ["tetron"]

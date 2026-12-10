@@ -1,9 +1,21 @@
 id = "freebuff"
 name = "freebuff"
-store = false
+bin = "freebuff"
+category = "Development"
+description = "Codebuff's free coding agent for the terminal"
+homepage = "https://www.npmjs.com/package/freebuff"
 
 [notes]
 how = "the native binary its npm launcher fetches from codebuff.com, checked against the sha256 the npm package lists, into ~/.local/share/freebuff linked from ~/.local/bin (Linux); Settings > Updates replaces it the same way"
 
 [install]
 script = "freebuff"
+
+[install.recipe]
+install = "npm install -g freebuff"
+method = "npm"
+os = ["linux", "macos"]
+verified = true
+
+[source]
+lists = ["tetron"]

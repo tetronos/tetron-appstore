@@ -1,10 +1,17 @@
 id = "gdisk"
 name = "gdisk"
+bin = "gdisk"
 check = "gdisk"
-store = false
+category = "Miscellaneous"
+description = "GPT fdisk text-mode partitioning tool"
+homepage = "http://sourceforge.net/projects/gptfdisk/"
+cli = true
 
 [install.pkg]
 apt = "gdisk"
 dnf = "gdisk"
 pacman = "gptfdisk"
 brew = ""
+
+[source]
+lists = ["tetron"]

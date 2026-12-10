@@ -1,10 +1,17 @@
 id = "psmisc"
 name = "psmisc"
+bin = "pstree"
 check = "pstree"
-store = false
+category = "Miscellaneous"
+description = "Process tools: killall, fuser and pstree"
+homepage = "http://psmisc.sf.net/"
+cli = true
 
 [install.pkg]
 apt = "psmisc"
 dnf = "psmisc"
 pacman = "psmisc"
 brew = "pstree"
+
+[source]
+lists = ["tetron"]

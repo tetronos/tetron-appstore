@@ -1,10 +1,17 @@
 id = "sysstat"
 name = "sysstat"
+bin = "sar"
 check = "sar"
-store = false
+category = "Dashboards"
+description = "System performance tools: sar, iostat, mpstat"
+homepage = "https://sysstat.github.io/"
+cli = true
 
 [install.pkg]
 apt = "sysstat"
 dnf = "sysstat"
 pacman = "sysstat"
 brew = ""
+
+[source]
+lists = ["tetron"]

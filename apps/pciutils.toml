@@ -1,10 +1,17 @@
 id = "pciutils"
 name = "pciutils"
+bin = "lspci"
 check = "lspci"
-store = false
+category = "Miscellaneous"
+description = "List and inspect PCI devices (lspci)"
+homepage = "https://mj.ucw.cz/sw/pciutils/"
+cli = true
 
 [install.pkg]
 apt = "pciutils"
 dnf = "pciutils"
 pacman = "pciutils"
 brew = ""
+
+[source]
+lists = ["tetron"]

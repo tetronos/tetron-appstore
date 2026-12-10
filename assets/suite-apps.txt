@@ -90,6 +90,7 @@ recommended:apps:pandoc:pandoc:pandoc-cli:pandoc-cli:pandoc
 recommended:apps:docx2txt:docx2txt:::
 recommended:apps:catdoc:catdoc:catdoc:catdoc:
 recommended:apps:hunspell:hunspell:hunspell:hunspell:hunspell
+recommended:apps:deb=hunspell-en-us:hunspell-en-us:hunspell-en-US:hunspell-en_us:
 recommended:apps:sc-im:sc-im:sc-im::sc-im
 recommended:apps:visidata:visidata:visidata:visidata:visidata
 recommended:apps:calcurse:calcurse:calcurse:calcurse:calcurse
@@ -100,6 +101,7 @@ recommended:apps:lazygit:lazygit::lazygit:lazygit
 recommended:apps:delta:git-delta:git-delta:git-delta:git-delta
 recommended:apps:batcat|bat:bat:bat:bat:bat
 recommended:apps:gh:gh:gh:github-cli:gh
+recommended:apps:deb=python3-venv:python3-venv:::
 recommended:apps:tetron-aimode:tetron-aimode:::
 recommended:apps:btop:btop:btop:btop:btop
 recommended:apps:duf:duf:duf:duf:duf
@@ -149,6 +151,7 @@ extras:apps:clin::::
 extras:apps:lazycut::::lazycut
 extras:apps:qemu-system-x86_64:qemu-system-x86:qemu-system-x86:qemu-system-x86:qemu
 extras:apps:qemu-img:qemu-utils:qemu-img:qemu-img:qemu
+extras:apps:deb=ovmf:ovmf:edk2-ovmf:edk2-ovmf:
 extras:apps:vm-curator::::
 extras:apps:dfdu::::
 extras:apps:gitoui::::

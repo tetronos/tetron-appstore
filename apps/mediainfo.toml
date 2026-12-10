@@ -1,10 +1,17 @@
 id = "mediainfo"
 name = "mediainfo"
+bin = "mediainfo"
 check = "mediainfo"
-store = false
+category = "Multimedia"
+description = "Command-line utility for reading information from audio/video files"
+homepage = "https://mediaarea.net/MediaInfo"
+cli = true
 
 [install.pkg]
 apt = "mediainfo"
 dnf = "mediainfo"
 pacman = "mediainfo"
 brew = "media-info"
+
+[source]
+lists = ["tetron"]

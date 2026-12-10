@@ -1,10 +1,16 @@
 id = "testdisk"
 name = "testdisk"
+bin = "testdisk"
 check = "testdisk"
-store = false
+category = "Miscellaneous"
+description = "Partition scanner and disk recovery tool, and PhotoRec file recovery tool"
+homepage = "https://www.cgsecurity.org/wiki/TestDisk"
 
 [install.pkg]
 apt = "testdisk"
 dnf = "testdisk"
 pacman = "testdisk"
 brew = "testdisk"
+
+[source]
+lists = ["tetron"]

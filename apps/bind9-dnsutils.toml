@@ -1,10 +1,17 @@
 id = "bind9-dnsutils"
 name = "bind9-dnsutils"
+bin = "dig"
 check = "dig"
-store = false
+category = "Miscellaneous"
+description = "DNS lookup tools: dig, nslookup and host"
+homepage = "https://www.isc.org/downloads/bind/"
+cli = true
 
 [install.pkg]
 apt = "bind9-dnsutils"
 dnf = "bind-utils"
 pacman = "bind"
 brew = "bind"
+
+[source]
+lists = ["tetron"]

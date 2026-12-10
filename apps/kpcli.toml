@@ -1,10 +1,17 @@
 id = "kpcli"
 name = "kpcli"
+bin = "kpcli"
 check = "kpcli"
-store = false
+category = "Productivity"
+description = "Command line interface to KeePassX password manager databases"
+homepage = "https://sourceforge.net/projects/kpcli/"
+cli = true
 
 [install.pkg]
 apt = "kpcli"
 dnf = ""
 pacman = ""
 brew = ""
+
+[source]
+lists = ["tetron"]

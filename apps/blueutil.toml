@@ -1,10 +1,17 @@
 id = "blueutil"
 name = "blueutil"
+bin = "blueutil"
 check = "blueutil"
-store = false
+category = "Miscellaneous"
+description = "Bluetooth on macOS from the command line"
+homepage = "https://github.com/toy/blueutil"
+cli = true
 
 [install.pkg]
 apt = ""
 dnf = ""
 pacman = ""
 brew = "blueutil"
+
+[source]
+lists = ["tetron"]

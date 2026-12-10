@@ -1,10 +1,17 @@
 id = "git"
 name = "git"
+bin = "git"
 check = "git"
-store = false
+category = "Development"
+description = "Fast, scalable, distributed revision control system"
+homepage = "https://git-scm.com/"
+cli = true
 
 [install.pkg]
 apt = "git"
 dnf = "git"
 pacman = "git"
 brew = "git"
+
+[source]
+lists = ["tetron"]

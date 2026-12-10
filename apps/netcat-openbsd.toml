@@ -1,10 +1,17 @@
 id = "netcat-openbsd"
 name = "netcat-openbsd"
+bin = "nc"
 check = "nc"
-store = false
+category = "Miscellaneous"
+description = "TCP/IP swiss army knife"
+homepage = "https://salsa.debian.org/debian/netcat-openbsd"
+cli = true
 
 [install.pkg]
 apt = "netcat-openbsd"
 dnf = "netcat"
 pacman = "openbsd-netcat"
 brew = "netcat"
+
+[source]
+lists = ["tetron"]

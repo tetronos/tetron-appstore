@@ -1,10 +1,17 @@
 id = "gpm"
 name = "gpm"
+bin = "gpm"
 check = "gpm"
-store = false
+category = "Miscellaneous"
+description = "General Purpose Mouse interface"
+homepage = "https://nico.schottelius.org/software/gpm/"
+cli = true
 
 [install.pkg]
 apt = "gpm"
 dnf = "gpm"
 pacman = "gpm"
 brew = ""
+
+[source]
+lists = ["tetron"]

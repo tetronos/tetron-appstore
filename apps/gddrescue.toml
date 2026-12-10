@@ -1,10 +1,17 @@
 id = "gddrescue"
 name = "gddrescue"
+bin = "ddrescue"
 check = "ddrescue"
-store = false
+category = "Miscellaneous"
+description = "GNU data recovery tool"
+homepage = "https://www.gnu.org/software/ddrescue/ddrescue.html"
+cli = true
 
 [install.pkg]
 apt = "gddrescue"
 dnf = "ddrescue"
 pacman = "ddrescue"
 brew = "ddrescue"
+
+[source]
+lists = ["tetron"]

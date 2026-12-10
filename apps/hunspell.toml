@@ -1,10 +1,17 @@
 id = "hunspell"
 name = "hunspell"
+bin = "hunspell"
 check = "hunspell"
-store = false
+category = "Productivity"
+description = "Spell checker and morphological analyzer (program)"
+homepage = "https://hunspell.github.io/"
+cli = true
 
 [install.pkg]
 apt = "hunspell"
 dnf = "hunspell"
 pacman = "hunspell"
 brew = "hunspell"
+
+[source]
+lists = ["tetron"]

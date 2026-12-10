@@ -1,10 +1,17 @@
 id = "btfs"
 name = "btfs"
+bin = "btfs"
 check = "btfs"
-store = false
+category = "Miscellaneous"
+description = "Access torrent files as a filesystem"
+homepage = "https://github.com/johang/btfs"
+cli = true
 
 [install.pkg]
 apt = "btfs"
 dnf = "btfs"
 pacman = ""
 brew = ""
+
+[source]
+lists = ["tetron"]

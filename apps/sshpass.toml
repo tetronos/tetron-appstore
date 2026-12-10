@@ -1,10 +1,17 @@
 id = "sshpass"
 name = "sshpass"
+bin = "sshpass"
 check = "sshpass"
-store = false
+category = "Miscellaneous"
+description = "Non-interactive ssh password authentication"
+homepage = "https://sourceforge.net/projects/sshpass"
+cli = true
 
 [install.pkg]
 apt = "sshpass"
 dnf = "sshpass"
 pacman = "sshpass"
 brew = "sshpass"
+
+[source]
+lists = ["tetron"]

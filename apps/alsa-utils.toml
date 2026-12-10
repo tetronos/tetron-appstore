@@ -1,10 +1,16 @@
 id = "alsa-utils"
 name = "alsa-utils"
+bin = "alsamixer"
 check = "alsamixer"
-store = false
+category = "Multimedia"
+description = "Utilities for configuring and using ALSA"
+homepage = "https://www.alsa-project.org/"
 
 [install.pkg]
 apt = "alsa-utils"
 dnf = "alsa-utils"
 pacman = "alsa-utils"
 brew = ""
+
+[source]
+lists = ["tetron"]

@@ -1,10 +1,17 @@
 id = "poppler-utils"
 name = "poppler-utils"
+bin = "pdftoppm"
 check = "pdftoppm"
-store = false
+category = "Productivity"
+description = "PDF tools: pdftotext, pdftoppm, pdfinfo and more"
+homepage = "https://poppler.freedesktop.org/"
+cli = true
 
 [install.pkg]
 apt = "poppler-utils"
 dnf = "poppler-utils"
 pacman = "poppler"
 brew = "poppler"
+
+[source]
+lists = ["tetron"]

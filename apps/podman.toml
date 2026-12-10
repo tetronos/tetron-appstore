@@ -1,10 +1,17 @@
 id = "podman"
 name = "podman"
+bin = "podman"
 check = "podman"
-store = false
+category = "Docker/LXC/K8s"
+description = "Tool to manage containers and pods"
+homepage = "https://github.com/containers/podman"
+cli = true
 
 [install.pkg]
 apt = "podman"
 dnf = "podman"
 pacman = "podman"
 brew = "podman"
+
+[source]
+lists = ["tetron"]

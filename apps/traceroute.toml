@@ -1,10 +1,17 @@
 id = "traceroute"
 name = "traceroute"
+bin = "traceroute"
 check = "traceroute"
-store = false
+category = "Miscellaneous"
+description = "Traces the route taken by packets over an IPv4/IPv6 network"
+homepage = "https://traceroute.sourceforge.net/"
+cli = true
 
 [install.pkg]
 apt = "traceroute"
 dnf = "traceroute"
 pacman = "traceroute"
 brew = ""
+
+[source]
+lists = ["tetron"]

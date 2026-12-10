@@ -1,10 +1,16 @@
 id = "qalc"
 name = "qalc"
+bin = "qalc"
 check = "qalc"
-store = false
+category = "Productivity"
+description = "Powerful and easy to use command line calculator"
+homepage = "https://qalculate.github.io/"
 
 [install.pkg]
 apt = "qalc"
 dnf = "qalculate"
 pacman = "libqalculate"
 brew = "libqalculate"
+
+[source]
+lists = ["tetron"]

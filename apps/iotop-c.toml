@@ -1,10 +1,16 @@
 id = "iotop-c"
 name = "iotop-c"
+bin = "iotop-c"
 check = "iotop-c"
-store = false
+category = "Dashboards"
+description = "Simple top-like I/O monitor (implemented in C)"
+homepage = "https://github.com/Tomas-M/iotop"
 
 [install.pkg]
 apt = "iotop-c"
 dnf = "iotop-c"
 pacman = ""
 brew = ""
+
+[source]
+lists = ["tetron"]

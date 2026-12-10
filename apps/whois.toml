@@ -1,10 +1,17 @@
 id = "whois"
 name = "whois"
+bin = "whois"
 check = "whois"
-store = false
+category = "Miscellaneous"
+description = "Intelligent WHOIS client"
+homepage = "https://github.com/rfc1036/whois"
+cli = true
 
 [install.pkg]
 apt = "whois"
 dnf = "whois"
 pacman = "whois"
 brew = "whois"
+
+[source]
+lists = ["tetron"]
