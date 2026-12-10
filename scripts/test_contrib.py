@@ -42,6 +42,18 @@ class AssetPattern(unittest.TestCase):
     def test_none(self):
         self.assertIsNone(ta.asset_pattern(["x.zip", "x-darwin.tar.gz"], "amd64", "1"))
 
+    def test_tar_xz_before_deb(self):
+        self.assertEqual(ta.asset_pattern(["y-x86_64-unknown-linux-musl.tar.xz", "y-gui-x86_64.deb"], "amd64", "1"),
+                         "y-x86_64-unknown-linux-musl.tar.xz")
+
+    def test_bare_executable_last(self):
+        self.assertEqual(ta.asset_pattern(["z-x86_64-unknown-linux-musl", "z-aarch64-unknown-linux-musl"], "arm64", "v0.1"),
+                         "z-aarch64-unknown-linux-musl")
+        self.assertEqual(ta.asset_pattern(["z-linux-x86_64", "z_1_amd64.deb"], "amd64", "1"), "z_*_amd64.deb")
+
+    def test_not_bare(self):
+        self.assertIsNone(ta.asset_pattern(["z-x86_64.AppImage", "z-linux-x86_64.rpm", "z-x86_64-apple-darwin"], "amd64", "1"))
+
 
 class NewApp(unittest.TestCase):
     def fetch(self, path):

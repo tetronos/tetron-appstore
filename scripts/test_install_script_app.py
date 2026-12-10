@@ -24,16 +24,21 @@ class InstallScriptApp(unittest.TestCase):
         self.home = self.tmp / "home"
         self.home.mkdir()
 
-    def serve(self, digest=None):
-        """A fake GitHub API for repo o/r with one .tar.gz holding `demo`."""
-        buf = io.BytesIO()
-        with tarfile.open(fileobj=buf, mode="w:gz") as t:
-            data = b"#!/bin/sh\necho demo\n"
-            info = tarfile.TarInfo("demo-1/demo")
-            info.size, info.mode = len(data), 0o755
-            t.addfile(info, io.BytesIO(data))
-        asset = self.tmp / "demo-1-linux.tar.gz"
-        asset.write_bytes(buf.getvalue())
+    def serve(self, digest=None, kind="tar.gz"):
+        """A fake GitHub API for repo o/r with one asset holding `demo`:
+        a .tar.gz, a .tar.xz, or (kind "bin") the bare executable."""
+        data = b"#!/bin/sh\necho demo\n"
+        if kind == "bin":
+            asset = self.tmp / "demo-1-linux-musl"
+            asset.write_bytes(data)
+        else:
+            buf = io.BytesIO()
+            with tarfile.open(fileobj=buf, mode="w:" + kind.split(".")[1]) as t:
+                info = tarfile.TarInfo("demo-1/demo")
+                info.size, info.mode = len(data), 0o755
+                t.addfile(info, io.BytesIO(data))
+            asset = self.tmp / f"demo-1-linux.{kind}"
+            asset.write_bytes(buf.getvalue())
         api = self.tmp / "api" / "repos" / "o" / "r" / "releases"
         api.mkdir(parents=True)
         sha = digest or hashlib.sha256(asset.read_bytes()).hexdigest()
@@ -49,6 +54,21 @@ class InstallScriptApp(unittest.TestCase):
         self.serve()
         r = self.run_script("release", "demo", "o/r", "demo-*-linux.tar.gz", "demo-*-linux.tar.gz")
         self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertTrue(os.access(self.home / ".local/bin/demo", os.X_OK))
+
+    @unittest.skipUnless(platform.system() == "Linux" and platform.machine() in ("x86_64", "aarch64"), "Linux release path")
+    def test_release_tar_xz_installed(self):
+        self.serve(kind="tar.xz")
+        r = self.run_script("release", "demo", "o/r", "demo-*-linux.tar.xz", "demo-*-linux.tar.xz")
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertTrue(os.access(self.home / ".local/bin/demo", os.X_OK))
+
+    @unittest.skipUnless(platform.system() == "Linux" and platform.machine() in ("x86_64", "aarch64"), "Linux release path")
+    def test_release_bare_executable_installed_as_check(self):
+        self.serve(kind="bin")
+        r = self.run_script("release", "demo", "o/r", "demo-*-linux-musl", "demo-*-linux-musl")
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertEqual((self.home / ".local/bin/demo").read_bytes(), b"#!/bin/sh\necho demo\n")
         self.assertTrue(os.access(self.home / ".local/bin/demo", os.X_OK))
 
     @unittest.skipUnless(platform.system() == "Linux" and platform.machine() in ("x86_64", "aarch64"), "Linux release path")
