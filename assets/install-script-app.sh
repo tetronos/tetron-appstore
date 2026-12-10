@@ -253,9 +253,10 @@ install_tetron_browser() {
   rm -rf "$tmp"
 }
 
-# A GitHub release asset: a .deb with apt (Debian and Ubuntu only), or a
-# .tar.gz whose CHECK command goes to ~/.local/bin, checked against the
-# SHA256 digest GitHub lists for it.
+# A GitHub release asset: a .deb with apt (Debian and Ubuntu only), a
+# .tar.gz or .tar.xz whose CHECK command goes to ~/.local/bin, or a bare
+# executable installed there as CHECK; checked against the SHA256 digest
+# GitHub lists for it.
 GH_API="${TETRON_GH_API:-https://api.github.com}"
 asset_digest() {  # REPO GLOB: "name url sha256" of the latest release's asset matching GLOB
   local re; re="$(printf '%s' "$2" | sed 's/[.]/\\./g; s/[*]/[^"]*/g')"
@@ -280,12 +281,14 @@ install_from_release() {  # CHECK REPO AMD64 ARM64
   if [ "$got" != "$want" ]; then fail "$check: checksum mismatch for $name; not installed" "$check"; rm -rf "$tmp"; return; fi
   case "$name" in
     *.deb) $SUDO env DEBIAN_FRONTEND=noninteractive apt-get install -y "$tmp/$name" || fail "$check: apt could not install $name" "$check" ;;
-    *.tar.gz)
+    *.tar.gz|*.tar.xz)
       mkdir -p "$tmp/x" "$HOME/.local/bin"
       bin=""
-      tar -xzf "$tmp/$name" -C "$tmp/x" && bin="$(find "$tmp/x" -type f -name "$check" | head -1)"
+      tar -xf "$tmp/$name" -C "$tmp/x" && bin="$(find "$tmp/x" -type f -name "$check" | head -1)"
       if [ -n "$bin" ]; then install -m 755 "$bin" "$HOME/.local/bin/$check"; else fail "$check: no $check in $name" "$check"; fi ;;
-    *) fail "$check: unknown asset type $name" "$check" ;;
+    *.zip|*.rpm|*.apk|*.AppImage|*.whl|*.dmg|*.exe|*.gz|*.xz|*.bz2|*.zst) fail "$check: unknown asset type $name" "$check" ;;
+    *)  # a bare executable, such as foo-x86_64-unknown-linux-musl
+      mkdir -p "$HOME/.local/bin" && install -m 755 "$tmp/$name" "$HOME/.local/bin/$check" ;;
   esac
   rm -rf "$tmp"
 }

@@ -27,10 +27,20 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import appfiles as af  # noqa: E402
 import check_catalog as cc  # noqa: E402
 
-# Asset words per architecture, and the formats the suite installer unpacks
-# (tetron-wm install_from_release: .tar.gz, or .deb on Debian and Ubuntu).
+# Asset words per architecture, and the formats the suite installer takes
+# (assets/install-script-app.sh install_from_release: .tar.gz, .tar.xz, .deb
+# on Debian and Ubuntu, or a bare executable), in order of preference.
 ARCH = {"amd64": ("x86_64", "amd64", "x64"), "arm64": ("aarch64", "arm64")}
-FORMATS = (".tar.gz", ".deb")
+FORMATS = (".tar.gz", ".tar.xz", ".deb", "")
+BARE_ENDS = ("musl", "gnu", "linux", "x86_64", "amd64", "x64", "aarch64", "arm64")
+
+
+def asset_format(low):
+    """The FORMATS entry of a lower-case asset name, or None."""
+    for f in FORMATS[:-1]:
+        if low.endswith(f):
+            return f
+    return "" if low.endswith(BARE_ENDS) else None
 
 
 def api(path, fetch=None):
@@ -52,16 +62,18 @@ def api(path, fetch=None):
 
 def asset_pattern(names, arch, tag):
     """The best Linux asset of one architecture as a pattern with the version
-    as *: a .tar.gz before a .deb, a static (musl) build before others."""
+    as *: a .tar.gz, then a .tar.xz, then a .deb, then a bare executable; a
+    static (musl) build before others."""
     words = ARCH[arch]
 
     def score(n):
         low = n.lower()
-        if not any(low.endswith(f) for f in FORMATS) or not any(w in low for w in words):
+        f = asset_format(low)
+        if f is None or not any(w in low for w in words):
             return None
-        if "linux" not in low and not low.endswith(".deb"):
+        if "linux" not in low and f != ".deb":
             return None
-        return (FORMATS.index(next(f for f in FORMATS if low.endswith(f))), "musl" not in low, len(n))
+        return (FORMATS.index(f), "musl" not in low, len(n))
     ok = sorted((s, n) for n in names if (s := score(n)) is not None)
     if not ok:
         return None

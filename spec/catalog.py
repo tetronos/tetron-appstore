@@ -310,9 +310,10 @@ class NewAppHelper(Requirement):
 
     `scripts/tetron-app new <github-url>` writes `apps/<id>.toml` from the
     repository's metadata (name, description, license, homepage) and its
-    latest release assets (amd64 and arm64 patterns: a Linux `.tar.gz`, a
-    static build first, else a `.deb`, the formats the suite installer
-    unpacks; the version becomes `*`), leaving `category` and `tip` for the
+    latest release assets (amd64 and arm64 patterns: a Linux `.tar.gz`, then
+    a `.tar.xz`, then a `.deb`, then a bare executable, a static build first
+    in each, the formats the suite installer takes; the version becomes
+    `*`), leaving `category` and `tip` for the
     contributor to fill in. It refuses a repository that already has an app
     file and an id already used as an id or alias.
     """
