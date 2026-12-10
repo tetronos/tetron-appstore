@@ -13,11 +13,10 @@ dnf = "uv"
 pacman = "uv"
 brew = "uv"
 
-[install.recipe]
-install = "curl -LsSf https://astral.sh/uv/install.sh | sh"
-method = "script"
-os = ["linux", "macos"]
-verified = true
+[install.release]
+repo = "astral-sh/uv"
+amd64 = "uv-x86_64-unknown-linux-musl.tar.gz"
+arm64 = "uv-aarch64-unknown-linux-musl.tar.gz"
 
 [source]
 lists = ["tetron"]
