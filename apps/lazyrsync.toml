@@ -5,6 +5,11 @@ category = "Miscellaneous"
 description = "A friendly TUI for rsync."
 homepage = "https://github.com/westpoint-io/lazyrsync"
 
+[install.release]
+repo = "westpoint-io/lazyrsync"
+amd64 = "lazyrsync-x86_64-unknown-linux-musl.tar.gz"
+arm64 = "lazyrsync-aarch64-unknown-linux-musl.tar.gz"
+
 [install.recipe]
 install = "brew install lazyrsync"
 method = "brew"

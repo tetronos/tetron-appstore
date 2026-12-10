@@ -1,0 +1,15 @@
+id = "gitoui"
+name = "gitoui"
+bin = "gitoui"
+category = "Development"
+description = "A terminal UI (TUI) for git with a rich commit graph, written in Rust"
+homepage = "https://github.com/NayJi7/gitoui"
+license = "MIT"
+
+[install.release]
+repo = "NayJi7/gitoui"
+amd64 = "gitoui-*-x86_64-unknown-linux-musl.tar.gz"
+arm64 = "gitoui-*-aarch64-unknown-linux-musl.tar.gz"
+
+[source]
+lists = ["tetron"]

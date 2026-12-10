@@ -5,6 +5,11 @@ category = "Miscellaneous"
 description = "A TUI package manager for APT-based Linux distributions."
 homepage = "https://github.com/mexirica/aptui"
 
+[install.release]
+repo = "mexirica/aptui"
+amd64 = "aptui_*_linux_amd64.tar.gz"
+arm64 = "aptui_*_linux_arm64.tar.gz"
+
 [install.recipe]
 install = "go install github.com/mexirica/aptui@latest"
 method = "go"

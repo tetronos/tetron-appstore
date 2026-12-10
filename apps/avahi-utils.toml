@@ -1,0 +1,10 @@
+id = "avahi-utils"
+name = "avahi-utils"
+check = "avahi-browse"
+store = false
+
+[install.pkg]
+apt = "avahi-utils"
+dnf = "avahi-tools"
+pacman = "avahi"
+brew = ""

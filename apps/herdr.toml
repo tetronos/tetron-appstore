@@ -5,6 +5,11 @@ category = "AI"
 description = "An agent multiplexer for your terminal: run every coding agent in one place with persistent sessions and at-a-glance blocked/working/done state, like tmux rebuilt for agents."
 homepage = "https://herdr.dev"
 
+[install.release]
+repo = "ogulcancelik/herdr"
+amd64 = "herdr-linux-x86_64"
+arm64 = "herdr-linux-aarch64"
+
 [install.recipe]
 install = "brew install herdr"
 method = "brew"

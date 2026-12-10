@@ -1,0 +1,14 @@
+id = "termisprite"
+name = "termisprite"
+bin = "termisprite"
+category = "Multimedia"
+description = "Terminal pixel art sprite editor"
+homepage = "https://github.com/JavierCladellas/termisprite"
+license = "GPL-3.0"
+
+[install.release]
+repo = "JavierCladellas/termisprite"
+amd64 = "termisprite-*-Linux.deb"
+
+[source]
+lists = ["tetron"]

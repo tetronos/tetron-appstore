@@ -6,6 +6,11 @@ description = "The CSV magician."
 homepage = "https://github.com/medialab/xan"
 cli = true
 
+[install.release]
+repo = "medialab/xan"
+amd64 = "xan-x86_64-unknown-linux-musl.tar.gz"
+arm64 = "xan-aarch64-unknown-linux-gnu.tar.gz"
+
 [install.recipe]
 install = "brew install xan"
 method = "brew"

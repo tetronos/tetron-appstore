@@ -1,0 +1,10 @@
+id = "pciutils"
+name = "pciutils"
+check = "lspci"
+store = false
+
+[install.pkg]
+apt = "pciutils"
+dnf = "pciutils"
+pacman = "pciutils"
+brew = ""

@@ -1,0 +1,10 @@
+id = "onionshare-cli"
+name = "onionshare-cli"
+check = "onionshare-cli"
+store = false
+
+[install.pkg]
+apt = "onionshare-cli"
+dnf = ""
+pacman = ""
+brew = ""

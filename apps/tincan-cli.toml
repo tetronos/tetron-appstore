@@ -1,0 +1,15 @@
+id = "tincan-cli"
+name = "tincan-cli"
+bin = "tincan"
+category = "Messaging"
+description = "Serverless peer-to-peer voice and text chat for your terminal. No accounts or central server. Peers connect directly over encrypted QUIC."
+homepage = "https://github.com/bilalyazicioglu/tincan-cli"
+license = "MIT"
+
+[install.release]
+repo = "bilalyazicioglu/tincan-cli"
+amd64 = "tincan-x86_64-unknown-linux-gnu.tar.gz"
+arm64 = "tincan-aarch64-unknown-linux-gnu.tar.gz"
+
+[source]
+lists = ["tetron"]

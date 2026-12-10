@@ -1,0 +1,10 @@
+id = "lsof"
+name = "lsof"
+check = "lsof"
+store = false
+
+[install.pkg]
+apt = "lsof"
+dnf = "lsof"
+pacman = "lsof"
+brew = "lsof"

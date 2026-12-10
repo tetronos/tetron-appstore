@@ -1,0 +1,15 @@
+id = "lazyfwd"
+name = "lazyfwd"
+bin = "lazyfwd"
+category = "Miscellaneous"
+description = "Manage SSH port forwards in a TUI"
+homepage = "https://github.com/glattziehen/lazyfwd"
+license = "MIT"
+
+[install.release]
+repo = "glattziehen/lazyfwd"
+amd64 = "lazyfwd_*_linux_amd64.tar.gz"
+arm64 = "lazyfwd_*_linux_arm64.tar.gz"
+
+[source]
+lists = ["tetron"]

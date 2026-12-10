@@ -1,0 +1,9 @@
+id = "ovmf"
+name = "ovmf"
+store = false
+
+[install.pkg]
+apt = "ovmf"
+dnf = "edk2-ovmf"
+pacman = "edk2-ovmf"
+brew = ""

@@ -1,0 +1,10 @@
+id = "qemu-system-x86"
+name = "qemu-system-x86"
+check = "qemu-system-x86_64"
+store = false
+
+[install.pkg]
+apt = "qemu-system-x86"
+dnf = "qemu-system-x86"
+pacman = "qemu-system-x86"
+brew = "qemu"

@@ -5,5 +5,10 @@ category = "Miscellaneous"
 description = "The lazy way to find duplicates in your Terminal. Easily find duplicates, preview them and delete them."
 homepage = "https://github.com/karimz1/dupster"
 
+[install.release]
+repo = "karimz1/dupster"
+amd64 = "dupster-linux-amd64"
+arm64 = "dupster-linux-arm64"
+
 [source]
 lists = ["awesome-tuis"]

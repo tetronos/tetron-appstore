@@ -1,0 +1,10 @@
+id = "usbutils"
+name = "usbutils"
+check = "lsusb"
+store = false
+
+[install.pkg]
+apt = "usbutils"
+dnf = "usbutils"
+pacman = "usbutils"
+brew = ""

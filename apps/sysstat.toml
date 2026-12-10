@@ -1,0 +1,10 @@
+id = "sysstat"
+name = "sysstat"
+check = "sar"
+store = false
+
+[install.pkg]
+apt = "sysstat"
+dnf = "sysstat"
+pacman = "sysstat"
+brew = ""

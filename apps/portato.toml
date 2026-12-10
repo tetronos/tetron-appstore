@@ -1,0 +1,15 @@
+id = "portato"
+name = "portato"
+bin = "portato"
+category = "Miscellaneous"
+description = "SSH port-forwarding manager with a TUI — toggle local, remote and SOCKS5 tunnels from one screen. Single Go binary, background daemon, autostart."
+homepage = "https://github.com/portuber/portato"
+license = "MIT"
+
+[install.release]
+repo = "portuber/portato"
+amd64 = "portato_*_linux_x86_64.tar.gz"
+arm64 = "portato_*_linux_arm64.tar.gz"
+
+[source]
+lists = ["tetron"]

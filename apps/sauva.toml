@@ -1,0 +1,15 @@
+id = "sauva"
+name = "sauva"
+bin = "sauva"
+category = "Miscellaneous"
+description = "Terminal Unicode Explorer"
+homepage = "https://github.com/lusingander/sauva"
+license = "MIT"
+
+[install.release]
+repo = "lusingander/sauva"
+amd64 = "sauva-*-x86_64-unknown-linux-musl.tar.gz"
+arm64 = "sauva-*-aarch64-unknown-linux-musl.tar.gz"
+
+[source]
+lists = ["tetron"]

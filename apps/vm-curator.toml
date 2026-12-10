@@ -1,0 +1,14 @@
+id = "vm-curator"
+name = "vm-curator"
+bin = "vm-curator"
+category = "Docker/LXC/K8s"
+description = "A fast and friendly TUI to build and manage QEMU/KVM virtual machines for desktop use with working 3D acceleration (para-virtualized and pass-through.)"
+homepage = "https://github.com/mroboff/vm-curator"
+license = "MIT"
+
+[install.release]
+repo = "mroboff/vm-curator"
+amd64 = "vm-curator-*-linux-x86_64.tar.gz"
+
+[source]
+lists = ["tetron"]

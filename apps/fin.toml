@@ -1,0 +1,15 @@
+id = "fin"
+name = "fin"
+bin = "fin"
+category = "Multimedia"
+description = "A neon-electric TUI Jellyfin & Subsonic client - powered by Rockbox, mpv, Chromecast & UPnP MediaRenderer"
+homepage = "https://github.com/tsirysndr/fin"
+license = "MPL-2.0"
+
+[install.release]
+repo = "tsirysndr/fin"
+amd64 = "fin-*-linux-amd64.tar.gz"
+arm64 = "fin-*-linux-aarch64.tar.gz"
+
+[source]
+lists = ["tetron"]

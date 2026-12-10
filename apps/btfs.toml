@@ -1,0 +1,10 @@
+id = "btfs"
+name = "btfs"
+check = "btfs"
+store = false
+
+[install.pkg]
+apt = "btfs"
+dnf = "btfs"
+pacman = ""
+brew = ""

@@ -1,0 +1,10 @@
+id = "iotop-c"
+name = "iotop-c"
+check = "iotop-c"
+store = false
+
+[install.pkg]
+apt = "iotop-c"
+dnf = "iotop-c"
+pacman = ""
+brew = ""

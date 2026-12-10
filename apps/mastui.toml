@@ -5,6 +5,10 @@ category = "Messaging"
 description = "Mastodon TUI"
 homepage = "https://github.com/kimusan/mastui"
 
+[install.release]
+repo = "kimusan/mastui"
+amd64 = "mastui_*_amd64.deb"
+
 [install.recipe]
 install = "pipx install mastui"
 method = "pipx"

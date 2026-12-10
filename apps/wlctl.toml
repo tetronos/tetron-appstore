@@ -1,0 +1,15 @@
+id = "wlctl"
+name = "wlctl"
+bin = "wlctl"
+category = "Miscellaneous"
+description = "TUI for managing wifi/ethernet/vpn on Linux with Network Manager"
+homepage = "https://github.com/aashish-thapa/wlctl"
+license = "GPL-3.0"
+
+[install.release]
+repo = "aashish-thapa/wlctl"
+amd64 = "wlctl-x86_64-unknown-linux-musl"
+arm64 = "wlctl-aarch64-unknown-linux-musl"
+
+[source]
+lists = ["tetron"]
