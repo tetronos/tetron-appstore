@@ -526,6 +526,8 @@
     "brew": "herdr"
    },
    "tier": "optional",
+   "set": "extras",
+   "collection": "extras",
    "sources": [
     "terminaltrove",
     "tetron"
@@ -628,9 +630,9 @@
     "requires_cwd": true,
     "tip": "Comes with its Ollama plugin (llm -m MODEL with a local Ollama). Settings > Updates upgrades it (uv tool upgrade --all); add plugins with uv tool install llm --with PLUGIN."
    },
-   "tier": "recommended",
-   "set": "recommended",
-   "collection": "recommended",
+   "tier": "optional",
+   "set": "extras",
+   "collection": "extras",
    "sources": [
     "tetron"
    ],
@@ -861,9 +863,9 @@
     "pacman": "opencode",
     "brew": "opencode"
    },
-   "tier": "default",
-   "set": "essentials",
-   "collection": "essentials",
+   "tier": "recommended",
+   "set": "recommended",
+   "collection": "recommended",
    "sources": [
     "awesome-tuis",
     "tetron"
@@ -3070,7 +3072,9 @@
    "pkg": {
     "pacman": "jolt"
    },
-   "tier": "optional",
+   "tier": "default",
+   "set": "essentials",
+   "collection": "tetron-wm-tools",
    "sources": [
     "terminaltrove"
    ]
@@ -3146,6 +3150,8 @@
     "pacman": "kmon"
    },
    "tier": "optional",
+   "set": "extras",
+   "collection": "extras",
    "sources": [
     "awesome-tuis",
     "terminaltrove",
@@ -3548,9 +3554,9 @@
     "pacman": "nethogs",
     "brew": "nethogs"
    },
-   "tier": "recommended",
-   "set": "recommended",
-   "collection": "recommended",
+   "tier": "optional",
+   "set": "extras",
+   "collection": "extras",
    "sources": [
     "awesome-tuis",
     "terminaltrove",
@@ -3719,9 +3725,9 @@
     "pacman": "nvtop",
     "brew": "nvtop"
    },
-   "tier": "recommended",
-   "set": "recommended",
-   "collection": "recommended",
+   "tier": "optional",
+   "set": "extras",
+   "collection": "extras",
    "sources": [
     "awesome-tuis",
     "terminaltrove",
@@ -4317,9 +4323,9 @@
     "dnf": "s-tui",
     "pacman": "s-tui"
    },
-   "tier": "recommended",
-   "set": "recommended",
-   "collection": "recommended",
+   "tier": "optional",
+   "set": "extras",
+   "collection": "extras",
    "sources": [
     "awesome-tuis",
     "terminaltrove",
@@ -5435,6 +5441,30 @@
    "tier": "optional",
    "sources": [
     "terminaltrove",
+    "tetron"
+   ]
+  },
+  {
+   "id": "bbv",
+   "name": "bbv",
+   "bin": "bbv",
+   "category": "Development",
+   "description": "A minimalist data plotter and viewer for exploratory data analysis: pipe tab-separated data in, get a line or scatter plot.",
+   "homepage": "https://github.com/ftonneau/bbv",
+   "recipe": {
+    "install": "mkdir -p ~/.local/bin && curl -fsSLo ~/.local/bin/bbv https://raw.githubusercontent.com/ftonneau/bbv/main/bbv && chmod 755 ~/.local/bin/bbv",
+    "method": "source",
+    "verified": false,
+    "os": [
+     "linux",
+     "macos"
+    ],
+    "tip": "Run from a pipe: `... | bbv` (line plot) or `... | bbv x` (scatter). It writes an SVG and opens it with the viewer named in BBV_BACKEND."
+   },
+   "tier": "optional",
+   "set": "extras",
+   "collection": "extras",
+   "sources": [
     "tetron"
    ]
   },
@@ -7235,6 +7265,20 @@
    ]
   },
   {
+   "id": "gitfetch",
+   "name": "gitfetch",
+   "bin": "gitfetch",
+   "category": "Development",
+   "description": "A neofetch alternative for GitHub quick view",
+   "homepage": "https://github.com/Matars/gitfetch",
+   "tier": "optional",
+   "set": "extras",
+   "collection": "extras",
+   "sources": [
+    "tetron"
+   ]
+  },
+  {
    "id": "github-cli",
    "name": "GitHub CLI",
    "bin": "gh",
@@ -7299,6 +7343,20 @@
    "tier": "optional",
    "sources": [
     "terminaltrove",
+    "tetron"
+   ]
+  },
+  {
+   "id": "gitoui",
+   "name": "gitoui",
+   "bin": "gitoui",
+   "category": "Development",
+   "description": "A terminal UI (TUI) for git with a rich commit graph, written in Rust",
+   "homepage": "https://github.com/NayJi7/gitoui",
+   "tier": "optional",
+   "set": "extras",
+   "collection": "extras",
+   "sources": [
     "tetron"
    ]
   },
@@ -8381,9 +8439,9 @@
     "pacman": "just",
     "brew": "just"
    },
-   "tier": "recommended",
-   "set": "recommended",
-   "collection": "recommended",
+   "tier": "optional",
+   "set": "extras",
+   "collection": "extras",
    "sources": [
     "terminaltrove",
     "tetron"
@@ -8952,6 +9010,20 @@
    ]
   },
   {
+   "id": "merman",
+   "name": "merman",
+   "bin": "merman-cli",
+   "category": "Development",
+   "description": "Mermaid.js, but headless, in Rust.",
+   "homepage": "https://github.com/Latias94/merman",
+   "tier": "optional",
+   "set": "extras",
+   "collection": "extras",
+   "sources": [
+    "tetron"
+   ]
+  },
+  {
    "id": "meteor",
    "name": "meteor",
    "bin": "meteor",
@@ -9067,9 +9139,9 @@
     "pacman": "mtr",
     "brew": "mtr"
    },
-   "tier": "recommended",
-   "set": "recommended",
-   "collection": "recommended",
+   "tier": "default",
+   "set": "essentials",
+   "collection": "essentials",
    "sources": [
     "terminaltrove",
     "tetron"
@@ -9145,6 +9217,29 @@
    "sources": [
     "awesome-tuis",
     "terminaltrove",
+    "tetron"
+   ]
+  },
+  {
+   "id": "netbook",
+   "name": "netbook",
+   "bin": "netbook",
+   "category": "Development",
+   "description": "A Jupyter notebook client for the terminal.",
+   "homepage": "https://github.com/lyovushka/netbook",
+   "recipe": {
+    "install": "uv tool install netbook",
+    "method": "uv",
+    "verified": false,
+    "os": [
+     "linux",
+     "macos"
+    ]
+   },
+   "tier": "optional",
+   "set": "extras",
+   "collection": "extras",
+   "sources": [
     "tetron"
    ]
   },
@@ -10088,6 +10183,8 @@
     ]
    },
    "tier": "optional",
+   "set": "extras",
+   "collection": "extras",
    "sources": [
     "awesome-tuis",
     "tetron"
@@ -11071,9 +11168,9 @@
     "dnf": "tcpdump",
     "pacman": "tcpdump"
    },
-   "tier": "recommended",
-   "set": "recommended",
-   "collection": "recommended",
+   "tier": "default",
+   "set": "essentials",
+   "collection": "essentials",
    "sources": [
     "terminaltrove",
     "tetron"
@@ -11243,9 +11340,9 @@
     "pacman": "tig",
     "brew": "tig"
    },
-   "tier": "recommended",
-   "set": "recommended",
-   "collection": "recommended",
+   "tier": "optional",
+   "set": "extras",
+   "collection": "extras",
    "sources": [
     "awesome-tuis",
     "terminaltrove",
@@ -11977,9 +12074,9 @@
     "pacman": "xh",
     "brew": "xh"
    },
-   "tier": "recommended",
-   "set": "recommended",
-   "collection": "recommended",
+   "tier": "optional",
+   "set": "extras",
+   "collection": "extras",
    "sources": [
     "terminaltrove",
     "tetron"
@@ -13251,6 +13348,20 @@
    ]
   },
   {
+   "id": "vm-curator",
+   "name": "vm-curator",
+   "bin": "vm-curator",
+   "category": "Docker/LXC/K8s",
+   "description": "A fast and friendly TUI to build and manage QEMU/KVM virtual machines for desktop use with working 3D acceleration (para-virtualized and pass-through.)",
+   "homepage": "https://github.com/mroboff/vm-curator",
+   "tier": "optional",
+   "set": "extras",
+   "collection": "extras",
+   "sources": [
+    "tetron"
+   ]
+  },
+  {
    "id": "vscli",
    "name": "vscli",
    "bin": "vscli",
@@ -13429,9 +13540,9 @@
     "apt": "durdraw",
     "brew": "durdraw"
    },
-   "tier": "recommended",
-   "set": "recommended",
-   "collection": "recommended",
+   "tier": "optional",
+   "set": "extras",
+   "collection": "extras",
    "sources": [
     "awesome-tuis",
     "terminaltrove",
@@ -13530,9 +13641,9 @@
      "windows"
     ]
    },
-   "tier": "default",
-   "set": "essentials",
-   "collection": "essentials",
+   "tier": "recommended",
+   "set": "recommended",
+   "collection": "recommended",
    "sources": [
     "awesome-tuis",
     "terminaltrove",
@@ -13769,9 +13880,9 @@
     "pacman": "micro",
     "brew": "micro"
    },
-   "tier": "recommended",
-   "set": "recommended",
-   "collection": "recommended",
+   "tier": "optional",
+   "set": "extras",
+   "collection": "extras",
    "sources": [
     "awesome-tuis",
     "terminaltrove",
@@ -13835,9 +13946,7 @@
     "pacman": "nano",
     "brew": "nano"
    },
-   "tier": "default",
-   "set": "essentials",
-   "collection": "essentials",
+   "tier": "optional",
    "sources": [
     "tetron"
    ],
@@ -13864,9 +13973,9 @@
     "pacman": "neovim",
     "brew": "neovim"
    },
-   "tier": "recommended",
-   "set": "recommended",
-   "collection": "recommended",
+   "tier": "default",
+   "set": "essentials",
+   "collection": "essentials",
    "sources": [
     "terminaltrove",
     "tetron"
@@ -14107,6 +14216,8 @@
     "verified": true
    },
    "tier": "optional",
+   "set": "extras",
+   "collection": "extras",
    "sources": [
     "terminaltrove",
     "tetron"
@@ -14323,6 +14434,20 @@
    "sources": [
     "awesome-tuis",
     "terminaltrove",
+    "tetron"
+   ]
+  },
+  {
+   "id": "dfdu",
+   "name": "dfdu",
+   "bin": "dfdu",
+   "category": "File Managers",
+   "description": "A fast disk usage browser for the terminal: browse, sort and delete, with a treemap and cleanup recommendations.",
+   "homepage": "https://github.com/jordond/dfdu",
+   "tier": "optional",
+   "set": "extras",
+   "collection": "extras",
+   "sources": [
     "tetron"
    ]
   },
@@ -16449,6 +16574,8 @@
     ]
    },
    "tier": "optional",
+   "set": "extras",
+   "collection": "extras",
    "sources": [
     "awesome-tuis",
     "tetron"
@@ -16680,6 +16807,21 @@
    ]
   },
   {
+   "id": "inbox",
+   "name": "inbox",
+   "bin": "inbox",
+   "category": "Messaging",
+   "description": "A fast, beautiful, and distraction-free Gmail client for your terminal.",
+   "homepage": "https://github.com/mattrobenolt/inbox",
+   "cli": true,
+   "tier": "optional",
+   "set": "extras",
+   "collection": "extras",
+   "sources": [
+    "tetron"
+   ]
+  },
+  {
    "id": "instagram-cli",
    "name": "instagram-cli",
    "bin": "instagram-cli",
@@ -16795,6 +16937,8 @@
     ]
    },
    "tier": "optional",
+   "set": "extras",
+   "collection": "extras",
    "sources": [
     "awesome-tuis",
     "terminaltrove",
@@ -17461,6 +17605,20 @@
    ]
   },
   {
+   "id": "tincan-cli",
+   "name": "tincan-cli",
+   "bin": "tincan",
+   "category": "Messaging",
+   "description": "Serverless peer-to-peer voice and text chat for your terminal. No accounts or central server. Peers connect directly over encrypted QUIC.",
+   "homepage": "https://github.com/bilalyazicioglu/tincan-cli",
+   "tier": "optional",
+   "set": "extras",
+   "collection": "extras",
+   "sources": [
+    "tetron"
+   ]
+  },
+  {
    "id": "toot",
    "name": "toot",
    "bin": "toot",
@@ -17735,6 +17893,8 @@
     "verified": true
    },
    "tier": "optional",
+   "set": "extras",
+   "collection": "extras",
    "sources": [
     "terminaltrove",
     "tetron"
@@ -17788,6 +17948,8 @@
     "verified": true
    },
    "tier": "optional",
+   "set": "extras",
+   "collection": "extras",
    "sources": [
     "terminaltrove",
     "tetron"
@@ -18047,7 +18209,9 @@
    "pkg": {
     "pacman": "bluetui"
    },
-   "tier": "optional",
+   "tier": "default",
+   "set": "essentials",
+   "collection": "tetron-wm-tools",
    "sources": [
     "awesome-tuis",
     "terminaltrove",
@@ -18345,9 +18509,9 @@
     "pacman": "cava",
     "brew": "cava"
    },
-   "tier": "recommended",
-   "set": "recommended",
-   "collection": "recommended",
+   "tier": "optional",
+   "set": "extras",
+   "collection": "extras",
    "sources": [
     "awesome-tuis",
     "terminaltrove",
@@ -18502,6 +18666,8 @@
     "verified": true
    },
    "tier": "optional",
+   "set": "extras",
+   "collection": "extras",
    "sources": [
     "terminaltrove",
     "tetron"
@@ -19159,6 +19325,8 @@
    "description": "The lazy way to find duplicates in your Terminal. Easily find duplicates, preview them and delete them.",
    "homepage": "https://github.com/karimz1/dupster",
    "tier": "optional",
+   "set": "extras",
+   "collection": "extras",
    "sources": [
     "awesome-tuis"
    ]
@@ -19357,9 +19525,9 @@
     "pacman": "fastfetch",
     "brew": "fastfetch"
    },
-   "tier": "default",
-   "set": "essentials",
-   "collection": "essentials",
+   "tier": "recommended",
+   "set": "recommended",
+   "collection": "recommended",
    "sources": [
     "terminaltrove",
     "tetron"
@@ -19545,9 +19713,9 @@
     "pacman": "fzf",
     "brew": "fzf"
    },
-   "tier": "default",
-   "set": "essentials",
-   "collection": "essentials",
+   "tier": "recommended",
+   "set": "recommended",
+   "collection": "recommended",
    "sources": [
     "awesome-tuis",
     "terminaltrove",
@@ -20181,9 +20349,9 @@
     "pacman": "hyperfine",
     "brew": "hyperfine"
    },
-   "tier": "recommended",
-   "set": "recommended",
-   "collection": "recommended",
+   "tier": "optional",
+   "set": "extras",
+   "collection": "extras",
    "sources": [
     "terminaltrove",
     "tetron"
@@ -20523,6 +20691,20 @@
    ]
   },
   {
+   "id": "lazyfwd",
+   "name": "lazyfwd",
+   "bin": "lazyfwd",
+   "category": "Miscellaneous",
+   "description": "Manage SSH port forwards in a TUI",
+   "homepage": "https://github.com/glattziehen/lazyfwd",
+   "tier": "optional",
+   "set": "extras",
+   "collection": "extras",
+   "sources": [
+    "tetron"
+   ]
+  },
+  {
    "id": "lazyjira",
    "name": "lazyjira",
    "bin": "lazyjira",
@@ -20601,6 +20783,8 @@
     "brew": "lazyrsync"
    },
    "tier": "optional",
+   "set": "extras",
+   "collection": "extras",
    "sources": [
     "terminaltrove",
     "tetron"
@@ -20664,9 +20848,9 @@
     "pacman": "lnav",
     "brew": "lnav"
    },
-   "tier": "recommended",
-   "set": "recommended",
-   "collection": "recommended",
+   "tier": "optional",
+   "set": "extras",
+   "collection": "extras",
    "sources": [
     "awesome-tuis",
     "terminaltrove",
@@ -21135,9 +21319,9 @@
     "pacman": "ncdu",
     "brew": "ncdu"
    },
-   "tier": "recommended",
-   "set": "recommended",
-   "collection": "recommended",
+   "tier": "optional",
+   "set": "extras",
+   "collection": "extras",
    "sources": [
     "awesome-tuis",
     "tetron"
@@ -21831,6 +22015,20 @@
    ]
   },
   {
+   "id": "portato",
+   "name": "portato",
+   "bin": "portato",
+   "category": "Miscellaneous",
+   "description": "SSH port-forwarding manager with a TUI — toggle local, remote and SOCKS5 tunnels from one screen. Single Go binary, background daemon, autostart.",
+   "homepage": "https://github.com/portuber/portato",
+   "tier": "optional",
+   "set": "extras",
+   "collection": "extras",
+   "sources": [
+    "tetron"
+   ]
+  },
+  {
    "id": "pqviewer",
    "name": "pqviewer",
    "bin": "pqviewer",
@@ -22274,6 +22472,20 @@
    ]
   },
   {
+   "id": "sauva",
+   "name": "sauva",
+   "bin": "sauva",
+   "category": "Miscellaneous",
+   "description": "Terminal Unicode Explorer",
+   "homepage": "https://github.com/lusingander/sauva",
+   "tier": "optional",
+   "set": "extras",
+   "collection": "extras",
+   "sources": [
+    "tetron"
+   ]
+  },
+  {
    "id": "sbb-tui",
    "name": "sbb-tui",
    "bin": "sbb-tui",
@@ -22332,9 +22544,9 @@
     "pacman": "shellcheck",
     "brew": "shellcheck"
    },
-   "tier": "recommended",
-   "set": "recommended",
-   "collection": "recommended",
+   "tier": "optional",
+   "set": "extras",
+   "collection": "extras",
    "sources": [
     "terminaltrove",
     "tetron"
@@ -22816,9 +23028,9 @@
     "pacman": "tealdeer",
     "brew": "tealdeer"
    },
-   "tier": "default",
-   "set": "essentials",
-   "collection": "essentials",
+   "tier": "recommended",
+   "set": "recommended",
+   "collection": "recommended",
    "sources": [
     "terminaltrove",
     "tetron"
@@ -22971,6 +23183,8 @@
    "description": "Text-based interface for the Transmission BitTorrent daemon.",
    "homepage": "https://github.com/anlar/tewi",
    "tier": "optional",
+   "set": "extras",
+   "collection": "extras",
    "sources": [
     "terminaltrove"
    ]
@@ -23480,9 +23694,9 @@
     "pacman": "wavemon",
     "brew": "wavemon"
    },
-   "tier": "recommended",
-   "set": "recommended",
-   "collection": "recommended",
+   "tier": "optional",
+   "set": "extras",
+   "collection": "extras",
    "sources": [
     "awesome-tuis",
     "tetron"
@@ -23651,6 +23865,20 @@
    ]
   },
   {
+   "id": "wlctl",
+   "name": "wlctl",
+   "bin": "wlctl",
+   "category": "Miscellaneous",
+   "description": "TUI for managing wifi/ethernet/vpn on Linux with Network Manager",
+   "homepage": "https://github.com/aashish-thapa/wlctl",
+   "tier": "default",
+   "set": "essentials",
+   "collection": "tetron-wm-tools",
+   "sources": [
+    "tetron"
+   ]
+  },
+  {
    "id": "wttr-in",
    "name": "wttr.in",
    "bin": "wttr.in",
@@ -23720,6 +23948,8 @@
     "brew": "xan"
    },
    "tier": "optional",
+   "set": "extras",
+   "collection": "extras",
    "sources": [
     "terminaltrove",
     "tetron"
@@ -24326,6 +24556,20 @@
    ]
   },
   {
+   "id": "fin",
+   "name": "fin",
+   "bin": "fin",
+   "category": "Multimedia",
+   "description": "A neon-electric TUI Jellyfin & Subsonic client - powered by Rockbox, mpv, Chromecast & UPnP MediaRenderer",
+   "homepage": "https://github.com/tsirysndr/fin",
+   "tier": "optional",
+   "set": "extras",
+   "collection": "extras",
+   "sources": [
+    "tetron"
+   ]
+  },
+  {
    "id": "gadacz",
    "name": "gadacz",
    "bin": "gadacz",
@@ -24545,6 +24789,8 @@
     "brew": "lazycut"
    },
    "tier": "optional",
+   "set": "extras",
+   "collection": "extras",
    "sources": [
     "terminaltrove",
     "tetron"
@@ -25369,6 +25615,8 @@
     "brew": "tdf"
    },
    "tier": "optional",
+   "set": "extras",
+   "collection": "extras",
    "sources": [
     "awesome-tuis",
     "tetron"
@@ -25394,6 +25642,20 @@
    "tier": "optional",
    "sources": [
     "awesome-tuis",
+    "tetron"
+   ]
+  },
+  {
+   "id": "termisprite",
+   "name": "termisprite",
+   "bin": "termisprite",
+   "category": "Multimedia",
+   "description": "Terminal pixel art sprite editor",
+   "homepage": "https://github.com/JavierCladellas/termisprite",
+   "tier": "optional",
+   "set": "extras",
+   "collection": "extras",
+   "sources": [
     "tetron"
    ]
   },
@@ -25490,9 +25752,9 @@
     "dnf": "timg",
     "brew": "timg"
    },
-   "tier": "default",
-   "set": "essentials",
-   "collection": "essentials",
+   "tier": "optional",
+   "set": "extras",
+   "collection": "extras",
    "sources": [
     "awesome-tuis",
     "tetron"
@@ -28131,9 +28393,7 @@
     "pacman": "rsync",
     "brew": "rsync"
    },
-   "tier": "default",
-   "set": "essentials",
-   "collection": "essentials",
+   "tier": "optional",
    "sources": [
     "terminaltrove",
     "tetron"
@@ -29422,9 +29682,9 @@
    "pkg": {
     "apt": "casttui"
    },
-   "tier": "default",
-   "set": "essentials",
-   "collection": "essentials",
+   "tier": "recommended",
+   "set": "recommended",
+   "collection": "recommended",
    "sources": [
     "tetron"
    ],
@@ -30305,9 +30565,9 @@
     "pacman": "lynx",
     "brew": "lynx"
    },
-   "tier": "default",
-   "set": "essentials",
-   "collection": "essentials",
+   "tier": "optional",
+   "set": "extras",
+   "collection": "extras",
    "sources": [
     "awesome-tuis",
     "terminaltrove",
@@ -30839,6 +31099,8 @@
     ]
    },
    "tier": "optional",
+   "set": "extras",
+   "collection": "extras",
    "sources": [
     "tetron"
    ]
@@ -30957,6 +31219,10 @@
     "wireplumber",
     "network-manager",
     "bluez",
+    "bluetui",
+    "wlctl",
+    "jolt",
+    "pulsemixer",
     "uv",
     "blueutil"
    ],
@@ -30985,7 +31251,8 @@
     "vim",
     "tetron-ladybird",
     "tetron-appstore",
-    "fbi"
+    "fbi",
+    "pulsemixer"
    ],
    "checks": {
     "poppler-utils": "pdftoppm",
@@ -31005,81 +31272,106 @@
    "name": "essentials",
    "description": "The apps a working terminal machine should have, one good pick per need",
    "apps": [
-    "git",
-    "tree",
-    "gdisk",
-    "rsync",
-    "parted",
-    "psmisc",
-    "fastfetch",
-    "qalc",
-    "bc",
-    "earlyoom",
-    "systemd-timesyncd",
-    "nano",
-    "wget",
+    "tmux",
     "mosh",
+    "git",
+    "wget",
+    "vim",
+    "avahi-utils",
+    "htop",
+    "iotop-c",
+    "lsof",
+    "strace",
+    "sysstat",
+    "psmisc",
+    "gdu",
+    "smartmontools",
+    "nvme-cli",
+    "gdisk",
+    "lm-sensors",
+    "pciutils",
+    "usbutils",
+    "lshw",
     "bind9-dnsutils",
     "traceroute",
-    "whois",
+    "mtr",
     "netcat-openbsd",
-    "jq",
+    "tcpdump",
+    "ethtool",
+    "iftop",
+    "nmap",
+    "arp-scan",
+    "net-tools",
+    "whois",
     "ripgrep",
     "fd",
+    "jq",
+    "tree",
+    "unzip",
+    "7zip",
     "man-db",
-    "tealdeer",
-    "pulsemixer",
-    "fzf",
-    "gdu",
-    "lynx",
-    "timg",
-    "tmux",
-    "fresh",
-    "catt",
-    "casttui",
-    "nerd-font",
-    "helpers",
-    "opencode"
+    "needrestart",
+    "neovim"
    ],
    "recommends": [
-    "git",
-    "tree",
-    "gdisk",
-    "rsync",
-    "parted",
-    "psmisc",
-    "fastfetch",
-    "qalc",
-    "bc",
-    "earlyoom",
-    "systemd-timesyncd",
-    "nano",
-    "wget",
+    "tmux",
     "mosh",
+    "git",
+    "wget",
+    "vim",
+    "avahi-utils",
+    "htop",
+    "iotop-c",
+    "lsof",
+    "strace",
+    "sysstat",
+    "psmisc",
+    "gdu",
+    "smartmontools",
+    "nvme-cli",
+    "gdisk",
+    "lm-sensors",
+    "pciutils",
+    "usbutils",
+    "lshw",
     "bind9-dnsutils",
     "traceroute",
-    "whois",
+    "mtr-tiny",
     "netcat-openbsd",
-    "jq",
+    "tcpdump",
+    "ethtool",
+    "iftop",
+    "nmap",
+    "arp-scan",
+    "net-tools",
+    "whois",
     "ripgrep",
     "fd-find",
+    "jq",
+    "tree",
+    "unzip",
+    "7zip | p7zip-full",
     "man-db",
-    "tealdeer",
-    "pulsemixer",
-    "fzf",
-    "gdu",
-    "lynx",
-    "timg",
-    "tmux"
+    "needrestart",
+    "neovim"
    ],
    "checks": {
+    "avahi-utils": "avahi-browse",
+    "sysstat": "sar",
     "psmisc": "pstree",
+    "smartmontools": "smartctl",
+    "nvme-cli": "nvme",
+    "lm-sensors": "sensors",
+    "pciutils": "lspci",
+    "usbutils": "lsusb",
     "bind9-dnsutils": "dig",
     "netcat-openbsd": "nc",
+    "net-tools": "netstat",
     "ripgrep": "rg",
     "fd": "fdfind|fd",
+    "7zip": "7z|7zz",
     "man-db": "man",
-    "tealdeer": "tldr"
+    "neovim": "nvim"
    }
   },
   {
@@ -31090,176 +31382,94 @@
     "tetron-wm-tools"
    ],
    "apps": [
-    "ai-mode",
-    "duf",
-    "smartmontools",
-    "nvme-cli",
-    "testdisk",
-    "gddrescue",
-    "unar",
+    "termshark",
+    "powertop",
+    "aerc",
+    "newsboat",
+    "weechat",
+    "aria2",
     "rclone",
     "restic",
-    "lm-sensors",
-    "powertop",
-    "needrestart",
-    "ufw",
-    "podman",
-    "podman-compose",
-    "distrobox",
+    "cmus",
+    "pyradio",
+    "yt-dlp",
+    "ffmpeg",
+    "imagemagick",
+    "casttui",
+    "catt",
+    "glow",
     "pandoc",
+    "docx2txt",
+    "catdoc",
     "hunspell",
     "hunspell-en-us",
-    "qpdf",
-    "catdoc",
-    "docx2txt",
-    "aria2",
+    "sc-im",
+    "visidata",
+    "calcurse",
     "taskwarrior",
     "pass",
-    "kpcli",
-    "mtr",
-    "nmap",
-    "iperf3",
-    "iftop",
-    "xh",
-    "tcpdump",
-    "arp-scan",
-    "imagemagick",
-    "libimage-exiftool-perl",
-    "catimg",
-    "delta",
-    "yq",
-    "bat",
-    "neovim",
-    "build-essential",
-    "python3-venv",
-    "shellcheck",
-    "github-cli",
-    "direnv",
-    "entr",
-    "just",
-    "hyperfine",
-    "gdb",
-    "strace",
-    "ffmpeg",
-    "mediainfo",
-    "sox",
-    "aerc",
-    "btop",
-    "calcurse",
-    "cava",
-    "cmus",
-    "durdraw",
-    "glow",
-    "lazygit",
-    "lnav",
-    "micro",
-    "ncdu",
-    "nethogs",
-    "newsboat",
-    "nvtop",
-    "s-tui",
-    "sc-im",
-    "termshark",
-    "tig",
-    "visidata",
-    "wavemon",
-    "weechat",
+    "qalc",
+    "fresh",
     "croft",
-    "pyradio",
-    "llm",
-    "yt-dlp",
-    "freebuff"
+    "lazygit",
+    "delta",
+    "bat",
+    "github-cli",
+    "python3-venv",
+    "opencode",
+    "ai-mode",
+    "btop",
+    "duf",
+    "unar",
+    "fzf",
+    "tealdeer",
+    "fastfetch"
    ],
    "recommends": [
-    "tetron-aimode",
-    "duf",
-    "smartmontools",
-    "nvme-cli",
-    "testdisk",
-    "gddrescue",
-    "unar",
+    "termshark",
+    "powertop",
+    "aerc",
+    "newsboat",
+    "weechat",
+    "aria2",
     "rclone",
     "restic",
-    "lm-sensors",
-    "powertop",
-    "needrestart",
-    "ufw",
-    "podman",
-    "podman-compose",
-    "distrobox",
+    "cmus",
+    "ffmpeg",
+    "imagemagick",
+    "glow",
     "pandoc",
+    "docx2txt",
+    "catdoc",
     "hunspell",
     "hunspell-en-us",
-    "qpdf",
-    "catdoc",
-    "docx2txt",
-    "aria2",
+    "sc-im",
+    "visidata",
+    "calcurse",
     "taskwarrior",
     "pass",
-    "kpcli",
-    "mtr-tiny",
-    "nmap",
-    "iperf3",
-    "iftop",
-    "xh",
-    "tcpdump",
-    "arp-scan",
-    "imagemagick",
-    "libimage-exiftool-perl",
-    "catimg",
-    "git-delta",
-    "yq",
-    "bat",
-    "neovim",
-    "build-essential",
-    "python3-venv",
-    "shellcheck",
-    "gh",
-    "direnv",
-    "entr",
-    "just",
-    "hyperfine",
-    "gdb",
-    "strace",
-    "ffmpeg",
-    "mediainfo",
-    "sox",
-    "aerc",
-    "btop",
-    "calcurse",
-    "cava",
-    "cmus",
-    "durdraw",
-    "glow",
+    "qalc",
     "lazygit",
-    "lnav",
-    "micro",
-    "ncdu",
-    "nethogs",
-    "newsboat",
-    "nvtop",
-    "s-tui",
-    "sc-im",
-    "termshark",
-    "tig",
-    "visidata",
-    "wavemon",
-    "weechat"
+    "git-delta",
+    "bat",
+    "gh",
+    "python3-venv",
+    "tetron-aimode",
+    "btop",
+    "duf",
+    "unar",
+    "fzf",
+    "tealdeer",
+    "fastfetch"
    ],
    "checks": {
-    "ai-mode": "tetron-aimode",
-    "smartmontools": "smartctl",
-    "nvme-cli": "nvme",
-    "gddrescue": "ddrescue",
-    "lm-sensors": "sensors",
     "aria2": "aria2c",
-    "taskwarrior": "task",
     "imagemagick": "magick|convert",
-    "libimage-exiftool-perl": "exiftool",
+    "taskwarrior": "task",
     "bat": "batcat|bat",
-    "neovim": "nvim",
-    "build-essential": "gcc",
-    "github-cli": "gh"
+    "github-cli": "gh",
+    "ai-mode": "tetron-aimode",
+    "tealdeer": "tldr"
    }
   },
   {
@@ -31270,10 +31480,131 @@
     "essentials",
     "tetron-wm-tools"
    ],
-   "apps": [],
-   "recommends": [],
-   "checks": {}
+   "apps": [
+    "testdisk",
+    "gddrescue",
+    "ncdu",
+    "podman",
+    "podman-compose",
+    "distrobox",
+    "qpdf",
+    "kpcli",
+    "iperf3",
+    "xh",
+    "nethogs",
+    "wavemon",
+    "libimage-exiftool-perl",
+    "catimg",
+    "durdraw",
+    "yq",
+    "micro",
+    "build-essential",
+    "shellcheck",
+    "direnv",
+    "entr",
+    "just",
+    "hyperfine",
+    "gdb",
+    "tig",
+    "mediainfo",
+    "sox",
+    "cava",
+    "lnav",
+    "nvtop",
+    "s-tui",
+    "llm",
+    "freebuff",
+    "bc",
+    "lynx",
+    "timg",
+    "inbox",
+    "discordo",
+    "lazyrsync",
+    "torrenttui",
+    "clin",
+    "lazycut",
+    "qemu-system-x86",
+    "qemu-utils",
+    "ovmf",
+    "vm-curator",
+    "dfdu",
+    "gitoui",
+    "portato",
+    "lazyfwd",
+    "tincan-cli",
+    "merman",
+    "sauva",
+    "bbv",
+    "termisprite",
+    "herdr",
+    "regex-tui",
+    "gitfetch",
+    "aria2tui",
+    "mastui",
+    "netbook",
+    "btfs",
+    "fin",
+    "aptui",
+    "xan",
+    "tewi",
+    "dupster",
+    "kmon",
+    "tdf",
+    "ttt-editor",
+    "onionshare-cli"
+   ],
+   "recommends": [
+    "testdisk",
+    "gddrescue",
+    "ncdu",
+    "podman",
+    "podman-compose",
+    "distrobox",
+    "qpdf",
+    "kpcli",
+    "iperf3",
+    "xh",
+    "nethogs",
+    "wavemon",
+    "libimage-exiftool-perl",
+    "catimg",
+    "durdraw",
+    "yq",
+    "micro",
+    "build-essential",
+    "shellcheck",
+    "direnv",
+    "entr",
+    "just",
+    "hyperfine",
+    "gdb",
+    "tig",
+    "mediainfo",
+    "sox",
+    "cava",
+    "lnav",
+    "nvtop",
+    "s-tui",
+    "bc",
+    "lynx",
+    "timg",
+    "qemu-system-x86",
+    "qemu-utils",
+    "ovmf",
+    "btfs",
+    "kmon",
+    "onionshare-cli"
+   ],
+   "checks": {
+    "gddrescue": "ddrescue",
+    "libimage-exiftool-perl": "exiftool",
+    "build-essential": "gcc",
+    "qemu-system-x86": "qemu-system-x86_64",
+    "qemu-utils": "qemu-img",
+    "tincan-cli": "tincan",
+    "merman": "merman-cli"
+   }
   }
  ],
- "suite_apps": "# Generated by scripts/build_catalog.py from apps/ and collections/. Do not edit.\n# size:group:check:apt:dnf:pacman:brew, size:script:name, or size:release:check:repo:amd64:arm64\ndesktop:apps:mpv:mpv:mpv:mpv:mpv\ndesktop:apps:chafa:chafa:chafa:chafa:chafa\ndesktop:apps:pdftoppm:poppler-utils:poppler-utils:poppler:poppler\ndesktop:apps:upower:upower:upower:upower:\ndesktop:apps:w3m:w3m:w3m:w3m:w3m\ndesktop:apps:gpm:gpm:gpm:gpm:\ndesktop:gui:xclip:xclip:xclip:xclip:\ndesktop:gui:wl-copy:wl-clipboard:wl-clipboard:wl-clipboard:\ndesktop:apps:alsamixer:alsa-utils:alsa-utils:alsa-utils:\ndesktop:apps:sshpass:sshpass:sshpass:sshpass:sshpass\ndesktop:apps:font=DejaVu Sans Mono:fonts-dejavu-core:dejavu-sans-mono-fonts:ttf-dejavu:\ndesktop:apps:7z|7zz:7zip:7zip:7zip:sevenzip\ndesktop:apps:gpg:gnupg:gnupg2:gnupg:gnupg\ndesktop:apps:python3:python3:python3:python:\ndesktop:apps:curl:curl:curl:curl:\ndesktop:apps:ssh:openssh-client:openssh-clients:openssh:\ndesktop:apps:unzip:unzip:unzip:unzip:\ndesktop:apps:consolefonts:console-setup-linux:kbd:kbd:\ndesktop:apps:htop:htop:htop:htop:htop\ndesktop:apps:sshfs:sshfs:fuse-sshfs:sshfs:\ndesktop:apps:mc:mc:mc:mc:midnight-commander\ndesktop:apps:vim:vim:vim-enhanced:vim:vim\ndesktop:apps:tetron-ladybird:tetron-ladybird:::\ndesktop:apps:tetron-appstore:tetron-appstore:::\ndesktop:apps:fbi:fbi:fbida:fbida:\ndesktop:services:wpctl:wireplumber:wireplumber:wireplumber:\ndesktop:services:nmcli:network-manager:NetworkManager:networkmanager:\ndesktop:services:bluetoothctl:bluez:bluez:bluez-utils:\ndesktop:apps:uv::uv:uv:uv\ndesktop:apps:blueutil::::blueutil\nessentials:apps:git:git:git:git:git\nessentials:apps:tree:tree:tree:tree:tree\nessentials:apps:gdisk:gdisk:gdisk:gptfdisk:\nessentials:apps:rsync:rsync:rsync:rsync:rsync\nessentials:apps:parted:parted:parted:parted:\nessentials:apps:pstree:psmisc:psmisc:psmisc:pstree\nessentials:apps:fastfetch:fastfetch:fastfetch:fastfetch:fastfetch\nessentials:apps:qalc:qalc:qalculate:libqalculate:libqalculate\nessentials:apps:bc:bc:bc:bc:bc\nessentials:apps:earlyoom:earlyoom:earlyoom:earlyoom:\nessentials:apps:nano:nano:nano:nano:nano\nessentials:apps:wget:wget:wget2-wget:wget:wget\nessentials:apps:mosh:mosh:mosh:mosh:mosh\nessentials:apps:dig:bind9-dnsutils:bind-utils:bind:bind\nessentials:apps:traceroute:traceroute:traceroute:traceroute:\nessentials:apps:whois:whois:whois:whois:whois\nessentials:apps:nc:netcat-openbsd:netcat:openbsd-netcat:netcat\nessentials:apps:jq:jq:jq:jq:jq\nessentials:apps:rg:ripgrep:ripgrep:ripgrep:ripgrep\nessentials:apps:fdfind|fd:fd-find:fd-find:fd:fd\nessentials:apps:man:man-db:man-db:man-db:\nessentials:apps:tldr:tealdeer:tealdeer:tealdeer:tealdeer\nessentials:apps:pulsemixer:pulsemixer::pulsemixer:\nessentials:apps:fzf:fzf:fzf:fzf:fzf\nessentials:apps:gdu:gdu:gdu:gdu:gdu\nessentials:apps:lynx:lynx:lynx:lynx:lynx\nessentials:apps:timg:timg:timg::timg\nessentials:apps:tmux:tmux:tmux:tmux:tmux\nrecommended:apps:tetron-aimode:tetron-aimode:::\nrecommended:apps:duf:duf:duf:duf:duf\nrecommended:apps:smartctl:smartmontools:smartmontools:smartmontools:smartmontools\nrecommended:apps:nvme:nvme-cli:nvme-cli:nvme-cli:\nrecommended:apps:testdisk:testdisk:testdisk:testdisk:testdisk\nrecommended:apps:ddrescue:gddrescue:ddrescue:ddrescue:ddrescue\nrecommended:apps:unar:unar:unar:unarchiver:unar\nrecommended:apps:rclone:rclone:rclone:rclone:rclone\nrecommended:apps:restic:restic:restic:restic:restic\nrecommended:apps:sensors:lm-sensors:lm_sensors:lm_sensors:\nrecommended:apps:powertop:powertop:powertop:powertop:\nrecommended:apps:needrestart:needrestart:::\nrecommended:apps:ufw:ufw:ufw:ufw:\nrecommended:apps:podman:podman:podman:podman:podman\nrecommended:apps:podman-compose:podman-compose:podman-compose:podman-compose:podman-compose\nrecommended:apps:distrobox:distrobox:distrobox:distrobox:\nrecommended:apps:pandoc:pandoc:pandoc-cli:pandoc-cli:pandoc\nrecommended:apps:hunspell:hunspell:hunspell:hunspell:hunspell\nrecommended:apps:qpdf:qpdf:qpdf:qpdf:qpdf\nrecommended:apps:catdoc:catdoc:catdoc:catdoc:\nrecommended:apps:docx2txt:docx2txt:::\nrecommended:apps:aria2c:aria2:aria2:aria2:aria2\nrecommended:apps:task:taskwarrior:task:task:task\nrecommended:apps:pass:pass:pass:pass:pass\nrecommended:apps:kpcli:kpcli:::\nrecommended:apps:mtr:mtr-tiny:mtr:mtr:mtr\nrecommended:apps:nmap:nmap:nmap:nmap:nmap\nrecommended:apps:iperf3:iperf3:iperf3:iperf3:iperf3\nrecommended:apps:iftop:iftop:iftop:iftop:iftop\nrecommended:apps:xh:xh::xh:xh\nrecommended:apps:tcpdump:tcpdump:tcpdump:tcpdump:\nrecommended:apps:arp-scan:arp-scan:arp-scan:arp-scan:arp-scan\nrecommended:apps:magick|convert:imagemagick:ImageMagick:imagemagick:imagemagick\nrecommended:apps:exiftool:libimage-exiftool-perl:perl-Image-ExifTool:perl-image-exiftool:exiftool\nrecommended:apps:catimg:catimg:catimg:catimg:catimg\nrecommended:apps:delta:git-delta:git-delta:git-delta:git-delta\nrecommended:apps:yq:yq:yq:go-yq:yq\nrecommended:apps:batcat|bat:bat:bat:bat:bat\nrecommended:apps:nvim:neovim:neovim:neovim:neovim\nrecommended:apps:gcc:build-essential:gcc:base-devel:\nrecommended:apps:shellcheck:shellcheck:ShellCheck:shellcheck:shellcheck\nrecommended:apps:gh:gh:gh:github-cli:gh\nrecommended:apps:direnv:direnv:direnv:direnv:direnv\nrecommended:apps:entr:entr:entr:entr:entr\nrecommended:apps:just:just:just:just:just\nrecommended:apps:hyperfine:hyperfine:hyperfine:hyperfine:hyperfine\nrecommended:apps:gdb:gdb:gdb:gdb:\nrecommended:apps:strace:strace:strace:strace:\nrecommended:apps:ffmpeg:ffmpeg:ffmpeg-free:ffmpeg:ffmpeg\nrecommended:apps:mediainfo:mediainfo:mediainfo:mediainfo:media-info\nrecommended:apps:sox:sox:sox:sox:sox\nrecommended:apps:aerc:aerc:aerc:aerc:aerc\nrecommended:apps:btop:btop:btop:btop:btop\nrecommended:apps:calcurse:calcurse:calcurse:calcurse:calcurse\nrecommended:apps:cava:cava:cava:cava:cava\nrecommended:apps:cmus:cmus::cmus:cmus\nrecommended:apps:durdraw:durdraw:::durdraw\nrecommended:apps:glow:glow:glow:glow:glow\nrecommended:apps:lazygit:lazygit::lazygit:lazygit\nrecommended:apps:lnav:lnav:lnav:lnav:lnav\nrecommended:apps:micro:micro:micro:micro:micro\nrecommended:apps:ncdu:ncdu:ncdu:ncdu:ncdu\nrecommended:apps:nethogs:nethogs:nethogs:nethogs:nethogs\nrecommended:apps:newsboat:newsboat:newsboat:newsboat:newsboat\nrecommended:apps:nvtop:nvtop:nvtop:nvtop:nvtop\nrecommended:apps:s-tui:s-tui:s-tui:s-tui:\nrecommended:apps:sc-im:sc-im:sc-im::sc-im\nrecommended:apps:termshark:termshark::termshark:termshark\nrecommended:apps:tig:tig:tig:tig:tig\nrecommended:apps:visidata:visidata:visidata:visidata:visidata\nrecommended:apps:wavemon:wavemon:wavemon:wavemon:wavemon\nrecommended:apps:weechat:weechat:weechat:weechat:weechat\nessentials:script:fresh\nessentials:script:catt\nessentials:script:casttui\nessentials:script:nerd-font\nessentials:script:helpers\nessentials:script:opencode\nrecommended:script:croft\nrecommended:script:pyradio\nrecommended:script:llm\nrecommended:script:yt-dlp\nrecommended:script:freebuff\ndesktop:release:tetron-appstore:tetronos/tetron-appstore:tetron-appstore-x86_64-unknown-linux-gnu.tar.gz:tetron-appstore-aarch64-unknown-linux-gnu.tar.gz\nessentials:release:fastfetch:fastfetch-cli/fastfetch:fastfetch-linux-amd64.deb:fastfetch-linux-aarch64.deb\nrecommended:release:xh:ducaale/xh:xh-*-x86_64-unknown-linux-musl.tar.gz:xh-*-aarch64-unknown-linux-musl.tar.gz\nrecommended:release:glow:charmbracelet/glow:glow_*_amd64.deb:glow_*_arm64.deb\nrecommended:release:lazygit:jesseduffield/lazygit:lazygit_*_linux_x86_64.tar.gz:lazygit_*_linux_arm64.tar.gz\n"
+ "suite_apps": "# Generated by scripts/build_catalog.py from apps/ and collections/. Do not edit.\n# size:group:check:apt:dnf:pacman:brew, size:script:name, or size:release:check:repo:amd64:arm64\ndesktop:apps:mpv:mpv:mpv:mpv:mpv\ndesktop:apps:chafa:chafa:chafa:chafa:chafa\ndesktop:apps:pdftoppm:poppler-utils:poppler-utils:poppler:poppler\ndesktop:apps:upower:upower:upower:upower:\ndesktop:apps:w3m:w3m:w3m:w3m:w3m\ndesktop:apps:gpm:gpm:gpm:gpm:\ndesktop:gui:xclip:xclip:xclip:xclip:\ndesktop:gui:wl-copy:wl-clipboard:wl-clipboard:wl-clipboard:\ndesktop:apps:alsamixer:alsa-utils:alsa-utils:alsa-utils:\ndesktop:apps:sshpass:sshpass:sshpass:sshpass:sshpass\ndesktop:apps:font=DejaVu Sans Mono:fonts-dejavu-core:dejavu-sans-mono-fonts:ttf-dejavu:\ndesktop:apps:7z|7zz:7zip:7zip:7zip:sevenzip\ndesktop:apps:gpg:gnupg:gnupg2:gnupg:gnupg\ndesktop:apps:python3:python3:python3:python:\ndesktop:apps:curl:curl:curl:curl:\ndesktop:apps:ssh:openssh-client:openssh-clients:openssh:\ndesktop:apps:unzip:unzip:unzip:unzip:\ndesktop:apps:consolefonts:console-setup-linux:kbd:kbd:\ndesktop:apps:htop:htop:htop:htop:htop\ndesktop:apps:sshfs:sshfs:fuse-sshfs:sshfs:\ndesktop:apps:mc:mc:mc:mc:midnight-commander\ndesktop:apps:vim:vim:vim-enhanced:vim:vim\ndesktop:apps:tetron-ladybird:tetron-ladybird:::\ndesktop:apps:tetron-appstore:tetron-appstore:::\ndesktop:apps:fbi:fbi:fbida:fbida:\ndesktop:services:wpctl:wireplumber:wireplumber:wireplumber:\ndesktop:services:nmcli:network-manager:NetworkManager:networkmanager:\ndesktop:services:bluetoothctl:bluez:bluez:bluez-utils:\ndesktop:apps:bluetui:::bluetui:\ndesktop:apps:wlctl::::\ndesktop:apps:jolt:::jolt:\ndesktop:apps:pulsemixer:pulsemixer::pulsemixer:\ndesktop:apps:uv::uv:uv:uv\ndesktop:apps:blueutil::::blueutil\nessentials:apps:tmux:tmux:tmux:tmux:tmux\nessentials:apps:mosh:mosh:mosh:mosh:mosh\nessentials:apps:git:git:git:git:git\nessentials:apps:wget:wget:wget2-wget:wget:wget\nessentials:apps:vim:vim:vim-enhanced:vim:vim\nessentials:apps:avahi-browse:avahi-utils:avahi-tools:avahi:\nessentials:apps:htop:htop:htop:htop:htop\nessentials:apps:iotop-c:iotop-c:iotop-c::\nessentials:apps:lsof:lsof:lsof:lsof:lsof\nessentials:apps:strace:strace:strace:strace:\nessentials:apps:sar:sysstat:sysstat:sysstat:\nessentials:apps:pstree:psmisc:psmisc:psmisc:pstree\nessentials:apps:gdu:gdu:gdu:gdu:gdu\nessentials:apps:smartctl:smartmontools:smartmontools:smartmontools:smartmontools\nessentials:apps:nvme:nvme-cli:nvme-cli:nvme-cli:\nessentials:apps:gdisk:gdisk:gdisk:gptfdisk:\nessentials:apps:sensors:lm-sensors:lm_sensors:lm_sensors:\nessentials:apps:lspci:pciutils:pciutils:pciutils:\nessentials:apps:lsusb:usbutils:usbutils:usbutils:\nessentials:apps:lshw:lshw:lshw:lshw:\nessentials:apps:dig:bind9-dnsutils:bind-utils:bind:bind\nessentials:apps:traceroute:traceroute:traceroute:traceroute:\nessentials:apps:mtr:mtr-tiny:mtr:mtr:mtr\nessentials:apps:nc:netcat-openbsd:netcat:openbsd-netcat:netcat\nessentials:apps:tcpdump:tcpdump:tcpdump:tcpdump:\nessentials:apps:ethtool:ethtool:ethtool:ethtool:\nessentials:apps:iftop:iftop:iftop:iftop:iftop\nessentials:apps:nmap:nmap:nmap:nmap:nmap\nessentials:apps:arp-scan:arp-scan:arp-scan:arp-scan:arp-scan\nessentials:apps:netstat:net-tools:net-tools:net-tools:\nessentials:apps:whois:whois:whois:whois:whois\nessentials:apps:rg:ripgrep:ripgrep:ripgrep:ripgrep\nessentials:apps:fdfind|fd:fd-find:fd-find:fd:fd\nessentials:apps:jq:jq:jq:jq:jq\nessentials:apps:tree:tree:tree:tree:tree\nessentials:apps:unzip:unzip:unzip:unzip:\nessentials:apps:7z|7zz:7zip:7zip:7zip:sevenzip\nessentials:apps:man:man-db:man-db:man-db:\nessentials:apps:needrestart:needrestart:::\nessentials:apps:nvim:neovim:neovim:neovim:neovim\nrecommended:apps:termshark:termshark::termshark:termshark\nrecommended:apps:powertop:powertop:powertop:powertop:\nrecommended:apps:aerc:aerc:aerc:aerc:aerc\nrecommended:apps:newsboat:newsboat:newsboat:newsboat:newsboat\nrecommended:apps:weechat:weechat:weechat:weechat:weechat\nrecommended:apps:aria2c:aria2:aria2:aria2:aria2\nrecommended:apps:rclone:rclone:rclone:rclone:rclone\nrecommended:apps:restic:restic:restic:restic:restic\nrecommended:apps:cmus:cmus::cmus:cmus\nrecommended:apps:ffmpeg:ffmpeg:ffmpeg-free:ffmpeg:ffmpeg\nrecommended:apps:magick|convert:imagemagick:ImageMagick:imagemagick:imagemagick\nrecommended:apps:glow:glow:glow:glow:glow\nrecommended:apps:pandoc:pandoc:pandoc-cli:pandoc-cli:pandoc\nrecommended:apps:docx2txt:docx2txt:::\nrecommended:apps:catdoc:catdoc:catdoc:catdoc:\nrecommended:apps:hunspell:hunspell:hunspell:hunspell:hunspell\nrecommended:apps:sc-im:sc-im:sc-im::sc-im\nrecommended:apps:visidata:visidata:visidata:visidata:visidata\nrecommended:apps:calcurse:calcurse:calcurse:calcurse:calcurse\nrecommended:apps:task:taskwarrior:task:task:task\nrecommended:apps:pass:pass:pass:pass:pass\nrecommended:apps:qalc:qalc:qalculate:libqalculate:libqalculate\nrecommended:apps:lazygit:lazygit::lazygit:lazygit\nrecommended:apps:delta:git-delta:git-delta:git-delta:git-delta\nrecommended:apps:batcat|bat:bat:bat:bat:bat\nrecommended:apps:gh:gh:gh:github-cli:gh\nrecommended:apps:tetron-aimode:tetron-aimode:::\nrecommended:apps:btop:btop:btop:btop:btop\nrecommended:apps:duf:duf:duf:duf:duf\nrecommended:apps:unar:unar:unar:unarchiver:unar\nrecommended:apps:fzf:fzf:fzf:fzf:fzf\nrecommended:apps:tldr:tealdeer:tealdeer:tealdeer:tealdeer\nrecommended:apps:fastfetch:fastfetch:fastfetch:fastfetch:fastfetch\nextras:apps:testdisk:testdisk:testdisk:testdisk:testdisk\nextras:apps:ddrescue:gddrescue:ddrescue:ddrescue:ddrescue\nextras:apps:ncdu:ncdu:ncdu:ncdu:ncdu\nextras:apps:podman:podman:podman:podman:podman\nextras:apps:podman-compose:podman-compose:podman-compose:podman-compose:podman-compose\nextras:apps:distrobox:distrobox:distrobox:distrobox:\nextras:apps:qpdf:qpdf:qpdf:qpdf:qpdf\nextras:apps:kpcli:kpcli:::\nextras:apps:iperf3:iperf3:iperf3:iperf3:iperf3\nextras:apps:xh:xh::xh:xh\nextras:apps:nethogs:nethogs:nethogs:nethogs:nethogs\nextras:apps:wavemon:wavemon:wavemon:wavemon:wavemon\nextras:apps:exiftool:libimage-exiftool-perl:perl-Image-ExifTool:perl-image-exiftool:exiftool\nextras:apps:catimg:catimg:catimg:catimg:catimg\nextras:apps:durdraw:durdraw:::durdraw\nextras:apps:yq:yq:yq:go-yq:yq\nextras:apps:micro:micro:micro:micro:micro\nextras:apps:gcc:build-essential:gcc:base-devel:\nextras:apps:shellcheck:shellcheck:ShellCheck:shellcheck:shellcheck\nextras:apps:direnv:direnv:direnv:direnv:direnv\nextras:apps:entr:entr:entr:entr:entr\nextras:apps:just:just:just:just:just\nextras:apps:hyperfine:hyperfine:hyperfine:hyperfine:hyperfine\nextras:apps:gdb:gdb:gdb:gdb:\nextras:apps:tig:tig:tig:tig:tig\nextras:apps:mediainfo:mediainfo:mediainfo:mediainfo:media-info\nextras:apps:sox:sox:sox:sox:sox\nextras:apps:cava:cava:cava:cava:cava\nextras:apps:lnav:lnav:lnav:lnav:lnav\nextras:apps:nvtop:nvtop:nvtop:nvtop:nvtop\nextras:apps:s-tui:s-tui:s-tui:s-tui:\nextras:apps:bc:bc:bc:bc:bc\nextras:apps:lynx:lynx:lynx:lynx:lynx\nextras:apps:timg:timg:timg::timg\nextras:apps:inbox::::\nextras:apps:discordo::::\nextras:apps:lazyrsync::::lazyrsync\nextras:apps:torrenttui::::\nextras:apps:clin::::\nextras:apps:lazycut::::lazycut\nextras:apps:qemu-system-x86_64:qemu-system-x86:qemu-system-x86:qemu-system-x86:qemu\nextras:apps:qemu-img:qemu-utils:qemu-img:qemu-img:qemu\nextras:apps:vm-curator::::\nextras:apps:dfdu::::\nextras:apps:gitoui::::\nextras:apps:portato::::\nextras:apps:lazyfwd::::\nextras:apps:tincan::::\nextras:apps:merman-cli::::\nextras:apps:sauva::::\nextras:apps:bbv::::\nextras:apps:termisprite::::\nextras:apps:herdr::::herdr\nextras:apps:regex-tui::::\nextras:apps:gitfetch::::\nextras:apps:aria2tui::::\nextras:apps:mastui::::\nextras:apps:netbook::::\nextras:apps:btfs:btfs:btfs::\nextras:apps:fin::::\nextras:apps:aptui::::\nextras:apps:xan:::xan:xan\nextras:apps:tewi::::\nextras:apps:dupster::::\nextras:apps:kmon:kmon::kmon:\nextras:apps:tdf:::tdf:tdf\nextras:apps:ttt-editor::::\nextras:apps:onionshare-cli:onionshare-cli:::\nrecommended:script:pyradio\nrecommended:script:yt-dlp\nrecommended:script:casttui\nrecommended:script:catt\nrecommended:script:fresh\nrecommended:script:croft\nrecommended:script:opencode\nextras:script:llm\nextras:script:freebuff\ndesktop:release:tetron-appstore:tetronos/tetron-appstore:tetron-appstore-x86_64-unknown-linux-gnu.tar.gz:tetron-appstore-aarch64-unknown-linux-gnu.tar.gz\ndesktop:release:bluetui:pythops/bluetui:bluetui-x86_64-linux-musl:bluetui-aarch64-linux-musl\ndesktop:release:wlctl:aashish-thapa/wlctl:wlctl-x86_64-unknown-linux-musl:wlctl-aarch64-unknown-linux-musl\ndesktop:release:jolt:jordond/jolt:jolt-*-linux-amd64.tar.gz:jolt-*-linux-arm64.tar.gz\nrecommended:release:glow:charmbracelet/glow:glow_*_amd64.deb:glow_*_arm64.deb\nrecommended:release:lazygit:jesseduffield/lazygit:lazygit_*_linux_x86_64.tar.gz:lazygit_*_linux_arm64.tar.gz\nrecommended:release:fastfetch:fastfetch-cli/fastfetch:fastfetch-linux-amd64.deb:fastfetch-linux-aarch64.deb\nextras:release:xh:ducaale/xh:xh-*-x86_64-unknown-linux-musl.tar.gz:xh-*-aarch64-unknown-linux-musl.tar.gz\nextras:release:inbox:mattrobenolt/inbox:inbox_*_linux_amd64.tar.gz:inbox_*_linux_arm64.tar.gz\nextras:release:lazyrsync:westpoint-io/lazyrsync:lazyrsync-x86_64-unknown-linux-musl.tar.gz:lazyrsync-aarch64-unknown-linux-musl.tar.gz\nextras:release:torrenttui:thijsvos/torrentTUI:torrenttui-linux-x86_64:torrenttui-linux-aarch64\nextras:release:clin:reekta92/clin-rs:clin-rs-x86_64-unknown-linux-gnu.tar.gz:clin-rs-aarch64-unknown-linux-gnu.tar.gz\nextras:release:vm-curator:mroboff/vm-curator:vm-curator-*-linux-x86_64.tar.gz:\nextras:release:dfdu:jordond/dfdu:dfdu-x86_64-unknown-linux-musl.tar.xz:dfdu-aarch64-unknown-linux-musl.tar.xz\nextras:release:gitoui:NayJi7/gitoui:gitoui-*-x86_64-unknown-linux-musl.tar.gz:gitoui-*-aarch64-unknown-linux-musl.tar.gz\nextras:release:portato:portuber/portato:portato_*_linux_x86_64.tar.gz:portato_*_linux_arm64.tar.gz\nextras:release:lazyfwd:glattziehen/lazyfwd:lazyfwd_*_linux_amd64.tar.gz:lazyfwd_*_linux_arm64.tar.gz\nextras:release:tincan:bilalyazicioglu/tincan-cli:tincan-x86_64-unknown-linux-gnu.tar.gz:tincan-aarch64-unknown-linux-gnu.tar.gz\nextras:release:merman-cli:Latias94/merman:merman-cli-x86_64-unknown-linux-gnu.tar.xz:merman-cli-aarch64-unknown-linux-gnu.tar.xz\nextras:release:sauva:lusingander/sauva:sauva-*-x86_64-unknown-linux-musl.tar.gz:sauva-*-aarch64-unknown-linux-musl.tar.gz\nextras:release:termisprite:JavierCladellas/termisprite:termisprite-*-Linux.deb:\nextras:release:herdr:ogulcancelik/herdr:herdr-linux-x86_64:herdr-linux-aarch64\nextras:release:regex-tui:vitor-mariano/regex-tui:regex-tui_*_linux.amd64:regex-tui_*_linux.arm64\nextras:release:gitfetch:Matars/gitfetch:gitfetch-linux-x86_64:\nextras:release:mastui:kimusan/mastui:mastui_*_amd64.deb:\nextras:release:fin:tsirysndr/fin:fin-*-linux-amd64.tar.gz:fin-*-linux-aarch64.tar.gz\nextras:release:aptui:mexirica/aptui:aptui_*_linux_amd64.tar.gz:aptui_*_linux_arm64.tar.gz\nextras:release:xan:medialab/xan:xan-x86_64-unknown-linux-musl.tar.gz:xan-aarch64-unknown-linux-gnu.tar.gz\nextras:release:dupster:karimz1/dupster:dupster-linux-amd64:dupster-linux-arm64\nextras:release:ttt-editor:eugenioenko/ttt:ttt-linux-amd64:ttt-linux-arm64\n"
 }
