@@ -16,6 +16,8 @@ apt name with no candidate on this platform and no release or script; gui and
 service members, which need a desktop session or a booted system; gpm, which
 needs a mouse). --changed-since REF tests the members a pull request added to
 a collection or whose app file it changed; --strict exits 1 when one fails.
+TetronOS apps (category TetronOS) come from the tetronos apt repository, so
+when one is tested that repository is added first, as their recipes do.
 Stdlib only (Python 3.11+).
 """
 import argparse
@@ -83,6 +85,17 @@ def no_candidate(app, names, has=apt_candidate):
     return None
 
 
+TETRONOS_APT = "https://tetronos.github.io/apt"
+
+
+def tetronos_source():
+    """Add the tetronos apt repository, as the TetronOS apps' own recipes do:
+    their packages (tetron-ladybird and the like) are only there."""
+    for url, dst in ((f"{TETRONOS_APT}/tetronos-archive-keyring.gpg", "/usr/share/keyrings/tetronos-archive-keyring.gpg"),
+                     (f"{TETRONOS_APT}/tetronos.sources", "/etc/apt/sources.list.d/tetronos.sources")):
+        run(["curl", "-fsSLo", dst, url])
+
+
 def sample_ids(apps, members, repology, n, week):
     """n Store apps outside the collections with an apt package, rotating by week."""
     pool = sorted(i for i, a in apps.items() if a.get("store", True) and i not in members
@@ -144,6 +157,9 @@ def main(argv):
     members = [i for i in wanted if i in where]
     results, log = {}, ""
 
+    sample = sample_ids(apps, set(where), repology, a.sample, a.week) if a.sample else []
+    if shutil.which("apt-get") and any(apps[i].get("category") == "TetronOS" for i in members + sample):
+        tetronos_source()
     names = {i: bc.package_names(apps[i], repology) for i in members}
     if members and shutil.which("apt-cache"):
         run(["apt-get", "update", "-q"])
@@ -175,9 +191,9 @@ def main(argv):
             res["tail"] = tail_for(log, [check, names[i]["apt"], inst.get("script", ""), app["name"]])
         results[i] = res
 
-    if a.sample:
+    if sample:
         run(["apt-get", "update", "-q"])
-        for i in sample_ids(apps, set(where), repology, a.sample, a.week):
+        for i in sample:
             apt = bc.package_names(apps[i], repology)["apt"]
             r = run(["apt-get", "install", "-y", "-q", apt], env=dict(os.environ, DEBIAN_FRONTEND="noninteractive"))
             ok = r.returncode == 0 and present(apps[i]["bin"])
