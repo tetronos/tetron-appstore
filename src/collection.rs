@@ -56,7 +56,11 @@ pub fn run(args: &[String]) -> i32 {
         print!("{HELP}");
         return 2;
     };
-    let mut o = Opts { json: false, yes: false, no_scripts: false, remove: false, names: Vec::new() };
+    if matches!(cmd, "-h" | "--help") {
+        print!("{HELP}");
+        return 0;
+    }
+    let mut o =Opts { json: false, yes: false, no_scripts: false, remove: false, names: Vec::new() };
     for a in &args[1..] {
         match a.as_str() {
             "--json" => o.json = true,
@@ -672,6 +676,14 @@ mod tests {
 
     fn opts(args: &[&str]) -> Vec<String> {
         args.iter().map(|s| s.to_string()).collect()
+    }
+
+    /// `collection --help` and `collection -h` print the help (the error
+    /// message points there).
+    #[test]
+    fn collection_help_flag_alone_is_help() {
+        assert_eq!(run(&opts(&["--help"])), 0);
+        assert_eq!(run(&opts(&["-h"])), 0);
     }
 
     /// The suite installer's size is read once as the collections it meant;
