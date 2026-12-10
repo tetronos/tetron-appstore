@@ -39,10 +39,12 @@ releases links, its collection and whether it is installed here.
     },
     Cmd {
         name: "install",
-        usage: "install APP [--json]",
+        usage: "install APP [--release] [--json]",
         about: "install APP here, as Enter does in the Store",
-        help: "Uses the host's package manager when it has the app, else the upstream
-recipe; sudo may ask for a password. --json sends the installer's output
+        help: "Uses the host's package manager when it has the app, else on Linux its
+GitHub release (the collections' installer, sha256 checked), else the
+upstream recipe; sudo may ask for a password. --release installs from the
+release only. --json sends the installer's output
 to stderr and prints {\"app\", \"installed\"}. Exits 1 when it is still
 not installed.
 ",
@@ -130,6 +132,7 @@ pub fn command_help(name: &str) -> Option<String> {
 struct Opts {
     json: bool,
     copy: bool,
+    release: bool,
     category: Option<String>,
     collection: Option<String>,
     words: Vec<String>,
@@ -178,12 +181,13 @@ pub fn run(args: &[String]) -> i32 {
     if cmd == "launch" {
         return launch(rest);
     }
-    let mut o = Opts { json: false, copy: false, category: None, collection: None, words: Vec::new() };
+    let mut o = Opts { json: false, copy: false, release: false, category: None, collection: None, words: Vec::new() };
     let mut it = rest.iter();
     while let Some(a) = it.next() {
         match a.as_str() {
             "--json" => o.json = true,
             "--copy" => o.copy = true,
+            "--release" if cmd == "install" => o.release = true,
             "--category" | "--collection" => {
                 let Some(v) = it.next() else { return fail(o.json, &format!("{a} needs a name")) };
                 if a == "--category" {
@@ -284,7 +288,7 @@ fn info(o: &Opts, a: &CatalogApp) -> i32 {
 /// to close; where the window script starts a shell (at the end, or to stop
 /// when a toolchain is declined) this one exits.
 pub fn install_script_cli(app: &CatalogApp) -> String {
-    catalog::install::install_command(app)
+    crate::actions::with_self(&catalog::install::install_command(app))
         .replacen("clear; ", "", 1)
         .replace("echo 'Close this window (x) when finished.'; ", "")
         .replace("echo 'Close this window (x) when done.'; ", "")
@@ -292,7 +296,11 @@ pub fn install_script_cli(app: &CatalogApp) -> String {
 }
 
 fn install(o: &Opts, a: &CatalogApp) -> i32 {
-    if !catalog::app_installed(a) {
+    if o.release && !catalog::app_installed(a) {
+        let Some(r) = a.release.as_ref() else { return fail(o.json, &format!("{} has no release to install from", a.name)) };
+        crate::collection::release_install(&a.bin, r, o.json);
+        catalog::refresh_installed();
+    } else if !catalog::app_installed(a) {
         let mut c = Command::new("sh");
         c.args(["-lc", &install_script_cli(a)]);
         if o.json {

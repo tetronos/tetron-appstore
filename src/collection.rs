@@ -430,6 +430,18 @@ fn pm_install(o: &Opts, pm: &str, pkgs: &[String]) -> bool {
     sh(o, &a[0].clone(), &a[1..])
 }
 
+/// Install one app from its GitHub release with the suite installer's release
+/// method (sha256 checked), for `tetron-appstore install --release APP`.
+/// With `json` the installer's output goes to stderr.
+pub fn release_install(check: &str, r: &tetron_catalog::Release, json: bool) -> bool {
+    let mut c = Command::new("bash");
+    c.args(["-c", SCRIPT, "install-script-app.sh", "release", check, &r.repo, &r.amd64, &r.arm64]);
+    if json {
+        c.stdout(Stdio::from(std::io::stderr()));
+    }
+    c.status().is_ok_and(|s| s.success())
+}
+
 fn script(o: &Opts, args: &[String]) -> bool {
     let mut a = vec!["-c".to_string(), SCRIPT.to_string(), "install-script-app.sh".to_string()];
     a.extend(args.iter().cloned());

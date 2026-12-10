@@ -35,7 +35,7 @@ SIZE = {"tetron-wm-tools": "essentials", "essentials": "essentials", "recommende
 SUITE_NAME = {"tetron-wm-tools": "desktop"}
 TIER = {"essentials": "default", "recommended": "recommended", "extras": "optional"}
 ORDER = ["id", "name", "bin", "variants", "category", "also_in", "only_on", "check", "description", "homepage",
-         "releases", "cli", "needs_url", "recipe", "agent", "pkg", "tier", "set", "collection", "sources", "status"]
+         "releases", "cli", "needs_url", "recipe", "release", "agent", "pkg", "tier", "set", "collection", "sources", "status"]
 RECIPE = ["install", "method", "verified", "os", "requires_cwd", "tip"]
 PACKAGES = ("essentials", "recommended", "extras")
 RECOMMENDS = re.compile(r"^recommends = \[[^\n]*\]\n|^recommends = \[\n.*?^\]\n", re.S | re.M)
@@ -116,6 +116,9 @@ def catalog_entry(app, coll, repology, released, status=None):
         if "tip" in app.get("notes", {}):
             r["tip"] = app["notes"]["tip"]
         e["recipe"] = {k: r[k] for k in RECIPE if k in r}
+    rel = app.get("install", {}).get("release")
+    if rel:
+        e["release"] = {k: rel[k] for k in ("repo", "amd64", "arm64") if rel.get(k)}
     pkg = {m: n for m, n in package_names(app, repology).items() if n}
     if pkg:
         e["pkg"] = pkg

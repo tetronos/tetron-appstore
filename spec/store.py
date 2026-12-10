@@ -11,7 +11,10 @@ class CliParity(Requirement):
     [--category NAME]` (the Store's list, `from:NAME` included),
     `categories`, `info APP` (the details pane: description, setup tip,
     lists, tested line, project and releases links, installed), `install
-    APP`, `launch APP`, `open APP [project|releases]` (a terminal web
+    APP` (the host's package manager when it has the app; else, on Linux,
+    the app's GitHub release asset through the same installer the
+    collections use, `install --release APP`, sha256 checked; else the
+    upstream recipe), `launch APP`, `open APP [project|releases]` (a terminal web
     browser), `update` (Update list) and `collection ...` (the collections,
     ASCLI-003). Each command that reports takes `--json` and prints one
     JSON document on stdout. `tetron-appstore [SEARCH]` opens the Store, as

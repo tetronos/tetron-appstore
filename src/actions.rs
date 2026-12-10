@@ -36,10 +36,19 @@ fn tetron_wm_launch(name: &str, command: &str, args: &[String], cwd_prompt: bool
     }
 }
 
+/// `script` with `$TETRON_APPSTORE` set to this program, so its release
+/// branch runs this Store's own installer, not another tetron-appstore on PATH.
+pub fn with_self(script: &str) -> String {
+    match std::env::current_exe() {
+        Ok(p) => format!("TETRON_APPSTORE={}; {script}", sh_quote(&p.to_string_lossy())),
+        Err(_) => script.to_string(),
+    }
+}
+
 /// The install script for running in this terminal: the shared install
 /// command, ending with a prompt to return to the Store instead of a shell.
 pub fn install_script_here(app: &CatalogApp) -> String {
-    tetron_catalog::install::install_command(app).replace(
+    with_self(&tetron_catalog::install::install_command(app)).replace(
         "exec \"$SHELL\"",
         "printf '\\nPress Enter to return to the Store '; read _",
     )
@@ -69,7 +78,7 @@ pub fn activate(t: &mut impl Suspend, app: &CatalogApp) -> String {
         (false, true) => {
             let script = format!(
                 "{}; echo; echo '── install finished — close this window (x) to refresh ──'; exec \"$SHELL\"",
-                tetron_catalog::install::install_command(app)
+                with_self(&tetron_catalog::install::install_command(app))
             );
             tetron_wm_launch(&format!("install: {}", app.name), "sh", &["-lc".into(), script], false)
         }
