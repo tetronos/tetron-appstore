@@ -5,5 +5,10 @@ category = "Dashboards"
 description = "A beautiful TUI battery and energy monitor for your terminal."
 homepage = "https://github.com/jordond/jolt"
 
+[install.release]
+repo = "jordond/jolt"
+amd64 = "jolt-*-linux-amd64.tar.gz"
+arm64 = "jolt-*-linux-arm64.tar.gz"
+
 [source]
 lists = ["terminaltrove"]

@@ -1,0 +1,10 @@
+id = "net-tools"
+name = "net-tools"
+check = "netstat"
+store = false
+
+[install.pkg]
+apt = "net-tools"
+dnf = "net-tools"
+pacman = "net-tools"
+brew = ""

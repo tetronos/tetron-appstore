@@ -5,6 +5,11 @@ category = "Miscellaneous"
 description = "A TUI for managing bluetooth devices."
 homepage = "https://github.com/pythops/bluetui"
 
+[install.release]
+repo = "pythops/bluetui"
+amd64 = "bluetui-x86_64-linux-musl"
+arm64 = "bluetui-aarch64-linux-musl"
+
 [install.recipe]
 install = "cargo install bluetui"
 method = "cargo"

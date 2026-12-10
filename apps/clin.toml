@@ -5,6 +5,11 @@ category = "Miscellaneous"
 description = "A TUI note management app inspired by Obsidian."
 homepage = "https://github.com/reekta92/clin-rs"
 
+[install.release]
+repo = "reekta92/clin-rs"
+amd64 = "clin-rs-x86_64-unknown-linux-gnu.tar.gz"
+arm64 = "clin-rs-aarch64-unknown-linux-gnu.tar.gz"
+
 [install.recipe]
 install = "cargo install --locked clin-rs"
 method = "cargo"

@@ -1,0 +1,20 @@
+id = "bbv"
+name = "bbv"
+bin = "bbv"
+category = "Development"
+description = "A minimalist data plotter and viewer for exploratory data analysis: pipe tab-separated data in, get a line or scatter plot."
+homepage = "https://github.com/ftonneau/bbv"
+license = "MIT"
+
+[notes]
+tip = "Run from a pipe: `... | bbv` (line plot) or `... | bbv x` (scatter). It writes an SVG and opens it with the viewer named in BBV_BACKEND."
+how = "the bbv shell script from the repository into ~/.local/bin"
+
+[install.recipe]
+install = "mkdir -p ~/.local/bin && curl -fsSLo ~/.local/bin/bbv https://raw.githubusercontent.com/ftonneau/bbv/main/bbv && chmod 755 ~/.local/bin/bbv"
+method = "source"
+os = ["linux", "macos"]
+verified = false
+
+[source]
+lists = ["tetron"]

@@ -1,0 +1,14 @@
+id = "gitfetch"
+name = "gitfetch"
+bin = "gitfetch"
+category = "Development"
+description = "A neofetch alternative for GitHub quick view"
+homepage = "https://github.com/Matars/gitfetch"
+license = "GPL-2.0"
+
+[install.release]
+repo = "Matars/gitfetch"
+amd64 = "gitfetch-linux-x86_64"
+
+[source]
+lists = ["tetron"]

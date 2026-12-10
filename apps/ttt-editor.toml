@@ -5,6 +5,11 @@ category = "Editors"
 description = "A terminal IDE with LSP, Git and plugins."
 homepage = "https://github.com/eugenioenko/ttt"
 
+[install.release]
+repo = "eugenioenko/ttt"
+amd64 = "ttt-linux-amd64"
+arm64 = "ttt-linux-arm64"
+
 [install.recipe]
 install = "go install github.com/eugenioenko/ttt/cmd/ttt@latest"
 method = "go"

@@ -5,6 +5,11 @@ category = "Development"
 description = "A simple TUI to visualize and test regular expressions"
 homepage = "https://github.com/vitor-mariano/regex-tui"
 
+[install.release]
+repo = "vitor-mariano/regex-tui"
+amd64 = "regex-tui_*_linux.amd64"
+arm64 = "regex-tui_*_linux.arm64"
+
 [install.recipe]
 install = "go install github.com/vitor-mariano/regex-tui@latest"
 method = "go"

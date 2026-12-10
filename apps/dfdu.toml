@@ -1,0 +1,15 @@
+id = "dfdu"
+name = "dfdu"
+bin = "dfdu"
+category = "File Managers"
+description = "A fast disk usage browser for the terminal: browse, sort and delete, with a treemap and cleanup recommendations."
+homepage = "https://github.com/jordond/dfdu"
+license = "MIT"
+
+[install.release]
+repo = "jordond/dfdu"
+amd64 = "dfdu-x86_64-unknown-linux-musl.tar.xz"
+arm64 = "dfdu-aarch64-unknown-linux-musl.tar.xz"
+
+[source]
+lists = ["tetron"]

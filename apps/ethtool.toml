@@ -1,0 +1,10 @@
+id = "ethtool"
+name = "ethtool"
+check = "ethtool"
+store = false
+
+[install.pkg]
+apt = "ethtool"
+dnf = "ethtool"
+pacman = "ethtool"
+brew = ""

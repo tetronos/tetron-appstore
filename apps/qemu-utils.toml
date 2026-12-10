@@ -1,0 +1,10 @@
+id = "qemu-utils"
+name = "qemu-utils"
+check = "qemu-img"
+store = false
+
+[install.pkg]
+apt = "qemu-utils"
+dnf = "qemu-img"
+pacman = "qemu-img"
+brew = "qemu"

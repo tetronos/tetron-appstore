@@ -1,0 +1,16 @@
+id = "netbook"
+name = "netbook"
+bin = "netbook"
+category = "Development"
+description = "A Jupyter notebook client for the terminal."
+homepage = "https://github.com/lyovushka/netbook"
+license = "MIT"
+
+[install.recipe]
+install = "uv tool install netbook"
+method = "uv"
+os = ["linux", "macos"]
+verified = false
+
+[source]
+lists = ["tetron"]

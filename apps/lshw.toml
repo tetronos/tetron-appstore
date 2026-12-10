@@ -1,0 +1,10 @@
+id = "lshw"
+name = "lshw"
+check = "lshw"
+store = false
+
+[install.pkg]
+apt = "lshw"
+dnf = "lshw"
+pacman = "lshw"
+brew = ""
