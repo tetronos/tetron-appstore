@@ -23,7 +23,7 @@ apps = [
   "catdoc",
   "hunspell",
   "hunspell-en-us",
-  "sc-im",
+  "sheets",
   "visidata",
   "calcurse",
   "taskwarrior",

@@ -40,7 +40,6 @@ recommends = [
   "catdoc",
   "hunspell",
   "hunspell-en-us",
-  "sc-im",
   "visidata",
   "calcurse",
   "taskwarrior",

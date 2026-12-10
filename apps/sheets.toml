@@ -5,6 +5,11 @@ category = "Productivity"
 description = "Terminal-based spreadsheet tool backed by CSV files."
 homepage = "https://github.com/maaslalani/sheets"
 
+[install.release]
+repo = "maaslalani/sheets"
+amd64 = "sheets_Linux_x86_64.tar.gz"
+arm64 = "sheets_Linux_arm64.tar.gz"
+
 [install.recipe]
 install = "go install github.com/maaslalani/sheets@latest"
 method = "go"
