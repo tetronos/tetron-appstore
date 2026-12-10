@@ -4,7 +4,13 @@ All notable changes to tetron-appstore. The version follows the tetron core mino
 
 ## [Unreleased]
 
+## [0.15.5] — 2026-12-09
+
 ### Added
+- `tetron-appstore collection list|state|plan|install|remove|migrate`, each with `--json`: the collections chosen here, what they lack, and their install and remove (the suite installer's script and release installers moved here from tetron-wm). `collection --help` prints its help.
+- Release downloads take `.tar.xz` archives and bare executables besides `.tar.gz` and `.deb` (sha256 checked against GitHub's digest).
+- The Store's Install tries the package manager, then on Linux the app's GitHub release (`tetron-appstore install --release APP`), then its recipe.
+- Every collection member has a Store page; a check of `deb:NAME`, `font=NAME` or `consolefonts` tells the Store the app is installed.
 - Every Store action is a command: `tetron-appstore search`, `categories`, `info`, `install`, `launch`, `open` and `update`, besides `collection`; the ones that report take `--json`. `tetron-appstore QUERY` still opens the Store unless QUERY is a command name, and the catalog checks keep app names off the command names.
 - `tetron-appstore help` (the commands and the Store keys), `help COMMAND` and `COMMAND --help`; in the Store, F1, `?` with an empty search, or `[ Help ]` opens the same help.
 - The Store sidebar lists the collections after TetronOS. One selected shows its apps and whether it is chosen and complete; the app menu installs or removes it with `tetron-appstore collection`.
@@ -14,6 +20,7 @@ All notable changes to tetron-appstore. The version follows the tetron core mino
 - Collections stand alone: `advises` replaces `includes`. recommended advises essentials and tetron-wm-tools; extras advises recommended, essentials and tetron-wm-tools. A picker ticks the advised ones too, and they can be unticked.
 - The metapackages tetron-wm-essentials, -recommended and -extras no longer depend on each other or on tetron-wm-desktop. `tetron-appstore collection install` and `remove` first mark a collection metapackage apt installed as a dependency as manually installed (`collection migrate`), so apt does not offer to autoremove it.
 - An app may sit in two collections; the build warns instead of failing. Its home collection is the first that lists it.
+- The agreed lists: essentials (headless admin tools and neovim), recommended (daily apps, croft, sheets), tetron-wm-tools (adds bluetui, wlctl, jolt, pulsemixer), extras (specialist and second-pick apps). sc-im and cava left the collections (their Recommends pull GUI packages); they stay in the Store.
 
 ## [0.15.4] — 2026-12-06
 
