@@ -29,7 +29,6 @@ apps = [
   "tig",
   "mediainfo",
   "sox",
-  "cava",
   "lnav",
   "nvtop",
   "s-tui",

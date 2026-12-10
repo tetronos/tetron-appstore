@@ -136,7 +136,6 @@ extras:apps:gdb:gdb:gdb:gdb:
 extras:apps:tig:tig:tig:tig:tig
 extras:apps:mediainfo:mediainfo:mediainfo:mediainfo:media-info
 extras:apps:sox:sox:sox:sox:sox
-extras:apps:cava:cava:cava:cava:cava
 extras:apps:lnav:lnav:lnav:lnav:lnav
 extras:apps:nvtop:nvtop:nvtop:nvtop:nvtop
 extras:apps:s-tui:s-tui:s-tui:s-tui:
