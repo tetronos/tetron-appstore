@@ -1,6 +1,6 @@
 //! The Store install command (WMCAT-005, WMCAT-006): one shell script per
-//! app, run in a window. The host's package manager first, then the verified
-//! upstream recipe (its toolchain offered first), then Homebrew, else a
+//! app, run in a window. The host's package manager first, then the app's
+//! GitHub release on Linux (ASSTO-001), then the verified upstream recipe (its toolchain offered first), then Homebrew, else a
 //! best-effort chain; it ends by naming the homepage and, when the app has
 //! prebuilt binaries, its releases page. Pure string generation.
 
@@ -40,9 +40,34 @@ fn native_branches(p: &Packages) -> Vec<(String, String)> {
     v
 }
 
+/// The release branch (ASSTO-001): on Linux, with tetron-appstore present
+/// (`$TETRON_APPSTORE`, the running Store, else the one on PATH) and an asset
+/// for this architecture, `tetron-appstore install --release ID`
+/// installs the app from its GitHub release as the collections do (sha256
+/// checked). None when the app has no release or its fields are not plain.
+fn release_branch(app: &CatalogApp) -> Option<(String, String)> {
+    let r = app.release.as_ref()?;
+    let plain = |x: &str| x.chars().all(|c| c.is_ascii_alphanumeric() || "._+-/*".contains(c));
+    let id = pkg_name(&app.id)?;
+    if pkg_name(&r.repo).is_none() || !plain(&r.amd64) || !plain(&r.arm64) {
+        return None;
+    }
+    let arch = match (r.amd64.is_empty(), r.arm64.is_empty()) {
+        (false, false) => "",
+        (false, true) => " && [ \"$(uname -m)\" = x86_64 ]",
+        (true, false) => " && [ \"$(uname -m)\" = aarch64 ]",
+        (true, true) => return None,
+    };
+    Some((
+        format!("[ \"$(uname -s)\" = Linux ]{arch} && command -v \"${{TETRON_APPSTORE:-tetron-appstore}}\" >/dev/null 2>&1"),
+        format!("\"${{TETRON_APPSTORE:-tetron-appstore}}\" install --release {id}"),
+    ))
+}
+
 /// The install command for an app (run in a shell window), WMCAT-005: the
 /// host's own package manager when it has the app (Homebrew on macOS; apt, dnf
-/// or pacman on Linux), else the verified upstream recipe (binary, cargo, go,
+/// or pacman on Linux), else its GitHub release on Linux (ASSTO-001), else
+/// the verified upstream recipe (binary, cargo, go,
 /// uv, …), else Homebrew on Linux as the last resort, else a best-effort chain.
 /// It always ends by naming the homepage so the user can finish by hand.
 pub fn install_command(app: &CatalogApp) -> String {
@@ -65,7 +90,8 @@ echo 'Close this window (x) when finished.'; exec \"$SHELL\"",
         let pre = crate::toolchain::preamble(&app.name, &method, &app.homepage);
         format!("{pre}{cmd}")
     });
-    let native = native_branches(&app.pkg);
+    let mut native = native_branches(&app.pkg);
+    native.extend(release_branch(app));
     if upstream.is_none() && native.is_empty() {
         return fallback_command(app);
     }
@@ -161,6 +187,24 @@ mod tests {
         assert!(c.contains("$S apt-get install -y demo-tui") && c[up..].contains("cargo install demo"), "{c}");
         assert!(c.contains("S=sudo; [ \"$(id -u)\" -eq 0 ] && S=;"), "root needs no sudo: {c}");
         assert!(!c[up..].contains("brew install"), "Linux reaches no brew when upstream exists: {c}");
+    }
+
+    /// ASSTO-001: an app with a release installs from it on Linux after the
+    /// host's manager and before the recipe; an arm64-less release is amd64
+    /// only; odd fields never reach the shell.
+    #[test]
+    fn release_after_host_manager_before_recipe() {
+        let a = app(r#","id":"demo","pkg":{"apt":"demo"},"release":{"repo":"o/demo","amd64":"demo-*-x86_64.tar.gz","arm64":"demo-*-aarch64.tar.gz"},
+            "recipe":{"install":"cargo install demo","method":"cargo","verified":true}"#);
+        let c = install_command(&a);
+        parses(&c);
+        let (apt, rel, up) = (c.find("apt-cache show demo").unwrap(), c.find("tetron-appstore}\" install --release demo").unwrap(), c.find("cargo install demo").unwrap());
+        assert!(apt < rel && rel < up, "{c}");
+        let only = install_command(&app(r#","id":"demo","release":{"repo":"o/demo","amd64":"demo-linux-x86_64"}"#));
+        parses(&only);
+        assert!(only.contains("= x86_64 ] && command -v \"${TETRON_APPSTORE:-tetron-appstore}\"") && only.contains("install --release demo"), "{only}");
+        let odd = install_command(&app(r#","id":"demo","release":{"repo":"o/demo","amd64":"x;rm -rf ~"}"#));
+        assert!(!odd.contains("--release") && !odd.contains("rm -rf"), "{odd}");
     }
 
     /// A brew-only app on Linux: Homebrew is offered and loaded into the

@@ -53,7 +53,9 @@ class AppInstallTable(Requirement):
     (`repo`, and `amd64` and `arm64` asset patterns where `*` matches the
     version), `recipe` (`method`, `install`, `os`), `deb` (a Recommends
     relation that is not the apt name) and `script` (the name of the suite
-    installer's own method for an app no distribution packages).
+    installer's own method for an app no distribution packages). The
+    catalog entry carries `release` (`repo`, `amd64`, `arm64`) so the Store
+    installs a single app from its release as the collections do (ASSTO-001).
     """
 
 

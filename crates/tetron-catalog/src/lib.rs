@@ -50,6 +50,9 @@ pub struct CatalogApp {
     /// How to install it, when we have a recipe.
     #[serde(default)]
     pub recipe: Option<Recipe>,
+    /// Its GitHub release asset per architecture, when it has one (ASCAT-004).
+    #[serde(default)]
+    pub release: Option<Release>,
     /// `default`, `recommended` or `optional` (WMCAT-003).
     #[serde(default = "optional_tier")]
     pub tier: String,
@@ -273,6 +276,17 @@ const CATALOG_JSON: &str = include_str!("../../../assets/catalog.json");
 /// The catalog schema major this binary reads (`schema` in the file: the
 /// integer major, or `"major.minor"`). A newer minor only adds fields.
 pub const SCHEMA: u32 = 1;
+
+/// A GitHub release asset to install from (its `release` field): `repo` and
+/// the asset patterns per architecture, `*` matching the version.
+#[derive(Clone, Debug, Default, Deserialize, PartialEq)]
+pub struct Release {
+    pub repo: String,
+    #[serde(default)]
+    pub amd64: String,
+    #[serde(default)]
+    pub arm64: String,
+}
 
 /// A curated install recipe for a catalogued app (its `recipe` field).
 #[derive(Clone, Debug, Deserialize, PartialEq)]

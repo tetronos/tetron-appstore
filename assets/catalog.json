@@ -522,6 +522,11 @@
      "linux"
     ]
    },
+   "release": {
+    "repo": "ogulcancelik/herdr",
+    "amd64": "herdr-linux-x86_64",
+    "arm64": "herdr-linux-aarch64"
+   },
    "pkg": {
     "brew": "herdr"
    },
@@ -3111,6 +3116,11 @@
    "description": "A beautiful TUI battery and energy monitor for your terminal.",
    "homepage": "https://github.com/jordond/jolt",
    "releases": true,
+   "release": {
+    "repo": "jordond/jolt",
+    "amd64": "jolt-*-linux-amd64.tar.gz",
+    "arm64": "jolt-*-linux-arm64.tar.gz"
+   },
    "pkg": {
     "pacman": "jolt"
    },
@@ -7529,6 +7539,10 @@
    "category": "Development",
    "description": "A neofetch alternative for GitHub quick view",
    "homepage": "https://github.com/Matars/gitfetch",
+   "release": {
+    "repo": "Matars/gitfetch",
+    "amd64": "gitfetch-linux-x86_64"
+   },
    "tier": "optional",
    "set": "extras",
    "collection": "extras",
@@ -7611,6 +7625,11 @@
    "category": "Development",
    "description": "A terminal UI (TUI) for git with a rich commit graph, written in Rust",
    "homepage": "https://github.com/NayJi7/gitoui",
+   "release": {
+    "repo": "NayJi7/gitoui",
+    "amd64": "gitoui-*-x86_64-unknown-linux-musl.tar.gz",
+    "arm64": "gitoui-*-aarch64-unknown-linux-musl.tar.gz"
+   },
    "tier": "optional",
    "set": "extras",
    "collection": "extras",
@@ -8898,6 +8917,11 @@
      "linux"
     ]
    },
+   "release": {
+    "repo": "jesseduffield/lazygit",
+    "amd64": "lazygit_*_linux_x86_64.tar.gz",
+    "arm64": "lazygit_*_linux_arm64.tar.gz"
+   },
    "pkg": {
     "apt": "lazygit",
     "pacman": "lazygit",
@@ -9323,6 +9347,11 @@
    "category": "Development",
    "description": "Mermaid.js, but headless, in Rust.",
    "homepage": "https://github.com/Latias94/merman",
+   "release": {
+    "repo": "Latias94/merman",
+    "amd64": "merman-cli-x86_64-unknown-linux-gnu.tar.xz",
+    "arm64": "merman-cli-aarch64-unknown-linux-gnu.tar.xz"
+   },
    "tier": "optional",
    "set": "extras",
    "collection": "extras",
@@ -10533,6 +10562,11 @@
      "linux",
      "windows"
     ]
+   },
+   "release": {
+    "repo": "vitor-mariano/regex-tui",
+    "amd64": "regex-tui_*_linux.amd64",
+    "arm64": "regex-tui_*_linux.arm64"
    },
    "tier": "optional",
    "set": "extras",
@@ -12478,6 +12512,11 @@
     "method": "brew",
     "verified": true
    },
+   "release": {
+    "repo": "ducaale/xh",
+    "amd64": "xh-*-x86_64-unknown-linux-musl.tar.gz",
+    "arm64": "xh-*-aarch64-unknown-linux-musl.tar.gz"
+   },
    "pkg": {
     "apt": "xh",
     "pacman": "xh",
@@ -13924,6 +13963,10 @@
    "category": "Docker/LXC/K8s",
    "description": "A fast and friendly TUI to build and manage QEMU/KVM virtual machines for desktop use with working 3D acceleration (para-virtualized and pass-through.)",
    "homepage": "https://github.com/mroboff/vm-curator",
+   "release": {
+    "repo": "mroboff/vm-curator",
+    "amd64": "vm-curator-*-linux-x86_64.tar.gz"
+   },
    "tier": "optional",
    "set": "extras",
    "collection": "extras",
@@ -14785,6 +14828,11 @@
     "method": "go",
     "verified": true
    },
+   "release": {
+    "repo": "eugenioenko/ttt",
+    "amd64": "ttt-linux-amd64",
+    "arm64": "ttt-linux-arm64"
+   },
    "tier": "optional",
    "set": "extras",
    "collection": "extras",
@@ -15039,6 +15087,11 @@
    "category": "File Managers",
    "description": "A fast disk usage browser for the terminal: browse, sort and delete, with a treemap and cleanup recommendations.",
    "homepage": "https://github.com/jordond/dfdu",
+   "release": {
+    "repo": "jordond/dfdu",
+    "amd64": "dfdu-x86_64-unknown-linux-musl.tar.xz",
+    "arm64": "dfdu-aarch64-unknown-linux-musl.tar.xz"
+   },
    "tier": "optional",
    "set": "extras",
    "collection": "extras",
@@ -17507,6 +17560,11 @@
    "description": "A fast, beautiful, and distraction-free Gmail client for your terminal.",
    "homepage": "https://github.com/mattrobenolt/inbox",
    "cli": true,
+   "release": {
+    "repo": "mattrobenolt/inbox",
+    "amd64": "inbox_*_linux_amd64.tar.gz",
+    "arm64": "inbox_*_linux_arm64.tar.gz"
+   },
    "tier": "optional",
    "set": "extras",
    "collection": "extras",
@@ -17628,6 +17686,10 @@
      "linux",
      "windows"
     ]
+   },
+   "release": {
+    "repo": "kimusan/mastui",
+    "amd64": "mastui_*_amd64.deb"
    },
    "tier": "optional",
    "set": "extras",
@@ -18304,6 +18366,11 @@
    "category": "Messaging",
    "description": "Serverless peer-to-peer voice and text chat for your terminal. No accounts or central server. Peers connect directly over encrypted QUIC.",
    "homepage": "https://github.com/bilalyazicioglu/tincan-cli",
+   "release": {
+    "repo": "bilalyazicioglu/tincan-cli",
+    "amd64": "tincan-x86_64-unknown-linux-gnu.tar.gz",
+    "arm64": "tincan-aarch64-unknown-linux-gnu.tar.gz"
+   },
    "tier": "optional",
    "set": "extras",
    "collection": "extras",
@@ -18584,6 +18651,11 @@
     "install": "go install github.com/mexirica/aptui@latest",
     "method": "go",
     "verified": true
+   },
+   "release": {
+    "repo": "mexirica/aptui",
+    "amd64": "aptui_*_linux_amd64.tar.gz",
+    "arm64": "aptui_*_linux_arm64.tar.gz"
    },
    "tier": "optional",
    "set": "extras",
@@ -18968,6 +19040,11 @@
     "os": [
      "linux"
     ]
+   },
+   "release": {
+    "repo": "pythops/bluetui",
+    "amd64": "bluetui-x86_64-linux-musl",
+    "arm64": "bluetui-aarch64-linux-musl"
    },
    "pkg": {
     "pacman": "bluetui"
@@ -19492,6 +19569,11 @@
     "install": "cargo install --locked clin-rs",
     "method": "cargo",
     "verified": true
+   },
+   "release": {
+    "repo": "reekta92/clin-rs",
+    "amd64": "clin-rs-x86_64-unknown-linux-gnu.tar.gz",
+    "arm64": "clin-rs-aarch64-unknown-linux-gnu.tar.gz"
    },
    "tier": "optional",
    "set": "extras",
@@ -20152,6 +20234,11 @@
    "category": "Miscellaneous",
    "description": "The lazy way to find duplicates in your Terminal. Easily find duplicates, preview them and delete them.",
    "homepage": "https://github.com/karimz1/dupster",
+   "release": {
+    "repo": "karimz1/dupster",
+    "amd64": "dupster-linux-amd64",
+    "arm64": "dupster-linux-arm64"
+   },
    "tier": "optional",
    "set": "extras",
    "collection": "extras",
@@ -20366,6 +20453,11 @@
     "install": "brew install fastfetch",
     "method": "brew",
     "verified": true
+   },
+   "release": {
+    "repo": "fastfetch-cli/fastfetch",
+    "amd64": "fastfetch-linux-amd64.deb",
+    "arm64": "fastfetch-linux-aarch64.deb"
    },
    "pkg": {
     "apt": "fastfetch",
@@ -21643,6 +21735,11 @@
    "category": "Miscellaneous",
    "description": "Manage SSH port forwards in a TUI",
    "homepage": "https://github.com/glattziehen/lazyfwd",
+   "release": {
+    "repo": "glattziehen/lazyfwd",
+    "amd64": "lazyfwd_*_linux_amd64.tar.gz",
+    "arm64": "lazyfwd_*_linux_arm64.tar.gz"
+   },
    "tier": "optional",
    "set": "extras",
    "collection": "extras",
@@ -21724,6 +21821,11 @@
     "install": "brew install lazyrsync",
     "method": "brew",
     "verified": true
+   },
+   "release": {
+    "repo": "westpoint-io/lazyrsync",
+    "amd64": "lazyrsync-x86_64-unknown-linux-musl.tar.gz",
+    "arm64": "lazyrsync-aarch64-unknown-linux-musl.tar.gz"
    },
    "pkg": {
     "brew": "lazyrsync"
@@ -23234,6 +23336,11 @@
    "category": "Miscellaneous",
    "description": "SSH port-forwarding manager with a TUI — toggle local, remote and SOCKS5 tunnels from one screen. Single Go binary, background daemon, autostart.",
    "homepage": "https://github.com/portuber/portato",
+   "release": {
+    "repo": "portuber/portato",
+    "amd64": "portato_*_linux_x86_64.tar.gz",
+    "arm64": "portato_*_linux_arm64.tar.gz"
+   },
    "tier": "optional",
    "set": "extras",
    "collection": "extras",
@@ -23716,6 +23823,11 @@
    "category": "Miscellaneous",
    "description": "Terminal Unicode Explorer",
    "homepage": "https://github.com/lusingander/sauva",
+   "release": {
+    "repo": "lusingander/sauva",
+    "amd64": "sauva-*-x86_64-unknown-linux-musl.tar.gz",
+    "arm64": "sauva-*-aarch64-unknown-linux-musl.tar.gz"
+   },
    "tier": "optional",
    "set": "extras",
    "collection": "extras",
@@ -25300,6 +25412,11 @@
    "category": "Miscellaneous",
    "description": "TUI for managing wifi/ethernet/vpn on Linux with Network Manager",
    "homepage": "https://github.com/aashish-thapa/wlctl",
+   "release": {
+    "repo": "aashish-thapa/wlctl",
+    "amd64": "wlctl-x86_64-unknown-linux-musl",
+    "arm64": "wlctl-aarch64-unknown-linux-musl"
+   },
    "tier": "default",
    "set": "essentials",
    "collection": "tetron-wm-tools",
@@ -25371,6 +25488,11 @@
     "install": "brew install xan",
     "method": "brew",
     "verified": true
+   },
+   "release": {
+    "repo": "medialab/xan",
+    "amd64": "xan-x86_64-unknown-linux-musl.tar.gz",
+    "arm64": "xan-aarch64-unknown-linux-gnu.tar.gz"
    },
    "pkg": {
     "pacman": "xan",
@@ -26162,6 +26284,11 @@
    "category": "Multimedia",
    "description": "A neon-electric TUI Jellyfin & Subsonic client - powered by Rockbox, mpv, Chromecast & UPnP MediaRenderer",
    "homepage": "https://github.com/tsirysndr/fin",
+   "release": {
+    "repo": "tsirysndr/fin",
+    "amd64": "fin-*-linux-amd64.tar.gz",
+    "arm64": "fin-*-linux-aarch64.tar.gz"
+   },
    "tier": "optional",
    "set": "extras",
    "collection": "extras",
@@ -27398,6 +27525,10 @@
    "category": "Multimedia",
    "description": "Terminal pixel art sprite editor",
    "homepage": "https://github.com/JavierCladellas/termisprite",
+   "release": {
+    "repo": "JavierCladellas/termisprite",
+    "amd64": "termisprite-*-Linux.deb"
+   },
    "tier": "optional",
    "set": "extras",
    "collection": "extras",
@@ -28758,6 +28889,11 @@
      "macos",
      "linux"
     ]
+   },
+   "release": {
+    "repo": "charmbracelet/glow",
+    "amd64": "glow_*_amd64.deb",
+    "arm64": "glow_*_arm64.deb"
    },
    "pkg": {
     "apt": "glow",
@@ -31796,6 +31932,11 @@
      "linux"
     ]
    },
+   "release": {
+    "repo": "tetronos/tetron-appstore",
+    "amd64": "tetron-appstore-x86_64-unknown-linux-gnu.tar.gz",
+    "arm64": "tetron-appstore-aarch64-unknown-linux-gnu.tar.gz"
+   },
    "pkg": {
     "apt": "tetron-appstore"
    },
@@ -33157,6 +33298,11 @@
     "os": [
      "linux"
     ]
+   },
+   "release": {
+    "repo": "thijsvos/torrentTUI",
+    "amd64": "torrenttui-linux-x86_64",
+    "arm64": "torrenttui-linux-aarch64"
    },
    "tier": "optional",
    "set": "extras",
