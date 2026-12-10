@@ -190,6 +190,7 @@ desktop:release:tetron-appstore:tetronos/tetron-appstore:tetron-appstore-x86_64-
 desktop:release:bluetui:pythops/bluetui:bluetui-x86_64-linux-musl:bluetui-aarch64-linux-musl
 desktop:release:wlctl:aashish-thapa/wlctl:wlctl-x86_64-unknown-linux-musl:wlctl-aarch64-unknown-linux-musl
 desktop:release:jolt:jordond/jolt:jolt-*-linux-amd64.tar.gz:jolt-*-linux-arm64.tar.gz
+desktop:release:uv:astral-sh/uv:uv-x86_64-unknown-linux-musl.tar.gz:uv-aarch64-unknown-linux-musl.tar.gz
 recommended:release:glow:charmbracelet/glow:glow_*_amd64.deb:glow_*_arm64.deb
 recommended:release:sheets:maaslalani/sheets:sheets_Linux_x86_64.tar.gz:sheets_Linux_arm64.tar.gz
 recommended:release:lazygit:jesseduffield/lazygit:lazygit_*_linux_x86_64.tar.gz:lazygit_*_linux_arm64.tar.gz
