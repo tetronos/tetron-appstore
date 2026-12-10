@@ -782,8 +782,8 @@ mod tests {
         assert!(c.apps.len() > 600);
         assert!(c.apps.iter().filter(|a| a.recipe.is_some()).count() > 600);
         assert!(c.apps.iter().all(|a| ["default", "recommended", "optional"].contains(&a.tier.as_str())), "tiers");
-        let fresh = c.apps.iter().find(|a| a.bin == "fresh").expect("fresh");
-        assert_eq!((fresh.set.as_deref(), fresh.tier.as_str()), (Some("essentials"), "default"));
+        let tmux = c.apps.iter().find(|a| a.bin == "tmux").expect("tmux");
+        assert_eq!((tmux.set.as_deref(), tmux.tier.as_str()), (Some("essentials"), "default"));
         let lazygit = c.apps.iter().find(|a| a.bin == "lazygit").expect("lazygit");
         assert_eq!((lazygit.set.as_deref(), lazygit.tier.as_str()), (Some("recommended"), "recommended"));
         assert_eq!(c.suite_apps, include_str!("../../../assets/suite-apps.txt"));
