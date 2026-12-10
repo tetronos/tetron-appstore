@@ -1,10 +1,17 @@
 id = "ffmpeg"
 name = "ffmpeg"
+bin = "ffmpeg"
 check = "ffmpeg"
-store = false
+category = "Multimedia"
+description = "Tools for transcoding, streaming and playing of multimedia files"
+homepage = "https://ffmpeg.org/"
+cli = true
 
 [install.pkg]
 apt = "ffmpeg"
 dnf = "ffmpeg-free"
 pacman = "ffmpeg"
 brew = "ffmpeg"
+
+[source]
+lists = ["tetron"]

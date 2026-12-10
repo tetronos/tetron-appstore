@@ -1,10 +1,17 @@
 id = "gnupg"
 name = "gnupg"
+bin = "gpg"
 check = "gpg"
-store = false
+category = "Productivity"
+description = "GNU privacy guard - a free PGP replacement"
+homepage = "https://www.gnupg.org/"
+cli = true
 
 [install.pkg]
 apt = "gnupg"
 dnf = "gnupg2"
 pacman = "gnupg"
 brew = "gnupg"
+
+[source]
+lists = ["tetron"]

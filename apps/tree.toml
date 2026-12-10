@@ -1,10 +1,17 @@
 id = "tree"
 name = "tree"
+bin = "tree"
 check = "tree"
-store = false
+category = "File Managers"
+description = "Displays an indented directory tree, in color"
+homepage = "http://oldmanprogrammer.net/source.php?dir=projects/tree"
+cli = true
 
 [install.pkg]
 apt = "tree"
 dnf = "tree"
 pacman = "tree"
 brew = "tree"
+
+[source]
+lists = ["tetron"]

@@ -1,10 +1,17 @@
 id = "unzip"
 name = "unzip"
+bin = "unzip"
 check = "unzip"
-store = false
+category = "File Managers"
+description = "De-archiver for .zip files"
+homepage = "https://infozip.sourceforge.net/UnZip.html"
+cli = true
 
 [install.pkg]
 apt = "unzip"
 dnf = "unzip"
 pacman = "unzip"
 brew = ""
+
+[source]
+lists = ["tetron"]

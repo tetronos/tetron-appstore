@@ -1,10 +1,17 @@
 id = "openssh-client"
 name = "openssh-client"
+bin = "ssh"
 check = "ssh"
-store = false
+category = "Miscellaneous"
+description = "Secure shell (SSH) client, for secure access to remote machines"
+homepage = "https://www.openssh.com/"
+cli = true
 
 [install.pkg]
 apt = "openssh-client"
 dnf = "openssh-clients"
 pacman = "openssh"
 brew = ""
+
+[source]
+lists = ["tetron"]

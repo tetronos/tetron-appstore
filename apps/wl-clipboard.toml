@@ -1,11 +1,18 @@
 id = "wl-clipboard"
 name = "wl-clipboard"
+bin = "wl-copy"
 check = "wl-copy"
+category = "Miscellaneous"
+description = "Command line interface to the wayland clipboard"
+homepage = "https://github.com/bugaevc/wl-clipboard"
+cli = true
 group = "gui"
-store = false
 
 [install.pkg]
 apt = "wl-clipboard"
 dnf = "wl-clipboard"
 pacman = "wl-clipboard"
 brew = ""
+
+[source]
+lists = ["tetron"]

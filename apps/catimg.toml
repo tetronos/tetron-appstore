@@ -1,10 +1,17 @@
 id = "catimg"
 name = "catimg"
+bin = "catimg"
 check = "catimg"
-store = false
+category = "Multimedia"
+description = "Fast image printing in to your terminal"
+homepage = "https://github.com/posva/catimg"
+cli = true
 
 [install.pkg]
 apt = "catimg"
 dnf = "catimg"
 pacman = "catimg"
 brew = "catimg"
+
+[source]
+lists = ["tetron"]

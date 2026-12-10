@@ -1,10 +1,17 @@
 id = "qpdf"
 name = "qpdf"
+bin = "qpdf"
 check = "qpdf"
-store = false
+category = "Productivity"
+description = "Tools for transforming and inspecting PDF files"
+homepage = "https://qpdf.sourceforge.io"
+cli = true
 
 [install.pkg]
 apt = "qpdf"
 dnf = "qpdf"
 pacman = "qpdf"
 brew = "qpdf"
+
+[source]
+lists = ["tetron"]

@@ -1,10 +1,16 @@
 id = "fonts-dejavu-core"
 name = "fonts-dejavu-core"
+bin = "fonts-dejavu-core"
 check = "font=DejaVu Sans Mono"
-store = false
+category = "Multimedia"
+description = "DejaVu fonts, the monospace font tetron-wm uses"
+homepage = "https://dejavu-fonts.github.io/"
 
 [install.pkg]
 apt = "fonts-dejavu-core"
 dnf = "dejavu-sans-mono-fonts"
 pacman = "ttf-dejavu"
 brew = ""
+
+[source]
+lists = ["tetron"]

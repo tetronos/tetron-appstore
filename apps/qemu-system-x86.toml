@@ -1,10 +1,17 @@
 id = "qemu-system-x86"
 name = "qemu-system-x86"
+bin = "qemu-system-x86_64"
 check = "qemu-system-x86_64"
-store = false
+category = "Docker/LXC/K8s"
+description = "QEMU full system emulation binaries (x86)"
+homepage = "http://www.qemu.org/"
+cli = true
 
 [install.pkg]
 apt = "qemu-system-x86"
 dnf = "qemu-system-x86"
 pacman = "qemu-system-x86"
 brew = "qemu"
+
+[source]
+lists = ["tetron"]

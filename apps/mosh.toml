@@ -1,10 +1,16 @@
 id = "mosh"
 name = "mosh"
+bin = "mosh"
 check = "mosh"
-store = false
+category = "Miscellaneous"
+description = "Mobile shell that supports roaming and intelligent local echo"
+homepage = "https://mosh.org"
 
 [install.pkg]
 apt = "mosh"
 dnf = "mosh"
 pacman = "mosh"
 brew = "mosh"
+
+[source]
+lists = ["tetron"]

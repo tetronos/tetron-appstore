@@ -1,10 +1,17 @@
 id = "lsof"
 name = "lsof"
+bin = "lsof"
 check = "lsof"
-store = false
+category = "Miscellaneous"
+description = "Utility to list open files"
+homepage = "https://github.com/lsof-org/lsof"
+cli = true
 
 [install.pkg]
 apt = "lsof"
 dnf = "lsof"
 pacman = "lsof"
 brew = "lsof"
+
+[source]
+lists = ["tetron"]

@@ -1,10 +1,17 @@
 id = "distrobox"
 name = "distrobox"
+bin = "distrobox"
 check = "distrobox"
-store = false
+category = "Docker/LXC/K8s"
+description = "Another tool for containerized command line environments on Linux"
+homepage = "https://distrobox.it/"
+cli = true
 
 [install.pkg]
 apt = "distrobox"
 dnf = "distrobox"
 pacman = "distrobox"
 brew = ""
+
+[source]
+lists = ["tetron"]

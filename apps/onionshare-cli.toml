@@ -1,10 +1,17 @@
 id = "onionshare-cli"
 name = "onionshare-cli"
+bin = "onionshare-cli"
 check = "onionshare-cli"
-store = false
+category = "Miscellaneous"
+description = "Share a file over Tor Hidden Services anonymously and securely - cli"
+homepage = "https://onionshare.org"
+cli = true
 
 [install.pkg]
 apt = "onionshare-cli"
 dnf = ""
 pacman = ""
 brew = ""
+
+[source]
+lists = ["tetron"]

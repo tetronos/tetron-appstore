@@ -1,11 +1,18 @@
 id = "bluez"
 name = "bluez"
+bin = "bluetoothctl"
 check = "bluetoothctl"
+category = "Miscellaneous"
+description = "Bluetooth tools and daemons"
+homepage = "http://www.bluez.org"
+cli = true
 group = "services"
-store = false
 
 [install.pkg]
 apt = "bluez"
 dnf = "bluez"
 pacman = "bluez-utils"
 brew = ""
+
+[source]
+lists = ["tetron"]

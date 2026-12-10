@@ -1,10 +1,17 @@
 id = "libimage-exiftool-perl"
 name = "libimage-exiftool-perl"
+bin = "exiftool"
 check = "exiftool"
-store = false
+category = "Multimedia"
+description = "Library and program to read and write meta information in multimedia files"
+homepage = "https://exiftool.org/"
+cli = true
 
 [install.pkg]
 apt = "libimage-exiftool-perl"
 dnf = "perl-Image-ExifTool"
 pacman = "perl-image-exiftool"
 brew = "exiftool"
+
+[source]
+lists = ["tetron"]

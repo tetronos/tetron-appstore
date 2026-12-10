@@ -1,10 +1,17 @@
 id = "jq"
 name = "jq"
+bin = "jq"
 check = "jq"
-store = false
+category = "Development"
+description = "Lightweight and flexible command-line JSON processor"
+homepage = "https://jqlang.github.io/jq"
+cli = true
 
 [install.pkg]
 apt = "jq"
 dnf = "jq"
 pacman = "jq"
 brew = "jq"
+
+[source]
+lists = ["tetron"]

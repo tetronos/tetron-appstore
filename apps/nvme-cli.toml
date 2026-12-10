@@ -1,10 +1,17 @@
 id = "nvme-cli"
 name = "nvme-cli"
+bin = "nvme"
 check = "nvme"
-store = false
+category = "Miscellaneous"
+description = "NVMe management tool"
+homepage = "https://github.com/linux-nvme/nvme-cli"
+cli = true
 
 [install.pkg]
 apt = "nvme-cli"
 dnf = "nvme-cli"
 pacman = "nvme-cli"
 brew = ""
+
+[source]
+lists = ["tetron"]

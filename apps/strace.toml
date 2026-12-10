@@ -1,10 +1,17 @@
 id = "strace"
 name = "strace"
+bin = "strace"
 check = "strace"
-store = false
+category = "Development"
+description = "System call tracer"
+homepage = "https://strace.io"
+cli = true
 
 [install.pkg]
 apt = "strace"
 dnf = "strace"
 pacman = "strace"
 brew = ""
+
+[source]
+lists = ["tetron"]

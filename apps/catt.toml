@@ -1,9 +1,21 @@
 id = "catt"
 name = "catt"
-store = false
+bin = "catt"
+category = "Multimedia"
+description = "Cast All The Things: send videos and music to a Chromecast from the command line"
+homepage = "https://github.com/skorokithakis/catt"
 
 [notes]
 how = "uv tool install catt"
 
 [install]
 script = "catt"
+
+[install.recipe]
+install = "uv tool install catt"
+method = "uv"
+os = ["linux", "macos"]
+verified = true
+
+[source]
+lists = ["tetron"]

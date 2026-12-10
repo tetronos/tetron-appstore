@@ -3062,6 +3062,48 @@
    ]
   },
   {
+   "id": "iftop",
+   "name": "iftop",
+   "bin": "iftop",
+   "category": "Dashboards",
+   "description": "Displays bandwidth usage information on an network interface",
+   "homepage": "http://www.ex-parrot.com/~pdw/iftop/",
+   "pkg": {
+    "apt": "iftop",
+    "dnf": "iftop",
+    "pacman": "iftop",
+    "brew": "iftop"
+   },
+   "tier": "default",
+   "set": "essentials",
+   "collection": "essentials",
+   "sources": [
+    "tetron"
+   ],
+   "status": {
+    "debian-13": "ok",
+    "ubuntu-24.04": "ok"
+   }
+  },
+  {
+   "id": "iotop-c",
+   "name": "iotop-c",
+   "bin": "iotop-c",
+   "category": "Dashboards",
+   "description": "Simple top-like I/O monitor (implemented in C)",
+   "homepage": "https://github.com/Tomas-M/iotop",
+   "pkg": {
+    "apt": "iotop-c",
+    "dnf": "iotop-c"
+   },
+   "tier": "default",
+   "set": "essentials",
+   "collection": "essentials",
+   "sources": [
+    "tetron"
+   ]
+  },
+  {
    "id": "jolt",
    "name": "jolt",
    "bin": "jolt",
@@ -3285,6 +3327,30 @@
     "terminaltrove",
     "tetron"
    ]
+  },
+  {
+   "id": "lm-sensors",
+   "name": "lm-sensors",
+   "bin": "sensors",
+   "category": "Dashboards",
+   "description": "Utilities to read temperature/voltage/fan sensors",
+   "homepage": "https://hwmon.wiki.kernel.org/lm_sensors",
+   "cli": true,
+   "pkg": {
+    "apt": "lm-sensors",
+    "dnf": "lm_sensors",
+    "pacman": "lm_sensors"
+   },
+   "tier": "default",
+   "set": "essentials",
+   "collection": "essentials",
+   "sources": [
+    "tetron"
+   ],
+   "status": {
+    "debian-13": "ok",
+    "ubuntu-24.04": "ok"
+   }
   },
   {
    "id": "loggo",
@@ -3890,6 +3956,29 @@
    "sources": [
     "terminaltrove"
    ]
+  },
+  {
+   "id": "powertop",
+   "name": "powertop",
+   "bin": "powertop",
+   "category": "Dashboards",
+   "description": "Diagnose issues with power consumption and management",
+   "homepage": "https://github.com/fenrus75/powertop",
+   "pkg": {
+    "apt": "powertop",
+    "dnf": "powertop",
+    "pacman": "powertop"
+   },
+   "tier": "recommended",
+   "set": "recommended",
+   "collection": "recommended",
+   "sources": [
+    "tetron"
+   ],
+   "status": {
+    "debian-13": "ok",
+    "ubuntu-24.04": "ok"
+   }
   },
   {
    "id": "process-compose",
@@ -4513,6 +4602,26 @@
    "tier": "optional",
    "sources": [
     "terminaltrove"
+   ]
+  },
+  {
+   "id": "sysstat",
+   "name": "sysstat",
+   "bin": "sar",
+   "category": "Dashboards",
+   "description": "System performance tools: sar, iostat, mpstat",
+   "homepage": "https://sysstat.github.io/",
+   "cli": true,
+   "pkg": {
+    "apt": "sysstat",
+    "dnf": "sysstat",
+    "pacman": "sysstat"
+   },
+   "tier": "default",
+   "set": "essentials",
+   "collection": "essentials",
+   "sources": [
+    "tetron"
    ]
   },
   {
@@ -5544,6 +5653,30 @@
    ]
   },
   {
+   "id": "build-essential",
+   "name": "build-essential",
+   "bin": "gcc",
+   "category": "Development",
+   "description": "Compilers and tools to build C and C++ programs (gcc, g++, make)",
+   "homepage": "https://packages.debian.org/stable/build-essential",
+   "cli": true,
+   "pkg": {
+    "apt": "build-essential",
+    "dnf": "gcc",
+    "pacman": "base-devel"
+   },
+   "tier": "optional",
+   "set": "extras",
+   "collection": "extras",
+   "sources": [
+    "tetron"
+   ],
+   "status": {
+    "debian-13": "ok",
+    "ubuntu-24.04": "ok"
+   }
+  },
+  {
    "id": "burf",
    "name": "burf",
    "bin": "burf",
@@ -6278,6 +6411,31 @@
    ]
   },
   {
+   "id": "direnv",
+   "name": "direnv",
+   "bin": "direnv",
+   "category": "Development",
+   "description": "Utility to set directory specific environment variables",
+   "homepage": "http://direnv.net/",
+   "cli": true,
+   "pkg": {
+    "apt": "direnv",
+    "dnf": "direnv",
+    "pacman": "direnv",
+    "brew": "direnv"
+   },
+   "tier": "optional",
+   "set": "extras",
+   "collection": "extras",
+   "sources": [
+    "tetron"
+   ],
+   "status": {
+    "debian-13": "ok",
+    "ubuntu-24.04": "ok"
+   }
+  },
+  {
    "id": "dns53",
    "name": "dns53",
    "bin": "dns53",
@@ -6578,6 +6736,31 @@
    ]
   },
   {
+   "id": "entr",
+   "name": "entr",
+   "bin": "entr",
+   "category": "Development",
+   "description": "Run arbitrary commands when files change",
+   "homepage": "https://eradman.com/entrproject/",
+   "cli": true,
+   "pkg": {
+    "apt": "entr",
+    "dnf": "entr",
+    "pacman": "entr",
+    "brew": "entr"
+   },
+   "tier": "optional",
+   "set": "extras",
+   "collection": "extras",
+   "sources": [
+    "tetron"
+   ],
+   "status": {
+    "debian-13": "ok",
+    "ubuntu-24.04": "ok"
+   }
+  },
+  {
    "id": "envdiff",
    "name": "envdiff",
    "bin": "envdiff",
@@ -6760,6 +6943,33 @@
    ]
   },
   {
+   "id": "freebuff",
+   "name": "freebuff",
+   "bin": "freebuff",
+   "category": "Development",
+   "description": "Codebuff's free coding agent for the terminal",
+   "homepage": "https://www.npmjs.com/package/freebuff",
+   "recipe": {
+    "install": "npm install -g freebuff",
+    "method": "npm",
+    "verified": true,
+    "os": [
+     "linux",
+     "macos"
+    ]
+   },
+   "tier": "optional",
+   "set": "extras",
+   "collection": "extras",
+   "sources": [
+    "tetron"
+   ],
+   "status": {
+    "debian-13": "ok",
+    "ubuntu-24.04": "ok"
+   }
+  },
+  {
    "id": "freeze",
    "name": "freeze",
    "bin": "freeze",
@@ -6876,6 +7086,29 @@
     "terminaltrove",
     "tetron"
    ]
+  },
+  {
+   "id": "gdb",
+   "name": "gdb",
+   "bin": "gdb",
+   "category": "Development",
+   "description": "GNU Debugger",
+   "homepage": "https://www.gnu.org/s/gdb/",
+   "pkg": {
+    "apt": "gdb",
+    "dnf": "gdb",
+    "pacman": "gdb"
+   },
+   "tier": "optional",
+   "set": "extras",
+   "collection": "extras",
+   "sources": [
+    "tetron"
+   ],
+   "status": {
+    "debian-13": "ok",
+    "ubuntu-24.04": "ok"
+   }
   },
   {
    "id": "gfold",
@@ -7063,6 +7296,31 @@
     "terminaltrove",
     "tetron"
    ]
+  },
+  {
+   "id": "git",
+   "name": "git",
+   "bin": "git",
+   "category": "Development",
+   "description": "Fast, scalable, distributed revision control system",
+   "homepage": "https://git-scm.com/",
+   "cli": true,
+   "pkg": {
+    "apt": "git",
+    "dnf": "git",
+    "pacman": "git",
+    "brew": "git"
+   },
+   "tier": "default",
+   "set": "essentials",
+   "collection": "essentials",
+   "sources": [
+    "tetron"
+   ],
+   "status": {
+    "debian-13": "ok",
+    "ubuntu-24.04": "ok"
+   }
   },
   {
    "id": "git-cc",
@@ -8321,6 +8579,31 @@
    ]
   },
   {
+   "id": "jq",
+   "name": "jq",
+   "bin": "jq",
+   "category": "Development",
+   "description": "Lightweight and flexible command-line JSON processor",
+   "homepage": "https://jqlang.github.io/jq",
+   "cli": true,
+   "pkg": {
+    "apt": "jq",
+    "dnf": "jq",
+    "pacman": "jq",
+    "brew": "jq"
+   },
+   "tier": "default",
+   "set": "essentials",
+   "collection": "essentials",
+   "sources": [
+    "tetron"
+   ],
+   "status": {
+    "debian-13": "ok",
+    "ubuntu-24.04": "ok"
+   }
+  },
+  {
    "id": "jql",
    "name": "jql",
    "bin": "jql",
@@ -8951,6 +9234,30 @@
     "terminaltrove",
     "tetron"
    ]
+  },
+  {
+   "id": "man-db",
+   "name": "man-db",
+   "bin": "man",
+   "category": "Development",
+   "description": "Tools for reading manual pages",
+   "homepage": "https://man-db.gitlab.io/man-db/",
+   "cli": true,
+   "pkg": {
+    "apt": "man-db",
+    "dnf": "man-db",
+    "pacman": "man-db"
+   },
+   "tier": "default",
+   "set": "essentials",
+   "collection": "essentials",
+   "sources": [
+    "tetron"
+   ],
+   "status": {
+    "debian-13": "ok",
+    "ubuntu-24.04": "ok"
+   }
   },
   {
    "id": "mani",
@@ -9992,6 +10299,51 @@
    ]
   },
   {
+   "id": "python3",
+   "name": "python3",
+   "bin": "python3",
+   "category": "Development",
+   "description": "Interactive high-level object-oriented language (default python3 version)",
+   "homepage": "https://www.python.org/",
+   "pkg": {
+    "apt": "python3",
+    "dnf": "python3",
+    "pacman": "python"
+   },
+   "tier": "default",
+   "set": "essentials",
+   "collection": "tetron-wm-tools",
+   "sources": [
+    "tetron"
+   ],
+   "status": {
+    "debian-13": "ok",
+    "ubuntu-24.04": "ok"
+   }
+  },
+  {
+   "id": "python3-venv",
+   "name": "python3-venv",
+   "bin": "python3-venv",
+   "category": "Development",
+   "check": "deb:python3-venv",
+   "description": "Venv module for python3 (default python3 version)",
+   "homepage": "https://www.python.org/",
+   "pkg": {
+    "apt": "python3-venv"
+   },
+   "tier": "recommended",
+   "set": "recommended",
+   "collection": "recommended",
+   "sources": [
+    "tetron"
+   ],
+   "status": {
+    "debian-13": "ok",
+    "ubuntu-24.04": "ok"
+   }
+  },
+  {
    "id": "qo",
    "name": "qo",
    "bin": "qo",
@@ -11029,6 +11381,30 @@
    ]
   },
   {
+   "id": "strace",
+   "name": "strace",
+   "bin": "strace",
+   "category": "Development",
+   "description": "System call tracer",
+   "homepage": "https://strace.io",
+   "cli": true,
+   "pkg": {
+    "apt": "strace",
+    "dnf": "strace",
+    "pacman": "strace"
+   },
+   "tier": "default",
+   "set": "essentials",
+   "collection": "essentials",
+   "sources": [
+    "tetron"
+   ],
+   "status": {
+    "debian-13": "ok",
+    "ubuntu-24.04": "ok"
+   }
+  },
+  {
    "id": "strace-tui",
    "name": "strace-tui",
    "bin": "strace-tui",
@@ -11764,6 +12140,39 @@
    ]
   },
   {
+   "id": "uv",
+   "name": "uv",
+   "bin": "uv",
+   "category": "Development",
+   "description": "An extremely fast Python package and project manager",
+   "homepage": "https://github.com/astral-sh/uv",
+   "cli": true,
+   "recipe": {
+    "install": "curl -LsSf https://astral.sh/uv/install.sh | sh",
+    "method": "script",
+    "verified": true,
+    "os": [
+     "linux",
+     "macos"
+    ]
+   },
+   "pkg": {
+    "dnf": "uv",
+    "pacman": "uv",
+    "brew": "uv"
+   },
+   "tier": "default",
+   "set": "essentials",
+   "collection": "tetron-wm-tools",
+   "sources": [
+    "tetron"
+   ],
+   "status": {
+    "debian-13": "skipped",
+    "ubuntu-24.04": "skipped"
+   }
+  },
+  {
    "id": "vctui",
    "name": "vctui",
    "bin": "vctui",
@@ -12120,6 +12529,31 @@
    ]
   },
   {
+   "id": "yq",
+   "name": "yq",
+   "bin": "yq",
+   "category": "Development",
+   "description": "Command-line YAML processor - jq wrapper for YAML documents",
+   "homepage": "https://github.com/kislyuk/yq",
+   "cli": true,
+   "pkg": {
+    "apt": "yq",
+    "dnf": "yq",
+    "pacman": "go-yq",
+    "brew": "yq"
+   },
+   "tier": "optional",
+   "set": "extras",
+   "collection": "extras",
+   "sources": [
+    "tetron"
+   ],
+   "status": {
+    "debian-13": "ok",
+    "ubuntu-24.04": "ok"
+   }
+  },
+  {
    "id": "zizmor",
    "name": "zizmor",
    "bin": "zizmor",
@@ -12379,6 +12813,30 @@
     "terminaltrove",
     "tetron"
    ]
+  },
+  {
+   "id": "distrobox",
+   "name": "distrobox",
+   "bin": "distrobox",
+   "category": "Docker/LXC/K8s",
+   "description": "Another tool for containerized command line environments on Linux",
+   "homepage": "https://distrobox.it/",
+   "cli": true,
+   "pkg": {
+    "apt": "distrobox",
+    "dnf": "distrobox",
+    "pacman": "distrobox"
+   },
+   "tier": "optional",
+   "set": "extras",
+   "collection": "extras",
+   "sources": [
+    "tetron"
+   ],
+   "status": {
+    "debian-13": "ok",
+    "ubuntu-24.04": "ok"
+   }
   },
   {
    "id": "dive",
@@ -13085,6 +13543,26 @@
    ]
   },
   {
+   "id": "ovmf",
+   "name": "ovmf",
+   "bin": "ovmf",
+   "category": "Docker/LXC/K8s",
+   "check": "deb:ovmf",
+   "description": "UEFI firmware for 64-bit x86 virtual machines",
+   "homepage": "http://www.tianocore.org",
+   "pkg": {
+    "apt": "ovmf",
+    "dnf": "edk2-ovmf",
+    "pacman": "edk2-ovmf"
+   },
+   "tier": "optional",
+   "set": "extras",
+   "collection": "extras",
+   "sources": [
+    "tetron"
+   ]
+  },
+  {
    "id": "oxker",
    "name": "oxker",
    "bin": "oxker",
@@ -13135,6 +13613,56 @@
    ]
   },
   {
+   "id": "podman",
+   "name": "podman",
+   "bin": "podman",
+   "category": "Docker/LXC/K8s",
+   "description": "Tool to manage containers and pods",
+   "homepage": "https://github.com/containers/podman",
+   "cli": true,
+   "pkg": {
+    "apt": "podman",
+    "dnf": "podman",
+    "pacman": "podman",
+    "brew": "podman"
+   },
+   "tier": "optional",
+   "set": "extras",
+   "collection": "extras",
+   "sources": [
+    "tetron"
+   ],
+   "status": {
+    "debian-13": "ok",
+    "ubuntu-24.04": "ok"
+   }
+  },
+  {
+   "id": "podman-compose",
+   "name": "podman-compose",
+   "bin": "podman-compose",
+   "category": "Docker/LXC/K8s",
+   "description": "Run docker-compose.yml using podman",
+   "homepage": "https://github.com/containers/podman-compose",
+   "cli": true,
+   "pkg": {
+    "apt": "podman-compose",
+    "dnf": "podman-compose",
+    "pacman": "podman-compose",
+    "brew": "podman-compose"
+   },
+   "tier": "optional",
+   "set": "extras",
+   "collection": "extras",
+   "sources": [
+    "tetron"
+   ],
+   "status": {
+    "debian-13": "ok",
+    "ubuntu-24.04": "ok"
+   }
+  },
+  {
    "id": "podman-tui",
    "name": "Podman-tui",
    "bin": "podman-tui",
@@ -13180,6 +13708,48 @@
    "tier": "optional",
    "sources": [
     "terminaltrove",
+    "tetron"
+   ]
+  },
+  {
+   "id": "qemu-system-x86",
+   "name": "qemu-system-x86",
+   "bin": "qemu-system-x86_64",
+   "category": "Docker/LXC/K8s",
+   "description": "QEMU full system emulation binaries (x86)",
+   "homepage": "http://www.qemu.org/",
+   "cli": true,
+   "pkg": {
+    "apt": "qemu-system-x86",
+    "dnf": "qemu-system-x86",
+    "pacman": "qemu-system-x86",
+    "brew": "qemu"
+   },
+   "tier": "optional",
+   "set": "extras",
+   "collection": "extras",
+   "sources": [
+    "tetron"
+   ]
+  },
+  {
+   "id": "qemu-utils",
+   "name": "qemu-utils",
+   "bin": "qemu-img",
+   "category": "Docker/LXC/K8s",
+   "description": "QEMU utilities",
+   "homepage": "http://www.qemu.org/",
+   "cli": true,
+   "pkg": {
+    "apt": "qemu-utils",
+    "dnf": "qemu-img",
+    "pacman": "qemu-img",
+    "brew": "qemu"
+   },
+   "tier": "optional",
+   "set": "extras",
+   "collection": "extras",
+   "sources": [
     "tetron"
    ]
   },
@@ -14324,6 +14894,31 @@
    ]
   },
   {
+   "id": "7zip",
+   "name": "7zip",
+   "bin": "7z",
+   "category": "File Managers",
+   "description": "7-Zip file archiver with a high compression ratio",
+   "homepage": "https://www.7-zip.org/",
+   "cli": true,
+   "pkg": {
+    "apt": "7zip",
+    "dnf": "7zip",
+    "pacman": "7zip",
+    "brew": "sevenzip"
+   },
+   "tier": "default",
+   "set": "essentials",
+   "collection": "tetron-wm-tools",
+   "sources": [
+    "tetron"
+   ],
+   "status": {
+    "debian-13": "ok",
+    "ubuntu-24.04": "ok"
+   }
+  },
+  {
    "id": "adbtuifm",
    "name": "adbtuifm",
    "bin": "adbtuifm",
@@ -14908,6 +15503,30 @@
    ]
   },
   {
+   "id": "sshfs",
+   "name": "sshfs",
+   "bin": "sshfs",
+   "category": "File Managers",
+   "description": "Filesystem client based on SSH File Transfer Protocol",
+   "homepage": "https://github.com/libfuse/sshfs",
+   "cli": true,
+   "pkg": {
+    "apt": "sshfs",
+    "dnf": "fuse-sshfs",
+    "pacman": "sshfs"
+   },
+   "tier": "default",
+   "set": "essentials",
+   "collection": "tetron-wm-tools",
+   "sources": [
+    "tetron"
+   ],
+   "status": {
+    "debian-13": "ok",
+    "ubuntu-24.04": "ok"
+   }
+  },
+  {
    "id": "superfile",
    "name": "superfile",
    "bin": "spf",
@@ -14936,6 +15555,31 @@
    ]
   },
   {
+   "id": "tree",
+   "name": "tree",
+   "bin": "tree",
+   "category": "File Managers",
+   "description": "Displays an indented directory tree, in color",
+   "homepage": "http://oldmanprogrammer.net/source.php?dir=projects/tree",
+   "cli": true,
+   "pkg": {
+    "apt": "tree",
+    "dnf": "tree",
+    "pacman": "tree",
+    "brew": "tree"
+   },
+   "tier": "default",
+   "set": "essentials",
+   "collection": "essentials",
+   "sources": [
+    "tetron"
+   ],
+   "status": {
+    "debian-13": "ok",
+    "ubuntu-24.04": "ok"
+   }
+  },
+  {
    "id": "tuifimanager",
    "name": "TUIFIManager",
    "bin": "tuifi",
@@ -14957,6 +15601,55 @@
     "awesome-tuis",
     "tetron"
    ]
+  },
+  {
+   "id": "unar",
+   "name": "unar",
+   "bin": "unar",
+   "category": "File Managers",
+   "description": "Unarchiver for a variety of file formats",
+   "homepage": "https://theunarchiver.com/command-line",
+   "cli": true,
+   "pkg": {
+    "apt": "unar",
+    "dnf": "unar",
+    "pacman": "unarchiver",
+    "brew": "unar"
+   },
+   "tier": "recommended",
+   "set": "recommended",
+   "collection": "recommended",
+   "sources": [
+    "tetron"
+   ],
+   "status": {
+    "debian-13": "ok",
+    "ubuntu-24.04": "ok"
+   }
+  },
+  {
+   "id": "unzip",
+   "name": "unzip",
+   "bin": "unzip",
+   "category": "File Managers",
+   "description": "De-archiver for .zip files",
+   "homepage": "https://infozip.sourceforge.net/UnZip.html",
+   "cli": true,
+   "pkg": {
+    "apt": "unzip",
+    "dnf": "unzip",
+    "pacman": "unzip"
+   },
+   "tier": "default",
+   "set": "essentials",
+   "collection": "tetron-wm-tools",
+   "sources": [
+    "tetron"
+   ],
+   "status": {
+    "debian-13": "ok",
+    "ubuntu-24.04": "ok"
+   }
   },
   {
    "id": "vifm",
@@ -17956,6 +18649,31 @@
    ]
   },
   {
+   "id": "arp-scan",
+   "name": "arp-scan",
+   "bin": "arp-scan",
+   "category": "Miscellaneous",
+   "description": "Arp scanning and fingerprinting tool",
+   "homepage": "https://github.com/royhills/arp-scan",
+   "cli": true,
+   "pkg": {
+    "apt": "arp-scan",
+    "dnf": "arp-scan",
+    "pacman": "arp-scan",
+    "brew": "arp-scan"
+   },
+   "tier": "default",
+   "set": "essentials",
+   "collection": "essentials",
+   "sources": [
+    "tetron"
+   ],
+   "status": {
+    "debian-13": "ok",
+    "ubuntu-24.04": "ok"
+   }
+  },
+  {
    "id": "arttime",
    "name": "arttime",
    "bin": "arttime",
@@ -18098,6 +18816,26 @@
    ]
   },
   {
+   "id": "avahi-utils",
+   "name": "avahi-utils",
+   "bin": "avahi-browse",
+   "category": "Miscellaneous",
+   "description": "Avahi browsing, publishing and discovery utilities",
+   "homepage": "https://avahi.org/",
+   "cli": true,
+   "pkg": {
+    "apt": "avahi-utils",
+    "dnf": "avahi-tools",
+    "pacman": "avahi"
+   },
+   "tier": "default",
+   "set": "essentials",
+   "collection": "essentials",
+   "sources": [
+    "tetron"
+   ]
+  },
+  {
    "id": "basilk",
    "name": "basilk",
    "bin": "basilk",
@@ -18170,6 +18908,31 @@
     "terminaltrove",
     "tetron"
    ]
+  },
+  {
+   "id": "bind9-dnsutils",
+   "name": "bind9-dnsutils",
+   "bin": "dig",
+   "category": "Miscellaneous",
+   "description": "DNS lookup tools: dig, nslookup and host",
+   "homepage": "https://www.isc.org/downloads/bind/",
+   "cli": true,
+   "pkg": {
+    "apt": "bind9-dnsutils",
+    "dnf": "bind-utils",
+    "pacman": "bind",
+    "brew": "bind"
+   },
+   "tier": "default",
+   "set": "essentials",
+   "collection": "essentials",
+   "sources": [
+    "tetron"
+   ],
+   "status": {
+    "debian-13": "ok",
+    "ubuntu-24.04": "ok"
+   }
   },
   {
    "id": "bit",
@@ -18247,6 +19010,28 @@
    ]
   },
   {
+   "id": "blueutil",
+   "name": "blueutil",
+   "bin": "blueutil",
+   "category": "Miscellaneous",
+   "description": "Bluetooth on macOS from the command line",
+   "homepage": "https://github.com/toy/blueutil",
+   "cli": true,
+   "pkg": {
+    "brew": "blueutil"
+   },
+   "tier": "default",
+   "set": "essentials",
+   "collection": "tetron-wm-tools",
+   "sources": [
+    "tetron"
+   ],
+   "status": {
+    "debian-13": "skipped",
+    "ubuntu-24.04": "skipped"
+   }
+  },
+  {
    "id": "blueutil-tui",
    "name": "blueutil-tui",
    "bin": "blueutil-tui",
@@ -18263,6 +19048,30 @@
     "terminaltrove",
     "tetron"
    ]
+  },
+  {
+   "id": "bluez",
+   "name": "bluez",
+   "bin": "bluetoothctl",
+   "category": "Miscellaneous",
+   "description": "Bluetooth tools and daemons",
+   "homepage": "http://www.bluez.org",
+   "cli": true,
+   "pkg": {
+    "apt": "bluez",
+    "dnf": "bluez",
+    "pacman": "bluez-utils"
+   },
+   "tier": "default",
+   "set": "essentials",
+   "collection": "tetron-wm-tools",
+   "sources": [
+    "tetron"
+   ],
+   "status": {
+    "debian-13": "skipped",
+    "ubuntu-24.04": "skipped"
+   }
   },
   {
    "id": "bmm",
@@ -18298,6 +19107,25 @@
    "tier": "optional",
    "sources": [
     "terminaltrove",
+    "tetron"
+   ]
+  },
+  {
+   "id": "btfs",
+   "name": "btfs",
+   "bin": "btfs",
+   "category": "Miscellaneous",
+   "description": "Access torrent files as a filesystem",
+   "homepage": "https://github.com/johang/btfs",
+   "cli": true,
+   "pkg": {
+    "apt": "btfs",
+    "dnf": "btfs"
+   },
+   "tier": "optional",
+   "set": "extras",
+   "collection": "extras",
+   "sources": [
     "tetron"
    ]
   },
@@ -19506,6 +20334,26 @@
    ]
   },
   {
+   "id": "ethtool",
+   "name": "ethtool",
+   "bin": "ethtool",
+   "category": "Miscellaneous",
+   "description": "Display or change Ethernet device settings",
+   "homepage": "https://www.kernel.org/pub/software/network/ethtool/",
+   "cli": true,
+   "pkg": {
+    "apt": "ethtool",
+    "dnf": "ethtool",
+    "pacman": "ethtool"
+   },
+   "tier": "default",
+   "set": "essentials",
+   "collection": "essentials",
+   "sources": [
+    "tetron"
+   ]
+  },
+  {
    "id": "fastfetch",
    "name": "fastfetch",
    "bin": "fastfetch",
@@ -19765,6 +20613,55 @@
    ]
   },
   {
+   "id": "gddrescue",
+   "name": "gddrescue",
+   "bin": "ddrescue",
+   "category": "Miscellaneous",
+   "description": "GNU data recovery tool",
+   "homepage": "https://www.gnu.org/software/ddrescue/ddrescue.html",
+   "cli": true,
+   "pkg": {
+    "apt": "gddrescue",
+    "dnf": "ddrescue",
+    "pacman": "ddrescue",
+    "brew": "ddrescue"
+   },
+   "tier": "optional",
+   "set": "extras",
+   "collection": "extras",
+   "sources": [
+    "tetron"
+   ],
+   "status": {
+    "debian-13": "ok",
+    "ubuntu-24.04": "ok"
+   }
+  },
+  {
+   "id": "gdisk",
+   "name": "gdisk",
+   "bin": "gdisk",
+   "category": "Miscellaneous",
+   "description": "GPT fdisk text-mode partitioning tool",
+   "homepage": "http://sourceforge.net/projects/gptfdisk/",
+   "cli": true,
+   "pkg": {
+    "apt": "gdisk",
+    "dnf": "gdisk",
+    "pacman": "gptfdisk"
+   },
+   "tier": "default",
+   "set": "essentials",
+   "collection": "essentials",
+   "sources": [
+    "tetron"
+   ],
+   "status": {
+    "debian-13": "ok",
+    "ubuntu-24.04": "ok"
+   }
+  },
+  {
    "id": "gdu",
    "name": "gdu",
    "bin": "gdu",
@@ -19986,6 +20883,30 @@
     "terminaltrove",
     "tetron"
    ]
+  },
+  {
+   "id": "gpm",
+   "name": "gpm",
+   "bin": "gpm",
+   "category": "Miscellaneous",
+   "description": "General Purpose Mouse interface",
+   "homepage": "https://nico.schottelius.org/software/gpm/",
+   "cli": true,
+   "pkg": {
+    "apt": "gpm",
+    "dnf": "gpm",
+    "pacman": "gpm"
+   },
+   "tier": "default",
+   "set": "essentials",
+   "collection": "tetron-wm-tools",
+   "sources": [
+    "tetron"
+   ],
+   "status": {
+    "debian-13": "skipped",
+    "ubuntu-24.04": "skipped"
+   }
   },
   {
    "id": "gsty",
@@ -20453,6 +21374,31 @@
    ]
   },
   {
+   "id": "iperf3",
+   "name": "iperf3",
+   "bin": "iperf3",
+   "category": "Miscellaneous",
+   "description": "Internet Protocol bandwidth measuring tool",
+   "homepage": "http://software.es.net/iperf/",
+   "cli": true,
+   "pkg": {
+    "apt": "iperf3",
+    "dnf": "iperf3",
+    "pacman": "iperf3",
+    "brew": "iperf3"
+   },
+   "tier": "optional",
+   "set": "extras",
+   "collection": "extras",
+   "sources": [
+    "tetron"
+   ],
+   "status": {
+    "debian-13": "ok",
+    "ubuntu-24.04": "ok"
+   }
+  },
+  {
    "id": "isw",
    "name": "isw",
    "bin": "isw",
@@ -20876,6 +21822,26 @@
    ]
   },
   {
+   "id": "lshw",
+   "name": "lshw",
+   "bin": "lshw",
+   "category": "Miscellaneous",
+   "description": "Information about hardware configuration",
+   "homepage": "https://github.com/lyonel/lshw",
+   "cli": true,
+   "pkg": {
+    "apt": "lshw",
+    "dnf": "lshw",
+    "pacman": "lshw"
+   },
+   "tier": "default",
+   "set": "essentials",
+   "collection": "essentials",
+   "sources": [
+    "tetron"
+   ]
+  },
+  {
    "id": "lsix",
    "name": "lsix",
    "bin": "lsix",
@@ -20896,6 +21862,27 @@
    "tier": "optional",
    "sources": [
     "terminaltrove",
+    "tetron"
+   ]
+  },
+  {
+   "id": "lsof",
+   "name": "lsof",
+   "bin": "lsof",
+   "category": "Miscellaneous",
+   "description": "Utility to list open files",
+   "homepage": "https://github.com/lsof-org/lsof",
+   "cli": true,
+   "pkg": {
+    "apt": "lsof",
+    "dnf": "lsof",
+    "pacman": "lsof",
+    "brew": "lsof"
+   },
+   "tier": "default",
+   "set": "essentials",
+   "collection": "essentials",
+   "sources": [
     "tetron"
    ]
   },
@@ -21206,6 +22193,30 @@
    ]
   },
   {
+   "id": "mosh",
+   "name": "mosh",
+   "bin": "mosh",
+   "category": "Miscellaneous",
+   "description": "Mobile shell that supports roaming and intelligent local echo",
+   "homepage": "https://mosh.org",
+   "pkg": {
+    "apt": "mosh",
+    "dnf": "mosh",
+    "pacman": "mosh",
+    "brew": "mosh"
+   },
+   "tier": "default",
+   "set": "essentials",
+   "collection": "essentials",
+   "sources": [
+    "tetron"
+   ],
+   "status": {
+    "debian-13": "ok",
+    "ubuntu-24.04": "ok"
+   }
+  },
+  {
    "id": "mprocs",
    "name": "mprocs",
    "bin": "mprocs",
@@ -21332,6 +22343,28 @@
    }
   },
   {
+   "id": "needrestart",
+   "name": "needrestart",
+   "bin": "needrestart",
+   "category": "Miscellaneous",
+   "description": "Check which daemons need to be restarted after library upgrades",
+   "homepage": "https://github.com/liske/needrestart",
+   "cli": true,
+   "pkg": {
+    "apt": "needrestart"
+   },
+   "tier": "default",
+   "set": "essentials",
+   "collection": "essentials",
+   "sources": [
+    "tetron"
+   ],
+   "status": {
+    "debian-13": "ok",
+    "ubuntu-24.04": "ok"
+   }
+  },
+  {
    "id": "needs",
    "name": "needs",
    "bin": "needs",
@@ -21395,6 +22428,100 @@
    ]
   },
   {
+   "id": "net-tools",
+   "name": "net-tools",
+   "bin": "netstat",
+   "category": "Miscellaneous",
+   "description": "Classic network tools: ifconfig, netstat, route",
+   "homepage": "http://sourceforge.net/projects/net-tools/",
+   "cli": true,
+   "pkg": {
+    "apt": "net-tools",
+    "dnf": "net-tools",
+    "pacman": "net-tools"
+   },
+   "tier": "default",
+   "set": "essentials",
+   "collection": "essentials",
+   "sources": [
+    "tetron"
+   ]
+  },
+  {
+   "id": "netcat-openbsd",
+   "name": "netcat-openbsd",
+   "bin": "nc",
+   "category": "Miscellaneous",
+   "description": "TCP/IP swiss army knife",
+   "homepage": "https://salsa.debian.org/debian/netcat-openbsd",
+   "cli": true,
+   "pkg": {
+    "apt": "netcat-openbsd",
+    "dnf": "netcat",
+    "pacman": "openbsd-netcat",
+    "brew": "netcat"
+   },
+   "tier": "default",
+   "set": "essentials",
+   "collection": "essentials",
+   "sources": [
+    "tetron"
+   ],
+   "status": {
+    "debian-13": "ok",
+    "ubuntu-24.04": "ok"
+   }
+  },
+  {
+   "id": "network-manager",
+   "name": "network-manager",
+   "bin": "nmcli",
+   "category": "Miscellaneous",
+   "description": "Network management framework (daemon and userspace tools)",
+   "homepage": "https://wiki.gnome.org/Projects/NetworkManager",
+   "cli": true,
+   "pkg": {
+    "apt": "network-manager",
+    "dnf": "NetworkManager",
+    "pacman": "networkmanager"
+   },
+   "tier": "default",
+   "set": "essentials",
+   "collection": "tetron-wm-tools",
+   "sources": [
+    "tetron"
+   ],
+   "status": {
+    "debian-13": "skipped",
+    "ubuntu-24.04": "skipped"
+   }
+  },
+  {
+   "id": "nmap",
+   "name": "nmap",
+   "bin": "nmap",
+   "category": "Miscellaneous",
+   "description": "The Network Mapper",
+   "homepage": "https://nmap.org/",
+   "cli": true,
+   "pkg": {
+    "apt": "nmap",
+    "dnf": "nmap",
+    "pacman": "nmap",
+    "brew": "nmap"
+   },
+   "tier": "default",
+   "set": "essentials",
+   "collection": "essentials",
+   "sources": [
+    "tetron"
+   ],
+   "status": {
+    "debian-13": "ok",
+    "ubuntu-24.04": "ok"
+   }
+  },
+  {
    "id": "nmtui",
    "name": "nmtui",
    "bin": "nmtui",
@@ -21411,6 +22538,30 @@
     "awesome-tuis",
     "tetron"
    ]
+  },
+  {
+   "id": "nvme-cli",
+   "name": "nvme-cli",
+   "bin": "nvme",
+   "category": "Miscellaneous",
+   "description": "NVMe management tool",
+   "homepage": "https://github.com/linux-nvme/nvme-cli",
+   "cli": true,
+   "pkg": {
+    "apt": "nvme-cli",
+    "dnf": "nvme-cli",
+    "pacman": "nvme-cli"
+   },
+   "tier": "default",
+   "set": "essentials",
+   "collection": "essentials",
+   "sources": [
+    "tetron"
+   ],
+   "status": {
+    "debian-13": "ok",
+    "ubuntu-24.04": "ok"
+   }
   },
   {
    "id": "nvrs",
@@ -21532,6 +22683,24 @@
    ]
   },
   {
+   "id": "onionshare-cli",
+   "name": "onionshare-cli",
+   "bin": "onionshare-cli",
+   "category": "Miscellaneous",
+   "description": "Share a file over Tor Hidden Services anonymously and securely - cli",
+   "homepage": "https://onionshare.org",
+   "cli": true,
+   "pkg": {
+    "apt": "onionshare-cli"
+   },
+   "tier": "optional",
+   "set": "extras",
+   "collection": "extras",
+   "sources": [
+    "tetron"
+   ]
+  },
+  {
    "id": "opamui",
    "name": "opamui",
    "bin": "opamui",
@@ -21543,6 +22712,30 @@
    "sources": [
     "terminaltrove"
    ]
+  },
+  {
+   "id": "openssh-client",
+   "name": "openssh-client",
+   "bin": "ssh",
+   "category": "Miscellaneous",
+   "description": "Secure shell (SSH) client, for secure access to remote machines",
+   "homepage": "https://www.openssh.com/",
+   "cli": true,
+   "pkg": {
+    "apt": "openssh-client",
+    "dnf": "openssh-clients",
+    "pacman": "openssh"
+   },
+   "tier": "default",
+   "set": "essentials",
+   "collection": "tetron-wm-tools",
+   "sources": [
+    "tetron"
+   ],
+   "status": {
+    "debian-13": "ok",
+    "ubuntu-24.04": "ok"
+   }
   },
   {
    "id": "oq",
@@ -21836,6 +23029,26 @@
    ]
   },
   {
+   "id": "pciutils",
+   "name": "pciutils",
+   "bin": "lspci",
+   "category": "Miscellaneous",
+   "description": "List and inspect PCI devices (lspci)",
+   "homepage": "https://mj.ucw.cz/sw/pciutils/",
+   "cli": true,
+   "pkg": {
+    "apt": "pciutils",
+    "dnf": "pciutils",
+    "pacman": "pciutils"
+   },
+   "tier": "default",
+   "set": "essentials",
+   "collection": "essentials",
+   "sources": [
+    "tetron"
+   ]
+  },
+  {
    "id": "peco",
    "name": "peco",
    "bin": "peco",
@@ -22074,6 +23287,31 @@
    "status": {
     "debian-13": "ok",
     "ubuntu-24.04": "fail"
+   }
+  },
+  {
+   "id": "psmisc",
+   "name": "psmisc",
+   "bin": "pstree",
+   "category": "Miscellaneous",
+   "description": "Process tools: killall, fuser and pstree",
+   "homepage": "http://psmisc.sf.net/",
+   "cli": true,
+   "pkg": {
+    "apt": "psmisc",
+    "dnf": "psmisc",
+    "pacman": "psmisc",
+    "brew": "pstree"
+   },
+   "tier": "default",
+   "set": "essentials",
+   "collection": "essentials",
+   "sources": [
+    "tetron"
+   ],
+   "status": {
+    "debian-13": "ok",
+    "ubuntu-24.04": "ok"
    }
   },
   {
@@ -22623,6 +23861,31 @@
    }
   },
   {
+   "id": "smartmontools",
+   "name": "smartmontools",
+   "bin": "smartctl",
+   "category": "Miscellaneous",
+   "description": "Control and monitor storage systems using S.M.A.R.T.",
+   "homepage": "https://www.smartmontools.org/",
+   "cli": true,
+   "pkg": {
+    "apt": "smartmontools",
+    "dnf": "smartmontools",
+    "pacman": "smartmontools",
+    "brew": "smartmontools"
+   },
+   "tier": "default",
+   "set": "essentials",
+   "collection": "essentials",
+   "sources": [
+    "tetron"
+   ],
+   "status": {
+    "debian-13": "ok",
+    "ubuntu-24.04": "ok"
+   }
+  },
+  {
    "id": "smassh",
    "name": "smassh",
    "bin": "smassh",
@@ -22721,6 +23984,31 @@
     "terminaltrove",
     "tetron"
    ]
+  },
+  {
+   "id": "sshpass",
+   "name": "sshpass",
+   "bin": "sshpass",
+   "category": "Miscellaneous",
+   "description": "Non-interactive ssh password authentication",
+   "homepage": "https://sourceforge.net/projects/sshpass",
+   "cli": true,
+   "pkg": {
+    "apt": "sshpass",
+    "dnf": "sshpass",
+    "pacman": "sshpass",
+    "brew": "sshpass"
+   },
+   "tier": "default",
+   "set": "essentials",
+   "collection": "tetron-wm-tools",
+   "sources": [
+    "tetron"
+   ],
+   "status": {
+    "debian-13": "ok",
+    "ubuntu-24.04": "ok"
+   }
   },
   {
    "id": "starlit",
@@ -23176,6 +24464,30 @@
    }
   },
   {
+   "id": "testdisk",
+   "name": "testdisk",
+   "bin": "testdisk",
+   "category": "Miscellaneous",
+   "description": "Partition scanner and disk recovery tool, and PhotoRec file recovery tool",
+   "homepage": "https://www.cgsecurity.org/wiki/TestDisk",
+   "pkg": {
+    "apt": "testdisk",
+    "dnf": "testdisk",
+    "pacman": "testdisk",
+    "brew": "testdisk"
+   },
+   "tier": "optional",
+   "set": "extras",
+   "collection": "extras",
+   "sources": [
+    "tetron"
+   ],
+   "status": {
+    "debian-13": "ok",
+    "ubuntu-24.04": "ok"
+   }
+  },
+  {
    "id": "tewi",
    "name": "tewi",
    "bin": "tewi",
@@ -23371,6 +24683,30 @@
    "sources": [
     "terminaltrove"
    ]
+  },
+  {
+   "id": "traceroute",
+   "name": "traceroute",
+   "bin": "traceroute",
+   "category": "Miscellaneous",
+   "description": "Traces the route taken by packets over an IPv4/IPv6 network",
+   "homepage": "https://traceroute.sourceforge.net/",
+   "cli": true,
+   "pkg": {
+    "apt": "traceroute",
+    "dnf": "traceroute",
+    "pacman": "traceroute"
+   },
+   "tier": "default",
+   "set": "essentials",
+   "collection": "essentials",
+   "sources": [
+    "tetron"
+   ],
+   "status": {
+    "debian-13": "ok",
+    "ubuntu-24.04": "ok"
+   }
   },
   {
    "id": "tracker",
@@ -23624,6 +24960,50 @@
    ]
   },
   {
+   "id": "upower",
+   "name": "upower",
+   "bin": "upower",
+   "category": "Miscellaneous",
+   "description": "Power and battery information (upower -i)",
+   "homepage": "https://upower.freedesktop.org/",
+   "cli": true,
+   "pkg": {
+    "apt": "upower",
+    "dnf": "upower",
+    "pacman": "upower"
+   },
+   "tier": "default",
+   "set": "essentials",
+   "collection": "tetron-wm-tools",
+   "sources": [
+    "tetron"
+   ],
+   "status": {
+    "debian-13": "ok",
+    "ubuntu-24.04": "ok"
+   }
+  },
+  {
+   "id": "usbutils",
+   "name": "usbutils",
+   "bin": "lsusb",
+   "category": "Miscellaneous",
+   "description": "List and inspect USB devices (lsusb)",
+   "homepage": "https://github.com/gregkh/usbutils",
+   "cli": true,
+   "pkg": {
+    "apt": "usbutils",
+    "dnf": "usbutils",
+    "pacman": "usbutils"
+   },
+   "tier": "default",
+   "set": "essentials",
+   "collection": "essentials",
+   "sources": [
+    "tetron"
+   ]
+  },
+  {
    "id": "viddy",
    "name": "viddy",
    "bin": "viddy",
@@ -23778,6 +25158,31 @@
    ]
   },
   {
+   "id": "whois",
+   "name": "whois",
+   "bin": "whois",
+   "category": "Miscellaneous",
+   "description": "Intelligent WHOIS client",
+   "homepage": "https://github.com/rfc1036/whois",
+   "cli": true,
+   "pkg": {
+    "apt": "whois",
+    "dnf": "whois",
+    "pacman": "whois",
+    "brew": "whois"
+   },
+   "tier": "default",
+   "set": "essentials",
+   "collection": "essentials",
+   "sources": [
+    "tetron"
+   ],
+   "status": {
+    "debian-13": "ok",
+    "ubuntu-24.04": "ok"
+   }
+  },
+  {
    "id": "wifitui",
    "name": "wifitui",
    "bin": "wifitui",
@@ -23863,6 +25268,30 @@
    "sources": [
     "tetron"
    ]
+  },
+  {
+   "id": "wl-clipboard",
+   "name": "wl-clipboard",
+   "bin": "wl-copy",
+   "category": "Miscellaneous",
+   "description": "Command line interface to the wayland clipboard",
+   "homepage": "https://github.com/bugaevc/wl-clipboard",
+   "cli": true,
+   "pkg": {
+    "apt": "wl-clipboard",
+    "dnf": "wl-clipboard",
+    "pacman": "wl-clipboard"
+   },
+   "tier": "default",
+   "set": "essentials",
+   "collection": "tetron-wm-tools",
+   "sources": [
+    "tetron"
+   ],
+   "status": {
+    "debian-13": "skipped",
+    "ubuntu-24.04": "skipped"
+   }
   },
   {
    "id": "wlctl",
@@ -23954,6 +25383,30 @@
     "terminaltrove",
     "tetron"
    ]
+  },
+  {
+   "id": "xclip",
+   "name": "xclip",
+   "bin": "xclip",
+   "category": "Miscellaneous",
+   "description": "Command line interface to X selections",
+   "homepage": "https://github.com/astrand/xclip",
+   "cli": true,
+   "pkg": {
+    "apt": "xclip",
+    "dnf": "xclip",
+    "pacman": "xclip"
+   },
+   "tier": "default",
+   "set": "essentials",
+   "collection": "tetron-wm-tools",
+   "sources": [
+    "tetron"
+   ],
+   "status": {
+    "debian-13": "skipped",
+    "ubuntu-24.04": "skipped"
+   }
   },
   {
    "id": "xdgctl",
@@ -24239,6 +25692,29 @@
    ]
   },
   {
+   "id": "alsa-utils",
+   "name": "alsa-utils",
+   "bin": "alsamixer",
+   "category": "Multimedia",
+   "description": "Utilities for configuring and using ALSA",
+   "homepage": "https://www.alsa-project.org/",
+   "pkg": {
+    "apt": "alsa-utils",
+    "dnf": "alsa-utils",
+    "pacman": "alsa-utils"
+   },
+   "tier": "default",
+   "set": "essentials",
+   "collection": "tetron-wm-tools",
+   "sources": [
+    "tetron"
+   ],
+   "status": {
+    "debian-13": "ok",
+    "ubuntu-24.04": "ok"
+   }
+  },
+  {
    "id": "ani-l",
    "name": "ani-l",
    "bin": "ani-l",
@@ -24313,6 +25789,58 @@
     "terminaltrove",
     "tetron"
    ]
+  },
+  {
+   "id": "catimg",
+   "name": "catimg",
+   "bin": "catimg",
+   "category": "Multimedia",
+   "description": "Fast image printing in to your terminal",
+   "homepage": "https://github.com/posva/catimg",
+   "cli": true,
+   "pkg": {
+    "apt": "catimg",
+    "dnf": "catimg",
+    "pacman": "catimg",
+    "brew": "catimg"
+   },
+   "tier": "optional",
+   "set": "extras",
+   "collection": "extras",
+   "sources": [
+    "tetron"
+   ],
+   "status": {
+    "debian-13": "ok",
+    "ubuntu-24.04": "ok"
+   }
+  },
+  {
+   "id": "catt",
+   "name": "catt",
+   "bin": "catt",
+   "category": "Multimedia",
+   "description": "Cast All The Things: send videos and music to a Chromecast from the command line",
+   "homepage": "https://github.com/skorokithakis/catt",
+   "recipe": {
+    "install": "uv tool install catt",
+    "method": "uv",
+    "verified": true,
+    "os": [
+     "linux",
+     "macos"
+    ]
+   },
+   "tier": "recommended",
+   "set": "recommended",
+   "collection": "recommended",
+   "sources": [
+    "tetron"
+   ],
+   "status": {
+    "debian-13": "ok",
+    "ubuntu-24.04": "ok"
+   }
   },
   {
    "id": "chafa",
@@ -24444,6 +25972,30 @@
    }
   },
   {
+   "id": "console-setup-linux",
+   "name": "console-setup-linux",
+   "bin": "console-setup-linux",
+   "category": "Multimedia",
+   "check": "consolefonts",
+   "description": "Fonts and keymaps for the Linux console",
+   "homepage": "https://salsa.debian.org/installer-team/console-setup",
+   "pkg": {
+    "apt": "console-setup-linux",
+    "dnf": "kbd",
+    "pacman": "kbd"
+   },
+   "tier": "default",
+   "set": "essentials",
+   "collection": "tetron-wm-tools",
+   "sources": [
+    "tetron"
+   ],
+   "status": {
+    "debian-13": "ok",
+    "ubuntu-24.04": "ok"
+   }
+  },
+  {
    "id": "ctune",
    "name": "ctune",
    "bin": "ctune",
@@ -24537,6 +26089,29 @@
    ]
   },
   {
+   "id": "fbi",
+   "name": "fbi",
+   "bin": "fbi",
+   "category": "Multimedia",
+   "description": "Linux frame buffer image viewer",
+   "homepage": "https://www.kraxel.org/blog/linux/fbida/",
+   "pkg": {
+    "apt": "fbi",
+    "dnf": "fbida",
+    "pacman": "fbida"
+   },
+   "tier": "default",
+   "set": "essentials",
+   "collection": "tetron-wm-tools",
+   "sources": [
+    "tetron"
+   ],
+   "status": {
+    "debian-13": "ok",
+    "ubuntu-24.04": "ok"
+   }
+  },
+  {
    "id": "ffdash",
    "name": "ffdash",
    "bin": "ffdash",
@@ -24556,6 +26131,31 @@
    ]
   },
   {
+   "id": "ffmpeg",
+   "name": "ffmpeg",
+   "bin": "ffmpeg",
+   "category": "Multimedia",
+   "description": "Tools for transcoding, streaming and playing of multimedia files",
+   "homepage": "https://ffmpeg.org/",
+   "cli": true,
+   "pkg": {
+    "apt": "ffmpeg",
+    "dnf": "ffmpeg-free",
+    "pacman": "ffmpeg",
+    "brew": "ffmpeg"
+   },
+   "tier": "recommended",
+   "set": "recommended",
+   "collection": "recommended",
+   "sources": [
+    "tetron"
+   ],
+   "status": {
+    "debian-13": "ok",
+    "ubuntu-24.04": "ok"
+   }
+  },
+  {
    "id": "fin",
    "name": "fin",
    "bin": "fin",
@@ -24568,6 +26168,30 @@
    "sources": [
     "tetron"
    ]
+  },
+  {
+   "id": "fonts-dejavu-core",
+   "name": "fonts-dejavu-core",
+   "bin": "fonts-dejavu-core",
+   "category": "Multimedia",
+   "check": "font=DejaVu Sans Mono",
+   "description": "DejaVu fonts, the monospace font tetron-wm uses",
+   "homepage": "https://dejavu-fonts.github.io/",
+   "pkg": {
+    "apt": "fonts-dejavu-core",
+    "dnf": "dejavu-sans-mono-fonts",
+    "pacman": "ttf-dejavu"
+   },
+   "tier": "default",
+   "set": "essentials",
+   "collection": "tetron-wm-tools",
+   "sources": [
+    "tetron"
+   ],
+   "status": {
+    "debian-13": "ok",
+    "ubuntu-24.04": "ok"
+   }
   },
   {
    "id": "gadacz",
@@ -24695,6 +26319,31 @@
    ]
   },
   {
+   "id": "imagemagick",
+   "name": "imagemagick",
+   "bin": "magick",
+   "category": "Multimedia",
+   "description": "Image manipulation programs -- binaries",
+   "homepage": "https://www.imagemagick.org/",
+   "cli": true,
+   "pkg": {
+    "apt": "imagemagick",
+    "dnf": "ImageMagick",
+    "pacman": "imagemagick",
+    "brew": "imagemagick"
+   },
+   "tier": "recommended",
+   "set": "recommended",
+   "collection": "recommended",
+   "sources": [
+    "tetron"
+   ],
+   "status": {
+    "debian-13": "ok",
+    "ubuntu-24.04": "ok"
+   }
+  },
+  {
    "id": "invidtui",
    "name": "invidtui",
    "bin": "invidtui",
@@ -24795,6 +26444,31 @@
     "terminaltrove",
     "tetron"
    ]
+  },
+  {
+   "id": "libimage-exiftool-perl",
+   "name": "libimage-exiftool-perl",
+   "bin": "exiftool",
+   "category": "Multimedia",
+   "description": "Library and program to read and write meta information in multimedia files",
+   "homepage": "https://exiftool.org/",
+   "cli": true,
+   "pkg": {
+    "apt": "libimage-exiftool-perl",
+    "dnf": "perl-Image-ExifTool",
+    "pacman": "perl-image-exiftool",
+    "brew": "exiftool"
+   },
+   "tier": "optional",
+   "set": "extras",
+   "collection": "extras",
+   "sources": [
+    "tetron"
+   ],
+   "status": {
+    "debian-13": "ok",
+    "ubuntu-24.04": "ok"
+   }
   },
   {
    "id": "line",
@@ -24911,6 +26585,31 @@
     "awesome-tuis",
     "tetron"
    ]
+  },
+  {
+   "id": "mediainfo",
+   "name": "mediainfo",
+   "bin": "mediainfo",
+   "category": "Multimedia",
+   "description": "Command-line utility for reading information from audio/video files",
+   "homepage": "https://mediaarea.net/MediaInfo",
+   "cli": true,
+   "pkg": {
+    "apt": "mediainfo",
+    "dnf": "mediainfo",
+    "pacman": "mediainfo",
+    "brew": "media-info"
+   },
+   "tier": "optional",
+   "set": "extras",
+   "collection": "extras",
+   "sources": [
+    "tetron"
+   ],
+   "status": {
+    "debian-13": "ok",
+    "ubuntu-24.04": "ok"
+   }
   },
   {
    "id": "moviebox-tui",
@@ -25213,6 +26912,28 @@
    ]
   },
   {
+   "id": "pulsemixer",
+   "name": "pulsemixer",
+   "bin": "pulsemixer",
+   "category": "Multimedia",
+   "description": "Command-line mixer for PulseAudio with a curses interface",
+   "homepage": "https://github.com/GeorgeFilipkin/pulsemixer",
+   "pkg": {
+    "apt": "pulsemixer",
+    "pacman": "pulsemixer"
+   },
+   "tier": "default",
+   "set": "essentials",
+   "collection": "tetron-wm-tools",
+   "sources": [
+    "tetron"
+   ],
+   "status": {
+    "debian-13": "ok",
+    "ubuntu-24.04": "ok"
+   }
+  },
+  {
    "id": "pyradio",
    "name": "pyradio",
    "bin": "pyradio",
@@ -25454,6 +27175,31 @@
    "sources": [
     "terminaltrove"
    ]
+  },
+  {
+   "id": "sox",
+   "name": "sox",
+   "bin": "sox",
+   "category": "Multimedia",
+   "description": "Swiss army knife of sound processing",
+   "homepage": "https://sox.sourceforge.io/",
+   "cli": true,
+   "pkg": {
+    "apt": "sox",
+    "dnf": "sox",
+    "pacman": "sox",
+    "brew": "sox"
+   },
+   "tier": "optional",
+   "set": "extras",
+   "collection": "extras",
+   "sources": [
+    "tetron"
+   ],
+   "status": {
+    "debian-13": "ok",
+    "ubuntu-24.04": "ok"
+   }
   },
   {
    "id": "spotatui",
@@ -26059,6 +27805,30 @@
    ]
   },
   {
+   "id": "wireplumber",
+   "name": "wireplumber",
+   "bin": "wpctl",
+   "category": "Multimedia",
+   "description": "Modular session / policy manager for PipeWire",
+   "homepage": "https://gitlab.freedesktop.org/pipewire/wireplumber",
+   "cli": true,
+   "pkg": {
+    "apt": "wireplumber",
+    "dnf": "wireplumber",
+    "pacman": "wireplumber"
+   },
+   "tier": "default",
+   "set": "essentials",
+   "collection": "tetron-wm-tools",
+   "sources": [
+    "tetron"
+   ],
+   "status": {
+    "debian-13": "skipped",
+    "ubuntu-24.04": "skipped"
+   }
+  },
+  {
    "id": "xytz",
    "name": "xytz",
    "bin": "xytz",
@@ -26374,6 +28144,30 @@
    ]
   },
   {
+   "id": "bc",
+   "name": "bc",
+   "bin": "bc",
+   "category": "Productivity",
+   "description": "GNU bc arbitrary precision calculator language",
+   "homepage": "https://www.gnu.org/software/bc/",
+   "pkg": {
+    "apt": "bc",
+    "dnf": "bc",
+    "pacman": "bc",
+    "brew": "bc"
+   },
+   "tier": "optional",
+   "set": "extras",
+   "collection": "extras",
+   "sources": [
+    "tetron"
+   ],
+   "status": {
+    "debian-13": "ok",
+    "ubuntu-24.04": "ok"
+   }
+  },
+  {
    "id": "bcal",
    "name": "bcal",
    "bin": "bcal",
@@ -26554,6 +28348,30 @@
    ]
   },
   {
+   "id": "catdoc",
+   "name": "catdoc",
+   "bin": "catdoc",
+   "category": "Productivity",
+   "description": "Text extractor for MS-Office files",
+   "homepage": "http://www.wagner.pp.ru/~vitus/software/catdoc/",
+   "cli": true,
+   "pkg": {
+    "apt": "catdoc",
+    "dnf": "catdoc",
+    "pacman": "catdoc"
+   },
+   "tier": "recommended",
+   "set": "recommended",
+   "collection": "recommended",
+   "sources": [
+    "tetron"
+   ],
+   "status": {
+    "debian-13": "ok",
+    "ubuntu-24.04": "ok"
+   }
+  },
+  {
    "id": "chronos",
    "name": "Chronos",
    "bin": "chronos",
@@ -26658,6 +28476,28 @@
    "sources": [
     "terminaltrove"
    ]
+  },
+  {
+   "id": "docx2txt",
+   "name": "docx2txt",
+   "bin": "docx2txt",
+   "category": "Productivity",
+   "description": "Convert Microsoft OOXML files to plain text",
+   "homepage": "http://docx2txt.sourceforge.net",
+   "cli": true,
+   "pkg": {
+    "apt": "docx2txt"
+   },
+   "tier": "recommended",
+   "set": "recommended",
+   "collection": "recommended",
+   "sources": [
+    "tetron"
+   ],
+   "status": {
+    "debian-13": "ok",
+    "ubuntu-24.04": "ok"
+   }
   },
   {
    "id": "doxx",
@@ -26939,6 +28779,31 @@
    }
   },
   {
+   "id": "gnupg",
+   "name": "gnupg",
+   "bin": "gpg",
+   "category": "Productivity",
+   "description": "GNU privacy guard - a free PGP replacement",
+   "homepage": "https://www.gnupg.org/",
+   "cli": true,
+   "pkg": {
+    "apt": "gnupg",
+    "dnf": "gnupg2",
+    "pacman": "gnupg",
+    "brew": "gnupg"
+   },
+   "tier": "default",
+   "set": "essentials",
+   "collection": "tetron-wm-tools",
+   "sources": [
+    "tetron"
+   ],
+   "status": {
+    "debian-13": "ok",
+    "ubuntu-24.04": "ok"
+   }
+  },
+  {
    "id": "gobackup",
    "name": "gobackup",
    "bin": "gobackup",
@@ -27196,6 +29061,55 @@
     "awesome-tuis",
     "tetron"
    ]
+  },
+  {
+   "id": "hunspell",
+   "name": "hunspell",
+   "bin": "hunspell",
+   "category": "Productivity",
+   "description": "Spell checker and morphological analyzer (program)",
+   "homepage": "https://hunspell.github.io/",
+   "cli": true,
+   "pkg": {
+    "apt": "hunspell",
+    "dnf": "hunspell",
+    "pacman": "hunspell",
+    "brew": "hunspell"
+   },
+   "tier": "recommended",
+   "set": "recommended",
+   "collection": "recommended",
+   "sources": [
+    "tetron"
+   ],
+   "status": {
+    "debian-13": "ok",
+    "ubuntu-24.04": "ok"
+   }
+  },
+  {
+   "id": "hunspell-en-us",
+   "name": "hunspell-en-us",
+   "bin": "hunspell-en-us",
+   "category": "Productivity",
+   "check": "deb:hunspell-en-us",
+   "description": "American English dictionary for hunspell",
+   "homepage": "http://wordlist.sourceforge.net/",
+   "pkg": {
+    "apt": "hunspell-en-us",
+    "dnf": "hunspell-en-US",
+    "pacman": "hunspell-en_us"
+   },
+   "tier": "recommended",
+   "set": "recommended",
+   "collection": "recommended",
+   "sources": [
+    "tetron"
+   ],
+   "status": {
+    "debian-13": "ok",
+    "ubuntu-24.04": "ok"
+   }
   },
   {
    "id": "hydrofetch",
@@ -27490,6 +29404,28 @@
    "sources": [
     "tetron"
    ]
+  },
+  {
+   "id": "kpcli",
+   "name": "kpcli",
+   "bin": "kpcli",
+   "category": "Productivity",
+   "description": "Command line interface to KeePassX password manager databases",
+   "homepage": "https://sourceforge.net/projects/kpcli/",
+   "cli": true,
+   "pkg": {
+    "apt": "kpcli"
+   },
+   "tier": "optional",
+   "set": "extras",
+   "collection": "extras",
+   "sources": [
+    "tetron"
+   ],
+   "status": {
+    "debian-13": "ok",
+    "ubuntu-24.04": "ok"
+   }
   },
   {
    "id": "kptui",
@@ -28105,6 +30041,31 @@
    }
   },
   {
+   "id": "pass",
+   "name": "pass",
+   "bin": "pass",
+   "category": "Productivity",
+   "description": "Lightweight directory-based password manager",
+   "homepage": "https://www.passwordstore.org/",
+   "cli": true,
+   "pkg": {
+    "apt": "pass",
+    "dnf": "pass",
+    "pacman": "pass",
+    "brew": "pass"
+   },
+   "tier": "recommended",
+   "set": "recommended",
+   "collection": "recommended",
+   "sources": [
+    "tetron"
+   ],
+   "status": {
+    "debian-13": "ok",
+    "ubuntu-24.04": "ok"
+   }
+  },
+  {
    "id": "passepartui",
    "name": "passepartui",
    "bin": "passepartui",
@@ -28219,6 +30180,31 @@
     "terminaltrove",
     "tetron"
    ]
+  },
+  {
+   "id": "poppler-utils",
+   "name": "poppler-utils",
+   "bin": "pdftoppm",
+   "category": "Productivity",
+   "description": "PDF tools: pdftotext, pdftoppm, pdfinfo and more",
+   "homepage": "https://poppler.freedesktop.org/",
+   "cli": true,
+   "pkg": {
+    "apt": "poppler-utils",
+    "dnf": "poppler-utils",
+    "pacman": "poppler",
+    "brew": "poppler"
+   },
+   "tier": "default",
+   "set": "essentials",
+   "collection": "tetron-wm-tools",
+   "sources": [
+    "tetron"
+   ],
+   "status": {
+    "debian-13": "ok",
+    "ubuntu-24.04": "ok"
+   }
   },
   {
    "id": "portfolio-rs",
@@ -28340,6 +30326,55 @@
     "awesome-tuis",
     "tetron"
    ]
+  },
+  {
+   "id": "qalc",
+   "name": "qalc",
+   "bin": "qalc",
+   "category": "Productivity",
+   "description": "Powerful and easy to use command line calculator",
+   "homepage": "https://qalculate.github.io/",
+   "pkg": {
+    "apt": "qalc",
+    "dnf": "qalculate",
+    "pacman": "libqalculate",
+    "brew": "libqalculate"
+   },
+   "tier": "recommended",
+   "set": "recommended",
+   "collection": "recommended",
+   "sources": [
+    "tetron"
+   ],
+   "status": {
+    "debian-13": "ok",
+    "ubuntu-24.04": "ok"
+   }
+  },
+  {
+   "id": "qpdf",
+   "name": "qpdf",
+   "bin": "qpdf",
+   "category": "Productivity",
+   "description": "Tools for transforming and inspecting PDF files",
+   "homepage": "https://qpdf.sourceforge.io",
+   "cli": true,
+   "pkg": {
+    "apt": "qpdf",
+    "dnf": "qpdf",
+    "pacman": "qpdf",
+    "brew": "qpdf"
+   },
+   "tier": "optional",
+   "set": "extras",
+   "collection": "extras",
+   "sources": [
+    "tetron"
+   ],
+   "status": {
+    "debian-13": "ok",
+    "ubuntu-24.04": "ok"
+   }
   },
   {
    "id": "restic",
@@ -28649,6 +30684,31 @@
     "awesome-tuis",
     "tetron"
    ]
+  },
+  {
+   "id": "taskwarrior",
+   "name": "taskwarrior",
+   "bin": "task",
+   "category": "Productivity",
+   "description": "Feature-rich console based todo list manager",
+   "homepage": "https://taskwarrior.org",
+   "cli": true,
+   "pkg": {
+    "apt": "taskwarrior",
+    "dnf": "task",
+    "pacman": "task",
+    "brew": "task"
+   },
+   "tier": "recommended",
+   "set": "recommended",
+   "collection": "recommended",
+   "sources": [
+    "tetron"
+   ],
+   "status": {
+    "debian-13": "ok",
+    "ubuntu-24.04": "ok"
+   }
   },
   {
    "id": "taskwarrior-tui",
@@ -31184,6 +33244,31 @@
    "sources": [
     "tetron"
    ]
+  },
+  {
+   "id": "wget",
+   "name": "wget",
+   "bin": "wget",
+   "category": "Web",
+   "description": "Retrieves files from the web",
+   "homepage": "https://www.gnu.org/software/wget/",
+   "cli": true,
+   "pkg": {
+    "apt": "wget",
+    "dnf": "wget2-wget",
+    "pacman": "wget",
+    "brew": "wget"
+   },
+   "tier": "default",
+   "set": "essentials",
+   "collection": "essentials",
+   "sources": [
+    "tetron"
+   ],
+   "status": {
+    "debian-13": "ok",
+    "ubuntu-24.04": "ok"
+   }
   }
  ],
  "collections": [
@@ -31465,9 +33550,11 @@
    "checks": {
     "aria2": "aria2c",
     "imagemagick": "magick|convert",
+    "hunspell-en-us": "deb:hunspell-en-us",
     "taskwarrior": "task",
     "bat": "batcat|bat",
     "github-cli": "gh",
+    "python3-venv": "deb:python3-venv",
     "ai-mode": "tetron-aimode",
     "tealdeer": "tldr"
    }
@@ -31601,10 +33688,11 @@
     "build-essential": "gcc",
     "qemu-system-x86": "qemu-system-x86_64",
     "qemu-utils": "qemu-img",
+    "ovmf": "deb:ovmf",
     "tincan-cli": "tincan",
     "merman": "merman-cli"
    }
   }
  ],
- "suite_apps": "# Generated by scripts/build_catalog.py from apps/ and collections/. Do not edit.\n# size:group:check:apt:dnf:pacman:brew, size:script:name, or size:release:check:repo:amd64:arm64\ndesktop:apps:mpv:mpv:mpv:mpv:mpv\ndesktop:apps:chafa:chafa:chafa:chafa:chafa\ndesktop:apps:pdftoppm:poppler-utils:poppler-utils:poppler:poppler\ndesktop:apps:upower:upower:upower:upower:\ndesktop:apps:w3m:w3m:w3m:w3m:w3m\ndesktop:apps:gpm:gpm:gpm:gpm:\ndesktop:gui:xclip:xclip:xclip:xclip:\ndesktop:gui:wl-copy:wl-clipboard:wl-clipboard:wl-clipboard:\ndesktop:apps:alsamixer:alsa-utils:alsa-utils:alsa-utils:\ndesktop:apps:sshpass:sshpass:sshpass:sshpass:sshpass\ndesktop:apps:font=DejaVu Sans Mono:fonts-dejavu-core:dejavu-sans-mono-fonts:ttf-dejavu:\ndesktop:apps:7z|7zz:7zip:7zip:7zip:sevenzip\ndesktop:apps:gpg:gnupg:gnupg2:gnupg:gnupg\ndesktop:apps:python3:python3:python3:python:\ndesktop:apps:curl:curl:curl:curl:\ndesktop:apps:ssh:openssh-client:openssh-clients:openssh:\ndesktop:apps:unzip:unzip:unzip:unzip:\ndesktop:apps:consolefonts:console-setup-linux:kbd:kbd:\ndesktop:apps:htop:htop:htop:htop:htop\ndesktop:apps:sshfs:sshfs:fuse-sshfs:sshfs:\ndesktop:apps:mc:mc:mc:mc:midnight-commander\ndesktop:apps:vim:vim:vim-enhanced:vim:vim\ndesktop:apps:tetron-ladybird:tetron-ladybird:::\ndesktop:apps:tetron-appstore:tetron-appstore:::\ndesktop:apps:fbi:fbi:fbida:fbida:\ndesktop:services:wpctl:wireplumber:wireplumber:wireplumber:\ndesktop:services:nmcli:network-manager:NetworkManager:networkmanager:\ndesktop:services:bluetoothctl:bluez:bluez:bluez-utils:\ndesktop:apps:bluetui:::bluetui:\ndesktop:apps:wlctl::::\ndesktop:apps:jolt:::jolt:\ndesktop:apps:pulsemixer:pulsemixer::pulsemixer:\ndesktop:apps:uv::uv:uv:uv\ndesktop:apps:blueutil::::blueutil\nessentials:apps:tmux:tmux:tmux:tmux:tmux\nessentials:apps:mosh:mosh:mosh:mosh:mosh\nessentials:apps:git:git:git:git:git\nessentials:apps:wget:wget:wget2-wget:wget:wget\nessentials:apps:vim:vim:vim-enhanced:vim:vim\nessentials:apps:avahi-browse:avahi-utils:avahi-tools:avahi:\nessentials:apps:htop:htop:htop:htop:htop\nessentials:apps:iotop-c:iotop-c:iotop-c::\nessentials:apps:lsof:lsof:lsof:lsof:lsof\nessentials:apps:strace:strace:strace:strace:\nessentials:apps:sar:sysstat:sysstat:sysstat:\nessentials:apps:pstree:psmisc:psmisc:psmisc:pstree\nessentials:apps:gdu:gdu:gdu:gdu:gdu\nessentials:apps:smartctl:smartmontools:smartmontools:smartmontools:smartmontools\nessentials:apps:nvme:nvme-cli:nvme-cli:nvme-cli:\nessentials:apps:gdisk:gdisk:gdisk:gptfdisk:\nessentials:apps:sensors:lm-sensors:lm_sensors:lm_sensors:\nessentials:apps:lspci:pciutils:pciutils:pciutils:\nessentials:apps:lsusb:usbutils:usbutils:usbutils:\nessentials:apps:lshw:lshw:lshw:lshw:\nessentials:apps:dig:bind9-dnsutils:bind-utils:bind:bind\nessentials:apps:traceroute:traceroute:traceroute:traceroute:\nessentials:apps:mtr:mtr-tiny:mtr:mtr:mtr\nessentials:apps:nc:netcat-openbsd:netcat:openbsd-netcat:netcat\nessentials:apps:tcpdump:tcpdump:tcpdump:tcpdump:\nessentials:apps:ethtool:ethtool:ethtool:ethtool:\nessentials:apps:iftop:iftop:iftop:iftop:iftop\nessentials:apps:nmap:nmap:nmap:nmap:nmap\nessentials:apps:arp-scan:arp-scan:arp-scan:arp-scan:arp-scan\nessentials:apps:netstat:net-tools:net-tools:net-tools:\nessentials:apps:whois:whois:whois:whois:whois\nessentials:apps:rg:ripgrep:ripgrep:ripgrep:ripgrep\nessentials:apps:fdfind|fd:fd-find:fd-find:fd:fd\nessentials:apps:jq:jq:jq:jq:jq\nessentials:apps:tree:tree:tree:tree:tree\nessentials:apps:unzip:unzip:unzip:unzip:\nessentials:apps:7z|7zz:7zip:7zip:7zip:sevenzip\nessentials:apps:man:man-db:man-db:man-db:\nessentials:apps:needrestart:needrestart:::\nessentials:apps:nvim:neovim:neovim:neovim:neovim\nrecommended:apps:termshark:termshark::termshark:termshark\nrecommended:apps:powertop:powertop:powertop:powertop:\nrecommended:apps:aerc:aerc:aerc:aerc:aerc\nrecommended:apps:newsboat:newsboat:newsboat:newsboat:newsboat\nrecommended:apps:weechat:weechat:weechat:weechat:weechat\nrecommended:apps:aria2c:aria2:aria2:aria2:aria2\nrecommended:apps:rclone:rclone:rclone:rclone:rclone\nrecommended:apps:restic:restic:restic:restic:restic\nrecommended:apps:cmus:cmus::cmus:cmus\nrecommended:apps:ffmpeg:ffmpeg:ffmpeg-free:ffmpeg:ffmpeg\nrecommended:apps:magick|convert:imagemagick:ImageMagick:imagemagick:imagemagick\nrecommended:apps:glow:glow:glow:glow:glow\nrecommended:apps:pandoc:pandoc:pandoc-cli:pandoc-cli:pandoc\nrecommended:apps:docx2txt:docx2txt:::\nrecommended:apps:catdoc:catdoc:catdoc:catdoc:\nrecommended:apps:hunspell:hunspell:hunspell:hunspell:hunspell\nrecommended:apps:sc-im:sc-im:sc-im::sc-im\nrecommended:apps:visidata:visidata:visidata:visidata:visidata\nrecommended:apps:calcurse:calcurse:calcurse:calcurse:calcurse\nrecommended:apps:task:taskwarrior:task:task:task\nrecommended:apps:pass:pass:pass:pass:pass\nrecommended:apps:qalc:qalc:qalculate:libqalculate:libqalculate\nrecommended:apps:lazygit:lazygit::lazygit:lazygit\nrecommended:apps:delta:git-delta:git-delta:git-delta:git-delta\nrecommended:apps:batcat|bat:bat:bat:bat:bat\nrecommended:apps:gh:gh:gh:github-cli:gh\nrecommended:apps:tetron-aimode:tetron-aimode:::\nrecommended:apps:btop:btop:btop:btop:btop\nrecommended:apps:duf:duf:duf:duf:duf\nrecommended:apps:unar:unar:unar:unarchiver:unar\nrecommended:apps:fzf:fzf:fzf:fzf:fzf\nrecommended:apps:tldr:tealdeer:tealdeer:tealdeer:tealdeer\nrecommended:apps:fastfetch:fastfetch:fastfetch:fastfetch:fastfetch\nextras:apps:testdisk:testdisk:testdisk:testdisk:testdisk\nextras:apps:ddrescue:gddrescue:ddrescue:ddrescue:ddrescue\nextras:apps:ncdu:ncdu:ncdu:ncdu:ncdu\nextras:apps:podman:podman:podman:podman:podman\nextras:apps:podman-compose:podman-compose:podman-compose:podman-compose:podman-compose\nextras:apps:distrobox:distrobox:distrobox:distrobox:\nextras:apps:qpdf:qpdf:qpdf:qpdf:qpdf\nextras:apps:kpcli:kpcli:::\nextras:apps:iperf3:iperf3:iperf3:iperf3:iperf3\nextras:apps:xh:xh::xh:xh\nextras:apps:nethogs:nethogs:nethogs:nethogs:nethogs\nextras:apps:wavemon:wavemon:wavemon:wavemon:wavemon\nextras:apps:exiftool:libimage-exiftool-perl:perl-Image-ExifTool:perl-image-exiftool:exiftool\nextras:apps:catimg:catimg:catimg:catimg:catimg\nextras:apps:durdraw:durdraw:::durdraw\nextras:apps:yq:yq:yq:go-yq:yq\nextras:apps:micro:micro:micro:micro:micro\nextras:apps:gcc:build-essential:gcc:base-devel:\nextras:apps:shellcheck:shellcheck:ShellCheck:shellcheck:shellcheck\nextras:apps:direnv:direnv:direnv:direnv:direnv\nextras:apps:entr:entr:entr:entr:entr\nextras:apps:just:just:just:just:just\nextras:apps:hyperfine:hyperfine:hyperfine:hyperfine:hyperfine\nextras:apps:gdb:gdb:gdb:gdb:\nextras:apps:tig:tig:tig:tig:tig\nextras:apps:mediainfo:mediainfo:mediainfo:mediainfo:media-info\nextras:apps:sox:sox:sox:sox:sox\nextras:apps:cava:cava:cava:cava:cava\nextras:apps:lnav:lnav:lnav:lnav:lnav\nextras:apps:nvtop:nvtop:nvtop:nvtop:nvtop\nextras:apps:s-tui:s-tui:s-tui:s-tui:\nextras:apps:bc:bc:bc:bc:bc\nextras:apps:lynx:lynx:lynx:lynx:lynx\nextras:apps:timg:timg:timg::timg\nextras:apps:inbox::::\nextras:apps:discordo::::\nextras:apps:lazyrsync::::lazyrsync\nextras:apps:torrenttui::::\nextras:apps:clin::::\nextras:apps:lazycut::::lazycut\nextras:apps:qemu-system-x86_64:qemu-system-x86:qemu-system-x86:qemu-system-x86:qemu\nextras:apps:qemu-img:qemu-utils:qemu-img:qemu-img:qemu\nextras:apps:vm-curator::::\nextras:apps:dfdu::::\nextras:apps:gitoui::::\nextras:apps:portato::::\nextras:apps:lazyfwd::::\nextras:apps:tincan::::\nextras:apps:merman-cli::::\nextras:apps:sauva::::\nextras:apps:bbv::::\nextras:apps:termisprite::::\nextras:apps:herdr::::herdr\nextras:apps:regex-tui::::\nextras:apps:gitfetch::::\nextras:apps:aria2tui::::\nextras:apps:mastui::::\nextras:apps:netbook::::\nextras:apps:btfs:btfs:btfs::\nextras:apps:fin::::\nextras:apps:aptui::::\nextras:apps:xan:::xan:xan\nextras:apps:tewi::::\nextras:apps:dupster::::\nextras:apps:kmon:kmon::kmon:\nextras:apps:tdf:::tdf:tdf\nextras:apps:ttt-editor::::\nextras:apps:onionshare-cli:onionshare-cli:::\nrecommended:script:pyradio\nrecommended:script:yt-dlp\nrecommended:script:casttui\nrecommended:script:catt\nrecommended:script:fresh\nrecommended:script:croft\nrecommended:script:opencode\nextras:script:llm\nextras:script:freebuff\ndesktop:release:tetron-appstore:tetronos/tetron-appstore:tetron-appstore-x86_64-unknown-linux-gnu.tar.gz:tetron-appstore-aarch64-unknown-linux-gnu.tar.gz\ndesktop:release:bluetui:pythops/bluetui:bluetui-x86_64-linux-musl:bluetui-aarch64-linux-musl\ndesktop:release:wlctl:aashish-thapa/wlctl:wlctl-x86_64-unknown-linux-musl:wlctl-aarch64-unknown-linux-musl\ndesktop:release:jolt:jordond/jolt:jolt-*-linux-amd64.tar.gz:jolt-*-linux-arm64.tar.gz\nrecommended:release:glow:charmbracelet/glow:glow_*_amd64.deb:glow_*_arm64.deb\nrecommended:release:lazygit:jesseduffield/lazygit:lazygit_*_linux_x86_64.tar.gz:lazygit_*_linux_arm64.tar.gz\nrecommended:release:fastfetch:fastfetch-cli/fastfetch:fastfetch-linux-amd64.deb:fastfetch-linux-aarch64.deb\nextras:release:xh:ducaale/xh:xh-*-x86_64-unknown-linux-musl.tar.gz:xh-*-aarch64-unknown-linux-musl.tar.gz\nextras:release:inbox:mattrobenolt/inbox:inbox_*_linux_amd64.tar.gz:inbox_*_linux_arm64.tar.gz\nextras:release:lazyrsync:westpoint-io/lazyrsync:lazyrsync-x86_64-unknown-linux-musl.tar.gz:lazyrsync-aarch64-unknown-linux-musl.tar.gz\nextras:release:torrenttui:thijsvos/torrentTUI:torrenttui-linux-x86_64:torrenttui-linux-aarch64\nextras:release:clin:reekta92/clin-rs:clin-rs-x86_64-unknown-linux-gnu.tar.gz:clin-rs-aarch64-unknown-linux-gnu.tar.gz\nextras:release:vm-curator:mroboff/vm-curator:vm-curator-*-linux-x86_64.tar.gz:\nextras:release:dfdu:jordond/dfdu:dfdu-x86_64-unknown-linux-musl.tar.xz:dfdu-aarch64-unknown-linux-musl.tar.xz\nextras:release:gitoui:NayJi7/gitoui:gitoui-*-x86_64-unknown-linux-musl.tar.gz:gitoui-*-aarch64-unknown-linux-musl.tar.gz\nextras:release:portato:portuber/portato:portato_*_linux_x86_64.tar.gz:portato_*_linux_arm64.tar.gz\nextras:release:lazyfwd:glattziehen/lazyfwd:lazyfwd_*_linux_amd64.tar.gz:lazyfwd_*_linux_arm64.tar.gz\nextras:release:tincan:bilalyazicioglu/tincan-cli:tincan-x86_64-unknown-linux-gnu.tar.gz:tincan-aarch64-unknown-linux-gnu.tar.gz\nextras:release:merman-cli:Latias94/merman:merman-cli-x86_64-unknown-linux-gnu.tar.xz:merman-cli-aarch64-unknown-linux-gnu.tar.xz\nextras:release:sauva:lusingander/sauva:sauva-*-x86_64-unknown-linux-musl.tar.gz:sauva-*-aarch64-unknown-linux-musl.tar.gz\nextras:release:termisprite:JavierCladellas/termisprite:termisprite-*-Linux.deb:\nextras:release:herdr:ogulcancelik/herdr:herdr-linux-x86_64:herdr-linux-aarch64\nextras:release:regex-tui:vitor-mariano/regex-tui:regex-tui_*_linux.amd64:regex-tui_*_linux.arm64\nextras:release:gitfetch:Matars/gitfetch:gitfetch-linux-x86_64:\nextras:release:mastui:kimusan/mastui:mastui_*_amd64.deb:\nextras:release:fin:tsirysndr/fin:fin-*-linux-amd64.tar.gz:fin-*-linux-aarch64.tar.gz\nextras:release:aptui:mexirica/aptui:aptui_*_linux_amd64.tar.gz:aptui_*_linux_arm64.tar.gz\nextras:release:xan:medialab/xan:xan-x86_64-unknown-linux-musl.tar.gz:xan-aarch64-unknown-linux-gnu.tar.gz\nextras:release:dupster:karimz1/dupster:dupster-linux-amd64:dupster-linux-arm64\nextras:release:ttt-editor:eugenioenko/ttt:ttt-linux-amd64:ttt-linux-arm64\n"
+ "suite_apps": "# Generated by scripts/build_catalog.py from apps/ and collections/. Do not edit.\n# size:group:check:apt:dnf:pacman:brew, size:script:name, or size:release:check:repo:amd64:arm64\ndesktop:apps:mpv:mpv:mpv:mpv:mpv\ndesktop:apps:chafa:chafa:chafa:chafa:chafa\ndesktop:apps:pdftoppm:poppler-utils:poppler-utils:poppler:poppler\ndesktop:apps:upower:upower:upower:upower:\ndesktop:apps:w3m:w3m:w3m:w3m:w3m\ndesktop:apps:gpm:gpm:gpm:gpm:\ndesktop:gui:xclip:xclip:xclip:xclip:\ndesktop:gui:wl-copy:wl-clipboard:wl-clipboard:wl-clipboard:\ndesktop:apps:alsamixer:alsa-utils:alsa-utils:alsa-utils:\ndesktop:apps:sshpass:sshpass:sshpass:sshpass:sshpass\ndesktop:apps:font=DejaVu Sans Mono:fonts-dejavu-core:dejavu-sans-mono-fonts:ttf-dejavu:\ndesktop:apps:7z|7zz:7zip:7zip:7zip:sevenzip\ndesktop:apps:gpg:gnupg:gnupg2:gnupg:gnupg\ndesktop:apps:python3:python3:python3:python:\ndesktop:apps:curl:curl:curl:curl:\ndesktop:apps:ssh:openssh-client:openssh-clients:openssh:\ndesktop:apps:unzip:unzip:unzip:unzip:\ndesktop:apps:consolefonts:console-setup-linux:kbd:kbd:\ndesktop:apps:htop:htop:htop:htop:htop\ndesktop:apps:sshfs:sshfs:fuse-sshfs:sshfs:\ndesktop:apps:mc:mc:mc:mc:midnight-commander\ndesktop:apps:vim:vim:vim-enhanced:vim:vim\ndesktop:apps:tetron-ladybird:tetron-ladybird:::\ndesktop:apps:tetron-appstore:tetron-appstore:::\ndesktop:apps:fbi:fbi:fbida:fbida:\ndesktop:services:wpctl:wireplumber:wireplumber:wireplumber:\ndesktop:services:nmcli:network-manager:NetworkManager:networkmanager:\ndesktop:services:bluetoothctl:bluez:bluez:bluez-utils:\ndesktop:apps:bluetui:::bluetui:\ndesktop:apps:wlctl::::\ndesktop:apps:jolt:::jolt:\ndesktop:apps:pulsemixer:pulsemixer::pulsemixer:\ndesktop:apps:uv::uv:uv:uv\ndesktop:apps:blueutil::::blueutil\nessentials:apps:tmux:tmux:tmux:tmux:tmux\nessentials:apps:mosh:mosh:mosh:mosh:mosh\nessentials:apps:git:git:git:git:git\nessentials:apps:wget:wget:wget2-wget:wget:wget\nessentials:apps:vim:vim:vim-enhanced:vim:vim\nessentials:apps:avahi-browse:avahi-utils:avahi-tools:avahi:\nessentials:apps:htop:htop:htop:htop:htop\nessentials:apps:iotop-c:iotop-c:iotop-c::\nessentials:apps:lsof:lsof:lsof:lsof:lsof\nessentials:apps:strace:strace:strace:strace:\nessentials:apps:sar:sysstat:sysstat:sysstat:\nessentials:apps:pstree:psmisc:psmisc:psmisc:pstree\nessentials:apps:gdu:gdu:gdu:gdu:gdu\nessentials:apps:smartctl:smartmontools:smartmontools:smartmontools:smartmontools\nessentials:apps:nvme:nvme-cli:nvme-cli:nvme-cli:\nessentials:apps:gdisk:gdisk:gdisk:gptfdisk:\nessentials:apps:sensors:lm-sensors:lm_sensors:lm_sensors:\nessentials:apps:lspci:pciutils:pciutils:pciutils:\nessentials:apps:lsusb:usbutils:usbutils:usbutils:\nessentials:apps:lshw:lshw:lshw:lshw:\nessentials:apps:dig:bind9-dnsutils:bind-utils:bind:bind\nessentials:apps:traceroute:traceroute:traceroute:traceroute:\nessentials:apps:mtr:mtr-tiny:mtr:mtr:mtr\nessentials:apps:nc:netcat-openbsd:netcat:openbsd-netcat:netcat\nessentials:apps:tcpdump:tcpdump:tcpdump:tcpdump:\nessentials:apps:ethtool:ethtool:ethtool:ethtool:\nessentials:apps:iftop:iftop:iftop:iftop:iftop\nessentials:apps:nmap:nmap:nmap:nmap:nmap\nessentials:apps:arp-scan:arp-scan:arp-scan:arp-scan:arp-scan\nessentials:apps:netstat:net-tools:net-tools:net-tools:\nessentials:apps:whois:whois:whois:whois:whois\nessentials:apps:rg:ripgrep:ripgrep:ripgrep:ripgrep\nessentials:apps:fdfind|fd:fd-find:fd-find:fd:fd\nessentials:apps:jq:jq:jq:jq:jq\nessentials:apps:tree:tree:tree:tree:tree\nessentials:apps:unzip:unzip:unzip:unzip:\nessentials:apps:7z|7zz:7zip:7zip:7zip:sevenzip\nessentials:apps:man:man-db:man-db:man-db:\nessentials:apps:needrestart:needrestart:::\nessentials:apps:nvim:neovim:neovim:neovim:neovim\nrecommended:apps:termshark:termshark::termshark:termshark\nrecommended:apps:powertop:powertop:powertop:powertop:\nrecommended:apps:aerc:aerc:aerc:aerc:aerc\nrecommended:apps:newsboat:newsboat:newsboat:newsboat:newsboat\nrecommended:apps:weechat:weechat:weechat:weechat:weechat\nrecommended:apps:aria2c:aria2:aria2:aria2:aria2\nrecommended:apps:rclone:rclone:rclone:rclone:rclone\nrecommended:apps:restic:restic:restic:restic:restic\nrecommended:apps:cmus:cmus::cmus:cmus\nrecommended:apps:ffmpeg:ffmpeg:ffmpeg-free:ffmpeg:ffmpeg\nrecommended:apps:magick|convert:imagemagick:ImageMagick:imagemagick:imagemagick\nrecommended:apps:glow:glow:glow:glow:glow\nrecommended:apps:pandoc:pandoc:pandoc-cli:pandoc-cli:pandoc\nrecommended:apps:docx2txt:docx2txt:::\nrecommended:apps:catdoc:catdoc:catdoc:catdoc:\nrecommended:apps:hunspell:hunspell:hunspell:hunspell:hunspell\nrecommended:apps:deb=hunspell-en-us:hunspell-en-us:hunspell-en-US:hunspell-en_us:\nrecommended:apps:sc-im:sc-im:sc-im::sc-im\nrecommended:apps:visidata:visidata:visidata:visidata:visidata\nrecommended:apps:calcurse:calcurse:calcurse:calcurse:calcurse\nrecommended:apps:task:taskwarrior:task:task:task\nrecommended:apps:pass:pass:pass:pass:pass\nrecommended:apps:qalc:qalc:qalculate:libqalculate:libqalculate\nrecommended:apps:lazygit:lazygit::lazygit:lazygit\nrecommended:apps:delta:git-delta:git-delta:git-delta:git-delta\nrecommended:apps:batcat|bat:bat:bat:bat:bat\nrecommended:apps:gh:gh:gh:github-cli:gh\nrecommended:apps:deb=python3-venv:python3-venv:::\nrecommended:apps:tetron-aimode:tetron-aimode:::\nrecommended:apps:btop:btop:btop:btop:btop\nrecommended:apps:duf:duf:duf:duf:duf\nrecommended:apps:unar:unar:unar:unarchiver:unar\nrecommended:apps:fzf:fzf:fzf:fzf:fzf\nrecommended:apps:tldr:tealdeer:tealdeer:tealdeer:tealdeer\nrecommended:apps:fastfetch:fastfetch:fastfetch:fastfetch:fastfetch\nextras:apps:testdisk:testdisk:testdisk:testdisk:testdisk\nextras:apps:ddrescue:gddrescue:ddrescue:ddrescue:ddrescue\nextras:apps:ncdu:ncdu:ncdu:ncdu:ncdu\nextras:apps:podman:podman:podman:podman:podman\nextras:apps:podman-compose:podman-compose:podman-compose:podman-compose:podman-compose\nextras:apps:distrobox:distrobox:distrobox:distrobox:\nextras:apps:qpdf:qpdf:qpdf:qpdf:qpdf\nextras:apps:kpcli:kpcli:::\nextras:apps:iperf3:iperf3:iperf3:iperf3:iperf3\nextras:apps:xh:xh::xh:xh\nextras:apps:nethogs:nethogs:nethogs:nethogs:nethogs\nextras:apps:wavemon:wavemon:wavemon:wavemon:wavemon\nextras:apps:exiftool:libimage-exiftool-perl:perl-Image-ExifTool:perl-image-exiftool:exiftool\nextras:apps:catimg:catimg:catimg:catimg:catimg\nextras:apps:durdraw:durdraw:::durdraw\nextras:apps:yq:yq:yq:go-yq:yq\nextras:apps:micro:micro:micro:micro:micro\nextras:apps:gcc:build-essential:gcc:base-devel:\nextras:apps:shellcheck:shellcheck:ShellCheck:shellcheck:shellcheck\nextras:apps:direnv:direnv:direnv:direnv:direnv\nextras:apps:entr:entr:entr:entr:entr\nextras:apps:just:just:just:just:just\nextras:apps:hyperfine:hyperfine:hyperfine:hyperfine:hyperfine\nextras:apps:gdb:gdb:gdb:gdb:\nextras:apps:tig:tig:tig:tig:tig\nextras:apps:mediainfo:mediainfo:mediainfo:mediainfo:media-info\nextras:apps:sox:sox:sox:sox:sox\nextras:apps:cava:cava:cava:cava:cava\nextras:apps:lnav:lnav:lnav:lnav:lnav\nextras:apps:nvtop:nvtop:nvtop:nvtop:nvtop\nextras:apps:s-tui:s-tui:s-tui:s-tui:\nextras:apps:bc:bc:bc:bc:bc\nextras:apps:lynx:lynx:lynx:lynx:lynx\nextras:apps:timg:timg:timg::timg\nextras:apps:inbox::::\nextras:apps:discordo::::\nextras:apps:lazyrsync::::lazyrsync\nextras:apps:torrenttui::::\nextras:apps:clin::::\nextras:apps:lazycut::::lazycut\nextras:apps:qemu-system-x86_64:qemu-system-x86:qemu-system-x86:qemu-system-x86:qemu\nextras:apps:qemu-img:qemu-utils:qemu-img:qemu-img:qemu\nextras:apps:deb=ovmf:ovmf:edk2-ovmf:edk2-ovmf:\nextras:apps:vm-curator::::\nextras:apps:dfdu::::\nextras:apps:gitoui::::\nextras:apps:portato::::\nextras:apps:lazyfwd::::\nextras:apps:tincan::::\nextras:apps:merman-cli::::\nextras:apps:sauva::::\nextras:apps:bbv::::\nextras:apps:termisprite::::\nextras:apps:herdr::::herdr\nextras:apps:regex-tui::::\nextras:apps:gitfetch::::\nextras:apps:aria2tui::::\nextras:apps:mastui::::\nextras:apps:netbook::::\nextras:apps:btfs:btfs:btfs::\nextras:apps:fin::::\nextras:apps:aptui::::\nextras:apps:xan:::xan:xan\nextras:apps:tewi::::\nextras:apps:dupster::::\nextras:apps:kmon:kmon::kmon:\nextras:apps:tdf:::tdf:tdf\nextras:apps:ttt-editor::::\nextras:apps:onionshare-cli:onionshare-cli:::\nrecommended:script:pyradio\nrecommended:script:yt-dlp\nrecommended:script:casttui\nrecommended:script:catt\nrecommended:script:fresh\nrecommended:script:croft\nrecommended:script:opencode\nextras:script:llm\nextras:script:freebuff\ndesktop:release:tetron-appstore:tetronos/tetron-appstore:tetron-appstore-x86_64-unknown-linux-gnu.tar.gz:tetron-appstore-aarch64-unknown-linux-gnu.tar.gz\ndesktop:release:bluetui:pythops/bluetui:bluetui-x86_64-linux-musl:bluetui-aarch64-linux-musl\ndesktop:release:wlctl:aashish-thapa/wlctl:wlctl-x86_64-unknown-linux-musl:wlctl-aarch64-unknown-linux-musl\ndesktop:release:jolt:jordond/jolt:jolt-*-linux-amd64.tar.gz:jolt-*-linux-arm64.tar.gz\nrecommended:release:glow:charmbracelet/glow:glow_*_amd64.deb:glow_*_arm64.deb\nrecommended:release:lazygit:jesseduffield/lazygit:lazygit_*_linux_x86_64.tar.gz:lazygit_*_linux_arm64.tar.gz\nrecommended:release:fastfetch:fastfetch-cli/fastfetch:fastfetch-linux-amd64.deb:fastfetch-linux-aarch64.deb\nextras:release:xh:ducaale/xh:xh-*-x86_64-unknown-linux-musl.tar.gz:xh-*-aarch64-unknown-linux-musl.tar.gz\nextras:release:inbox:mattrobenolt/inbox:inbox_*_linux_amd64.tar.gz:inbox_*_linux_arm64.tar.gz\nextras:release:lazyrsync:westpoint-io/lazyrsync:lazyrsync-x86_64-unknown-linux-musl.tar.gz:lazyrsync-aarch64-unknown-linux-musl.tar.gz\nextras:release:torrenttui:thijsvos/torrentTUI:torrenttui-linux-x86_64:torrenttui-linux-aarch64\nextras:release:clin:reekta92/clin-rs:clin-rs-x86_64-unknown-linux-gnu.tar.gz:clin-rs-aarch64-unknown-linux-gnu.tar.gz\nextras:release:vm-curator:mroboff/vm-curator:vm-curator-*-linux-x86_64.tar.gz:\nextras:release:dfdu:jordond/dfdu:dfdu-x86_64-unknown-linux-musl.tar.xz:dfdu-aarch64-unknown-linux-musl.tar.xz\nextras:release:gitoui:NayJi7/gitoui:gitoui-*-x86_64-unknown-linux-musl.tar.gz:gitoui-*-aarch64-unknown-linux-musl.tar.gz\nextras:release:portato:portuber/portato:portato_*_linux_x86_64.tar.gz:portato_*_linux_arm64.tar.gz\nextras:release:lazyfwd:glattziehen/lazyfwd:lazyfwd_*_linux_amd64.tar.gz:lazyfwd_*_linux_arm64.tar.gz\nextras:release:tincan:bilalyazicioglu/tincan-cli:tincan-x86_64-unknown-linux-gnu.tar.gz:tincan-aarch64-unknown-linux-gnu.tar.gz\nextras:release:merman-cli:Latias94/merman:merman-cli-x86_64-unknown-linux-gnu.tar.xz:merman-cli-aarch64-unknown-linux-gnu.tar.xz\nextras:release:sauva:lusingander/sauva:sauva-*-x86_64-unknown-linux-musl.tar.gz:sauva-*-aarch64-unknown-linux-musl.tar.gz\nextras:release:termisprite:JavierCladellas/termisprite:termisprite-*-Linux.deb:\nextras:release:herdr:ogulcancelik/herdr:herdr-linux-x86_64:herdr-linux-aarch64\nextras:release:regex-tui:vitor-mariano/regex-tui:regex-tui_*_linux.amd64:regex-tui_*_linux.arm64\nextras:release:gitfetch:Matars/gitfetch:gitfetch-linux-x86_64:\nextras:release:mastui:kimusan/mastui:mastui_*_amd64.deb:\nextras:release:fin:tsirysndr/fin:fin-*-linux-amd64.tar.gz:fin-*-linux-aarch64.tar.gz\nextras:release:aptui:mexirica/aptui:aptui_*_linux_amd64.tar.gz:aptui_*_linux_arm64.tar.gz\nextras:release:xan:medialab/xan:xan-x86_64-unknown-linux-musl.tar.gz:xan-aarch64-unknown-linux-gnu.tar.gz\nextras:release:dupster:karimz1/dupster:dupster-linux-amd64:dupster-linux-arm64\nextras:release:ttt-editor:eugenioenko/ttt:ttt-linux-amd64:ttt-linux-arm64\n"
 }

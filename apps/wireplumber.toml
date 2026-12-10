@@ -1,11 +1,18 @@
 id = "wireplumber"
 name = "wireplumber"
+bin = "wpctl"
 check = "wpctl"
+category = "Multimedia"
+description = "Modular session / policy manager for PipeWire"
+homepage = "https://gitlab.freedesktop.org/pipewire/wireplumber"
+cli = true
 group = "services"
-store = false
 
 [install.pkg]
 apt = "wireplumber"
 dnf = "wireplumber"
 pacman = "wireplumber"
 brew = ""
+
+[source]
+lists = ["tetron"]

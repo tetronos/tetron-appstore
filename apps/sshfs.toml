@@ -1,10 +1,17 @@
 id = "sshfs"
 name = "sshfs"
+bin = "sshfs"
 check = "sshfs"
-store = false
+category = "File Managers"
+description = "Filesystem client based on SSH File Transfer Protocol"
+homepage = "https://github.com/libfuse/sshfs"
+cli = true
 
 [install.pkg]
 apt = "sshfs"
 dnf = "fuse-sshfs"
 pacman = "sshfs"
 brew = ""
+
+[source]
+lists = ["tetron"]

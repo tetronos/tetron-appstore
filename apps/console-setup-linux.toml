@@ -1,10 +1,16 @@
 id = "console-setup-linux"
 name = "console-setup-linux"
+bin = "console-setup-linux"
 check = "consolefonts"
-store = false
+category = "Multimedia"
+description = "Fonts and keymaps for the Linux console"
+homepage = "https://salsa.debian.org/installer-team/console-setup"
 
 [install.pkg]
 apt = "console-setup-linux"
 dnf = "kbd"
 pacman = "kbd"
 brew = ""
+
+[source]
+lists = ["tetron"]

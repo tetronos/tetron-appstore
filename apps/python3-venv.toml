@@ -1,9 +1,16 @@
 id = "python3-venv"
 name = "python3-venv"
-store = false
+bin = "python3-venv"
+check = "deb:python3-venv"
+category = "Development"
+description = "Venv module for python3 (default python3 version)"
+homepage = "https://www.python.org/"
 
 [install.pkg]
 apt = "python3-venv"
 dnf = ""
 pacman = ""
 brew = ""
+
+[source]
+lists = ["tetron"]

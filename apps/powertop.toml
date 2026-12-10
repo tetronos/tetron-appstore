@@ -1,10 +1,16 @@
 id = "powertop"
 name = "powertop"
+bin = "powertop"
 check = "powertop"
-store = false
+category = "Dashboards"
+description = "Diagnose issues with power consumption and management"
+homepage = "https://github.com/fenrus75/powertop"
 
 [install.pkg]
 apt = "powertop"
 dnf = "powertop"
 pacman = "powertop"
 brew = ""
+
+[source]
+lists = ["tetron"]

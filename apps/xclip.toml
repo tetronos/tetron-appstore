@@ -1,11 +1,18 @@
 id = "xclip"
 name = "xclip"
+bin = "xclip"
 check = "xclip"
+category = "Miscellaneous"
+description = "Command line interface to X selections"
+homepage = "https://github.com/astrand/xclip"
+cli = true
 group = "gui"
-store = false
 
 [install.pkg]
 apt = "xclip"
 dnf = "xclip"
 pacman = "xclip"
 brew = ""
+
+[source]
+lists = ["tetron"]

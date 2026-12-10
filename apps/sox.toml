@@ -1,10 +1,17 @@
 id = "sox"
 name = "sox"
+bin = "sox"
 check = "sox"
-store = false
+category = "Multimedia"
+description = "Swiss army knife of sound processing"
+homepage = "https://sox.sourceforge.io/"
+cli = true
 
 [install.pkg]
 apt = "sox"
 dnf = "sox"
 pacman = "sox"
 brew = "sox"
+
+[source]
+lists = ["tetron"]

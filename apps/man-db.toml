@@ -1,10 +1,17 @@
 id = "man-db"
 name = "man-db"
+bin = "man"
 check = "man"
-store = false
+category = "Development"
+description = "Tools for reading manual pages"
+homepage = "https://man-db.gitlab.io/man-db/"
+cli = true
 
 [install.pkg]
 apt = "man-db"
 dnf = "man-db"
 pacman = "man-db"
 brew = ""
+
+[source]
+lists = ["tetron"]

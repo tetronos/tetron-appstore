@@ -1,10 +1,17 @@
 id = "arp-scan"
 name = "arp-scan"
+bin = "arp-scan"
 check = "arp-scan"
-store = false
+category = "Miscellaneous"
+description = "Arp scanning and fingerprinting tool"
+homepage = "https://github.com/royhills/arp-scan"
+cli = true
 
 [install.pkg]
 apt = "arp-scan"
 dnf = "arp-scan"
 pacman = "arp-scan"
 brew = "arp-scan"
+
+[source]
+lists = ["tetron"]

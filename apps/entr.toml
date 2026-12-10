@@ -1,10 +1,17 @@
 id = "entr"
 name = "entr"
+bin = "entr"
 check = "entr"
-store = false
+category = "Development"
+description = "Run arbitrary commands when files change"
+homepage = "https://eradman.com/entrproject/"
+cli = true
 
 [install.pkg]
 apt = "entr"
 dnf = "entr"
 pacman = "entr"
 brew = "entr"
+
+[source]
+lists = ["tetron"]

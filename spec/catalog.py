@@ -35,8 +35,8 @@ class AppDescriptionFields(Requirement):
 
     An app file describes the app with `name`, `bin` (the command it
     runs), `check` (how the suite installer tells it is present when that is
-    not `bin`: a command on PATH, `a|b` for alternatives, `font=NAME` or
-    `consolefonts`), `shares_bin` (ASCAT-021), `category`, `description`, `homepage`, `license`,
+    not `bin`: a command on PATH, `a|b` for alternatives, `font=NAME`,
+    `consolefonts` or `deb:NAME`), `shares_bin` (ASCAT-021), `category`, `description`, `homepage`, `license`,
     `cli`, `requires_cwd`, `needs_url`, `group` (`apps`, `gui` or
     `services`), `store` (false for a collection member not shown as a Store
     app; such a file needs only `name`), `[notes]` (`tip`; `how`, what the
@@ -383,7 +383,11 @@ class TetronosCategory(Requirement):
     also in Web). `only_on = "tetronos"` shows an app only on TetronOS
     (tetronos-core installed): the two metapackages. `check = "deb:NAME"`
     makes an app installed when the Debian package NAME is installed, for a
-    package with no command; such an app has nothing to launch. The other
+    package with no command (a metapackage, a dictionary, firmware); the
+    suite installer reads it the same way (written `deb=NAME` in the suite
+    list, where `:` separates fields). A check of `deb:NAME`,
+    `font=NAME` or `consolefonts` goes into the catalog entry and the Store
+    tells the app installed by it; such an app has nothing to launch. The other
     suite apps install with apt from the tetronos apt repository on TetronOS
     (it is in the apt sources); elsewhere their recipe adds that repository
     on a system with apt (Debian, Ubuntu) and installs with apt, so apt

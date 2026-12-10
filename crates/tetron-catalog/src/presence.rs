@@ -203,7 +203,8 @@ fn has_file_with_prefix(dirs: &[PathBuf], prefix: &str, depth: u8) -> bool {
 
 /// Whether a check of the suite list holds here: a command on PATH, in
 /// ~/.local/bin, /usr/sbin or /sbin, alternatives with `|`, `font=NAME`,
-/// `consolefonts`, or `nerd-font`.
+/// `consolefonts`, `nerd-font`, or `deb=NAME` (the Debian package is
+/// installed; `deb:NAME` in an app file, `:` separating the list's fields).
 pub fn check_present(check: &str) -> bool {
     if check.contains('|') {
         return check.split('|').any(check_present);
@@ -226,6 +227,7 @@ pub fn check_present(check: &str) -> bool {
             has_file_with_prefix(&[home.join(".local/share/fonts")], "SymbolsNerdFont", 0)
                 || has_file_with_prefix(&font_dirs(), "SymbolsNerdFont", 3)
         }),
+        c if c.starts_with("deb=") || c.starts_with("deb:") => crate::deb_installed(&c[4..]),
         c if c.starts_with("font=") => fonts(&c[5..]).unwrap_or_else(|| has_file_with_prefix(&font_dirs(), "DejaVuSansMono", 3)),
         // The suite's yt-dlp is the uv one: a distribution's copy falls behind the sites.
         "yt-dlp" => home.join(".local/bin/yt-dlp").is_file(),
@@ -301,5 +303,12 @@ short:line\n";
     fn alternatives_and_sbin() {
         assert!(check_present("no-such-cmd-x|sh"));
         assert!(!check_present("no-such-cmd-x|no-such-cmd-y"));
+    }
+
+    #[test]
+    fn deb_check_reads_the_package_state() {
+        assert!(!check_present("deb=no-such-package-x"));
+        assert!(!check_present("deb:no-such-package-x"));
+        assert_eq!(check_present("deb=coreutils"), crate::deb_installed("coreutils"));
     }
 }

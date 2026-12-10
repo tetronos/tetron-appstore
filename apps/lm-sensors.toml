@@ -1,10 +1,17 @@
 id = "lm-sensors"
 name = "lm-sensors"
+bin = "sensors"
 check = "sensors"
-store = false
+category = "Dashboards"
+description = "Utilities to read temperature/voltage/fan sensors"
+homepage = "https://hwmon.wiki.kernel.org/lm_sensors"
+cli = true
 
 [install.pkg]
 apt = "lm-sensors"
 dnf = "lm_sensors"
 pacman = "lm_sensors"
 brew = ""
+
+[source]
+lists = ["tetron"]

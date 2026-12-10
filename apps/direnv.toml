@@ -1,10 +1,17 @@
 id = "direnv"
 name = "direnv"
+bin = "direnv"
 check = "direnv"
-store = false
+category = "Development"
+description = "Utility to set directory specific environment variables"
+homepage = "http://direnv.net/"
+cli = true
 
 [install.pkg]
 apt = "direnv"
 dnf = "direnv"
 pacman = "direnv"
 brew = "direnv"
+
+[source]
+lists = ["tetron"]

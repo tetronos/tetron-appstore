@@ -1,10 +1,17 @@
 id = "upower"
 name = "upower"
+bin = "upower"
 check = "upower"
-store = false
+category = "Miscellaneous"
+description = "Power and battery information (upower -i)"
+homepage = "https://upower.freedesktop.org/"
+cli = true
 
 [install.pkg]
 apt = "upower"
 dnf = "upower"
 pacman = "upower"
 brew = ""
+
+[source]
+lists = ["tetron"]

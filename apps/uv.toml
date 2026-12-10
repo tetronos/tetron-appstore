@@ -1,10 +1,23 @@
 id = "uv"
 name = "uv"
+bin = "uv"
 check = "uv"
-store = false
+category = "Development"
+description = "An extremely fast Python package and project manager"
+homepage = "https://github.com/astral-sh/uv"
+cli = true
 
 [install.pkg]
 apt = ""
 dnf = "uv"
 pacman = "uv"
 brew = "uv"
+
+[install.recipe]
+install = "curl -LsSf https://astral.sh/uv/install.sh | sh"
+method = "script"
+os = ["linux", "macos"]
+verified = true
+
+[source]
+lists = ["tetron"]

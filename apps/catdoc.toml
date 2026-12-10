@@ -1,10 +1,17 @@
 id = "catdoc"
 name = "catdoc"
+bin = "catdoc"
 check = "catdoc"
-store = false
+category = "Productivity"
+description = "Text extractor for MS-Office files"
+homepage = "http://www.wagner.pp.ru/~vitus/software/catdoc/"
+cli = true
 
 [install.pkg]
 apt = "catdoc"
 dnf = "catdoc"
 pacman = "catdoc"
 brew = ""
+
+[source]
+lists = ["tetron"]

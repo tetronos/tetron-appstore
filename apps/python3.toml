@@ -1,10 +1,16 @@
 id = "python3"
 name = "python3"
+bin = "python3"
 check = "python3"
-store = false
+category = "Development"
+description = "Interactive high-level object-oriented language (default python3 version)"
+homepage = "https://www.python.org/"
 
 [install.pkg]
 apt = "python3"
 dnf = "python3"
 pacman = "python"
 brew = ""
+
+[source]
+lists = ["tetron"]

@@ -1,10 +1,16 @@
 id = "iftop"
 name = "iftop"
+bin = "iftop"
 check = "iftop"
-store = false
+category = "Dashboards"
+description = "Displays bandwidth usage information on an network interface"
+homepage = "http://www.ex-parrot.com/~pdw/iftop/"
 
 [install.pkg]
 apt = "iftop"
 dnf = "iftop"
 pacman = "iftop"
 brew = "iftop"
+
+[source]
+lists = ["tetron"]

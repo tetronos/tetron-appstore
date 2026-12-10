@@ -1,10 +1,17 @@
 id = "qemu-utils"
 name = "qemu-utils"
+bin = "qemu-img"
 check = "qemu-img"
-store = false
+category = "Docker/LXC/K8s"
+description = "QEMU utilities"
+homepage = "http://www.qemu.org/"
+cli = true
 
 [install.pkg]
 apt = "qemu-utils"
 dnf = "qemu-img"
 pacman = "qemu-img"
 brew = "qemu"
+
+[source]
+lists = ["tetron"]

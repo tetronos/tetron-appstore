@@ -1,10 +1,16 @@
 id = "fbi"
 name = "fbi"
+bin = "fbi"
 check = "fbi"
-store = false
+category = "Multimedia"
+description = "Linux frame buffer image viewer"
+homepage = "https://www.kraxel.org/blog/linux/fbida/"
 
 [install.pkg]
 apt = "fbi"
 dnf = "fbida"
 pacman = "fbida"
 brew = ""
+
+[source]
+lists = ["tetron"]

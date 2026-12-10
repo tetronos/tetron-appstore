@@ -1,10 +1,17 @@
 id = "build-essential"
 name = "build-essential"
+bin = "gcc"
 check = "gcc"
-store = false
+category = "Development"
+description = "Compilers and tools to build C and C++ programs (gcc, g++, make)"
+homepage = "https://packages.debian.org/stable/build-essential"
+cli = true
 
 [install.pkg]
 apt = "build-essential"
 dnf = "gcc"
 pacman = "base-devel"
 brew = ""
+
+[source]
+lists = ["tetron"]
