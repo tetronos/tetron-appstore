@@ -365,7 +365,9 @@ class MigrationKeepsTheCatalog(Requirement):
     with its reason: a collection member's package names are the ones its
     suite line used (checked in containers), `tier` follows the collection,
     `sources` names each list once, and the order and header of the suite
-    lines.
+    lines. The proof holds for the first catalog (phase 1, on main); once the
+    collections change on purpose the test stays in the tree, skipped,
+    naming why.
     """
 
 

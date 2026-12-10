@@ -29,6 +29,10 @@ apps = [
   "wireplumber",
   "network-manager",
   "bluez",
+  "bluetui",
+  "wlctl",
+  "jolt",
+  "pulsemixer",
   "uv",
   "blueutil",
 ]
