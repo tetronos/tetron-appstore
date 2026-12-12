@@ -82,6 +82,16 @@ fn stamp_path(download: &Path) -> PathBuf {
     download.with_extension("json.checked")
 }
 
+/// Record that a check was made now. The data directory may not exist yet
+/// (a fresh account or a new image), so it is created first.
+fn stamp(download: &Path) -> std::io::Result<()> {
+    let p = stamp_path(download);
+    if let Some(dir) = p.parent() {
+        std::fs::create_dir_all(dir)?;
+    }
+    std::fs::File::create(p).map(|_| ())
+}
+
 static NEWER: AtomicBool = AtomicBool::new(false);
 
 /// Whether a catalog with a newer schema major was seen and left out
@@ -202,7 +212,7 @@ fn sources() -> Vec<Origin> {
 /// (ASCLI-002). Returns the number of apps, or why the current copy stays.
 pub fn update() -> Result<usize, String> {
     let download = download_path().ok_or("no data directory")?;
-    if let Some(p) = std::fs::File::create(stamp_path(&download)).err() {
+    if let Err(p) = stamp(&download) {
         crate::log(&format!("catalog: could not stamp the update check ({p})"));
     }
     let mut why = String::from("no source");
@@ -242,6 +252,16 @@ pub fn due() -> bool {
 
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn stamp_creates_a_missing_data_directory() {
+        let d = std::env::temp_dir().join(format!("tcat-stamp-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&d);
+        let download = d.join("a").join("b").join("catalog.json");
+        stamp(&download).unwrap();
+        assert!(stamp_path(&download).exists());
+        let _ = std::fs::remove_dir_all(&d);
+    }
+
     use super::*;
 
     const APP: &str = r#"{"name":"x","bin":"x","category":"c","description":"d","homepage":"h"}"#;
