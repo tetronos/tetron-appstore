@@ -56,6 +56,10 @@ pub struct Store {
     status: String,
     /// The top row for the selected collection: chosen, apps missing.
     coll_line: String,
+    /// The list for the current sidebar entry and search: the screen asks for it several
+    /// times a frame, and filtering the whole catalog is the Store's main cost. Dropped
+    /// when the category, the search, the catalog or the collection state changes.
+    list: std::cell::RefCell<Option<(usize, String, Vec<&'static CatalogApp>)>>,
 }
 
 impl Default for Store {
@@ -66,7 +70,7 @@ impl Default for Store {
 
 impl Store {
     pub fn new() -> Self {
-        Store { categories: sides(), cat_index: 0, query: String::new(), selected: 0, scroll: 0, status: String::new(), coll_line: String::new() }
+        Store { categories: sides(), cat_index: 0, query: String::new(), selected: 0, scroll: 0, status: String::new(), coll_line: String::new(), list: Default::default() }
     }
 
     /// Show `msg` on row 0 instead of the app count.
@@ -98,6 +102,7 @@ impl Store {
     /// Re-read the selected collection's state (after an install or remove).
     pub fn refresh_collection(&mut self) {
         self.coll_line = self.collection().map(crate::collection::summary).unwrap_or_default();
+        self.list_changed();
     }
 
     fn side_changed(&mut self) {
@@ -110,7 +115,16 @@ impl Store {
     /// apps whose shown lists match NAME (WMCAT-010); the other words search
     /// names and descriptions.
     pub fn filtered(&self) -> Vec<&'static CatalogApp> {
-        filter(&self.categories[self.cat_index], &self.query)
+        let mut l = self.list.borrow_mut();
+        // Keyed by what the list depends on, so a change of either always shows.
+        if !l.as_ref().is_some_and(|(i, q, _)| *i == self.cat_index && *q == self.query) {
+            *l = Some((self.cat_index, self.query.clone(), filter(&self.categories[self.cat_index], &self.query)));
+        }
+        l.as_ref().map(|(_, _, v)| v.clone()).unwrap_or_default()
+    }
+
+    fn list_changed(&self) {
+        *self.list.borrow_mut() = None;
     }
 
     pub fn selected_app(&self) -> Option<&'static CatalogApp> {
@@ -161,6 +175,7 @@ impl Store {
     }
 
     fn reset_list(&mut self) {
+        self.list_changed();
         self.selected = 0;
         self.scroll = 0;
     }
@@ -352,7 +367,7 @@ impl Store {
 /// A to Z. An app's `also_in` categories count too.
 pub fn sides() -> Vec<Side> {
     let mut cats: Vec<String> = Vec::new();
-    for c in catalog::catalog().iter().filter(|c| catalog::runs_on_current_os(&c.name)) {
+    for c in catalog::catalog().iter().filter(|c| catalog::runs_here(c)) {
         for cat in std::iter::once(&c.category).chain(&c.also_in) {
             if !cats.contains(cat) {
                 cats.push(cat.clone());
@@ -386,7 +401,7 @@ pub fn filter(side: &Side, query: &str) -> Vec<&'static CatalogApp> {
     catalog::catalog()
         .iter()
         .filter(|c| {
-            catalog::runs_on_current_os(&c.name)
+            catalog::runs_here(c)
                 && match side {
                     Side::Category(cat) => cat == "All" || c.in_category(cat),
                     Side::Collection(_) => members.iter().any(|m| *m == c.id || *m == c.name),
@@ -502,6 +517,27 @@ mod tests {
 
     fn with_releases() -> &'static CatalogApp {
         catalog::catalog().iter().find(|a| catalog::releases_url(a).is_some() && a.name.len() > 5).unwrap()
+    }
+
+    #[test]
+    fn the_cached_list_follows_the_search_and_the_category() {
+        let mut st = Store::new();
+        let all = st.filtered().len();
+        assert_eq!(st.filtered().len(), all, "asked twice, same list");
+        for c in "terminal".chars() {
+            st.type_char(c);
+        }
+        let narrowed = st.filtered().len();
+        assert!(narrowed < all && narrowed > 0, "typing narrows the list");
+        assert_eq!(st.filtered().len(), filter(&Side::Category("All".into()), "terminal").len(), "same as an uncached filter");
+        for _ in 0.."terminal".len() {
+            st.backspace();
+        }
+        assert_eq!(st.filtered().len(), all, "deleting the search brings the list back");
+        // A category chosen without going through a Store method (as the tests below do) is seen.
+        let cat = st.categories.iter().position(|c| *c != Side::Category("All".into()) && matches!(c, Side::Category(_))).unwrap();
+        st.cat_index = cat;
+        assert_eq!(st.filtered().len(), filter(&st.categories[cat], "").len());
     }
 
     #[test]

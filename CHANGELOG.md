@@ -4,6 +4,10 @@ All notable changes to tetron-appstore. The version follows the tetron core mino
 
 ## [Unreleased]
 
+### Fixed
+- The Store no longer redraws four times a second while nothing happens. It rebuilt and compared the whole screen on every 250 ms wait, and each build filtered the catalog three times, each filter searching the catalog by name once per app. Idle CPU on an Atom N450 netbook: 29.5% of a core before, 0.1% after; 40 Down keys 3.4 s of CPU before, 0.05 s after.
+- The catalog loader no longer builds a full JSON tree of the catalog twice to check it (a syntax check and the schema number). Store memory (RSS): 15.9 MB before, 9.6 MB after.
+
 ## [0.15.6] — 2026-12-12
 
 ### Fixed

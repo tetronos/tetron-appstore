@@ -220,7 +220,7 @@ pub fn run(args: &[String]) -> i32 {
 /// The app called `name` (its name, id or command, any case) that runs here.
 pub fn find_app(name: &str) -> Option<&'static CatalogApp> {
     let n = name.to_lowercase();
-    let here = || catalog::catalog().iter().filter(|a| catalog::runs_on_current_os(&a.name));
+    let here = || catalog::catalog().iter().filter(|a| catalog::runs_here(a));
     here().find(|a| a.name.to_lowercase() == n || a.id.to_lowercase() == n).or_else(|| here().find(|a| a.bin.to_lowercase() == n))
 }
 
@@ -415,7 +415,7 @@ mod tests {
 
     #[test]
     fn find_app_by_name_id_or_command() {
-        let a = catalog::catalog().iter().find(|a| catalog::runs_on_current_os(&a.name) && !a.id.is_empty()).unwrap();
+        let a = catalog::catalog().iter().find(|a| catalog::runs_here(a) && !a.id.is_empty()).unwrap();
         assert_eq!(find_app(&a.name.to_uppercase()).map(|x| &x.name), Some(&a.name));
         assert_eq!(find_app(&a.id).map(|x| &x.name), Some(&a.name));
     }
