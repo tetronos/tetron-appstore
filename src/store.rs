@@ -488,12 +488,20 @@ pub fn tested_line(app: &CatalogApp) -> Option<String> {
 
 #[cfg(test)]
 mod tests {
+    /// Tests that set TETRON_CATALOG_TETRONOS, or compare lists across calls, take this
+    /// so the variable does not change under them.
+    static ENV_LOCK: std::sync::Mutex<()> = std::sync::Mutex::new(());
+    fn env_guard() -> std::sync::MutexGuard<'static, ()> {
+        ENV_LOCK.lock().unwrap_or_else(|e| e.into_inner())
+    }
+
     use super::*;
 
     /// ASCAT-031: TetronOS follows All; the metapackages show only on TetronOS;
     /// tetron-browser is in TetronOS and Web.
     #[test]
     fn tetronos_category_follows_all() {
+        let _env = env_guard();
         let in_cat = |st: &mut Store, cat: &str| -> Vec<String> {
             st.cat_index = st.categories.iter().position(|c| *c == Side::Category(cat.into())).expect(cat);
             st.filtered().iter().map(|a| a.name.clone()).collect()
@@ -521,21 +529,23 @@ mod tests {
 
     #[test]
     fn the_cached_list_follows_the_search_and_the_category() {
+        // Another test sets TETRON_CATALOG_TETRONOS, which changes what is listed: hold off.
+        let _env = env_guard();
+        let all = Side::Category("All".into());
         let mut st = Store::new();
-        let all = st.filtered().len();
-        assert_eq!(st.filtered().len(), all, "asked twice, same list");
+        assert_eq!(st.filtered().len(), filter(&all, "").len());
         for c in "terminal".chars() {
             st.type_char(c);
         }
         let narrowed = st.filtered().len();
-        assert!(narrowed < all && narrowed > 0, "typing narrows the list");
-        assert_eq!(st.filtered().len(), filter(&Side::Category("All".into()), "terminal").len(), "same as an uncached filter");
+        assert!(narrowed > 0 && narrowed < filter(&all, "").len(), "typing narrows the list");
+        assert_eq!(narrowed, filter(&all, "terminal").len(), "same as an uncached filter");
         for _ in 0.."terminal".len() {
             st.backspace();
         }
-        assert_eq!(st.filtered().len(), all, "deleting the search brings the list back");
+        assert_eq!(st.filtered().len(), filter(&all, "").len(), "deleting the search brings the list back");
         // A category chosen without going through a Store method (as the tests below do) is seen.
-        let cat = st.categories.iter().position(|c| *c != Side::Category("All".into()) && matches!(c, Side::Category(_))).unwrap();
+        let cat = st.categories.iter().position(|c| *c != all && matches!(c, Side::Category(_))).unwrap();
         st.cat_index = cat;
         assert_eq!(st.filtered().len(), filter(&st.categories[cat], "").len());
     }
