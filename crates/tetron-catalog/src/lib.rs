@@ -332,14 +332,21 @@ pub struct Catalog {
 
 /// The schema major of a catalog document, if it has one.
 pub fn schema_major(text: &str) -> Option<u64> {
-    let v = serde_json::from_str::<serde_json::Value>(text).ok()?.get("schema")?.clone();
+    // Only the one field is kept; the rest of the document is skipped as it is read, not
+    // built into a tree (a tree of the whole catalog is several megabytes of heap).
+    #[derive(serde::Deserialize)]
+    struct Head {
+        schema: Option<serde_json::Value>,
+    }
+    let v = serde_json::from_str::<Head>(text).ok()?.schema?;
     v.as_u64().or_else(|| v.as_str()?.split('.').next()?.parse().ok())
 }
 
 /// Parse and check a catalog document: it parses, its schema major is
 /// [`SCHEMA`], it has apps, and its suite list has rows. `Err` says why not.
 pub fn parse(text: &str) -> Result<Catalog, String> {
-    serde_json::from_str::<serde_json::Value>(text).map_err(|e| format!("not a catalog ({e})"))?;
+    // Valid JSON, checked without building a tree of it.
+    serde_json::from_str::<serde::de::IgnoredAny>(text).map_err(|e| format!("not a catalog ({e})"))?;
     let schema = schema_major(text).ok_or("no schema number")?;
     if schema != SCHEMA as u64 {
         return Err(format!("schema {schema}, this tetron-wm reads {SCHEMA}"));
@@ -584,6 +591,12 @@ pub fn releases_url(app: &CatalogApp) -> Option<String> {
 /// operating systems that exclude this one and no package for this OS exists.
 pub fn runs_on_current_os(name: &str) -> bool {
     let Some(a) = catalog().iter().find(|a| a.name == name) else { return true };
+    runs_here(a)
+}
+
+/// [`runs_on_current_os`] for an app already in hand: no search of the catalog by
+/// name (a filter over the whole catalog was quadratic through that search).
+pub fn runs_here(a: &CatalogApp) -> bool {
     if a.only_on == "tetronos" && !on_tetronos() {
         return false;
     }
