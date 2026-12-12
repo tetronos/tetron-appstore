@@ -4,6 +4,11 @@ All notable changes to tetron-appstore. The version follows the tetron core mino
 
 ## [Unreleased]
 
+## [0.15.6] — 2026-12-12
+
+### Fixed
+- The daily catalog update creates the data directory before writing its check stamp. On a fresh account or image the stamp failed with a log line at every start and the check was not remembered.
+
 ## [0.15.5] — 2026-12-09
 
 ### Added
