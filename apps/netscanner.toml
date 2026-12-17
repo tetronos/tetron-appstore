@@ -4,6 +4,7 @@ bin = "netscanner"
 category = "Dashboards"
 description = "Network scanner"
 homepage = "https://github.com/Chleba/netscanner"
+needs_root = true
 
 [install.recipe]
 install = "brew install netscanner"

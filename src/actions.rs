@@ -95,6 +95,7 @@ pub fn activate(t: &mut impl Suspend, app: &CatalogApp) -> String {
             let script = format!("{} --help; printf '\\nPress Enter to return to the Store '; read _", sh_quote(&app.bin));
             run_here(t, "sh", &["-lc".into(), script])
         }
+        (true, false) if app.needs_root => run_here(t, "sh", &["-c".into(), tetron_catalog::root_script(&app.name, &app.bin, &[])]),
         (true, false) => run_here(t, &app.bin, &[]),
     };
     match (r, installed) {

@@ -4,6 +4,7 @@ bin = "oryx"
 category = "Dashboards"
 description = "A TUI for sniffing network traffic using eBPF"
 homepage = "https://github.com/pythops/oryx"
+needs_root = true
 
 [source]
 lists = ["awesome-tuis", "terminaltrove", "tetron"]

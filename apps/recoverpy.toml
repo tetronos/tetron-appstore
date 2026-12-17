@@ -4,6 +4,7 @@ bin = "recoverpy"
 category = "Miscellaneous"
 description = "A TUI to recover overwritten or deleted data."
 homepage = "https://github.com/PabloLec/recoverpy"
+needs_root = true
 
 [install.recipe]
 install = "brew install recoverpy"

@@ -4,6 +4,7 @@ bin = "framework-tool-tui"
 category = "Dashboards"
 description = "TUI for controlling and monitoring Framework Computers hardware built in Rust"
 homepage = "https://github.com/grouzen/framework-tool-tui"
+needs_root = true
 
 [install.recipe]
 install = "brew install framework-tool-tui"

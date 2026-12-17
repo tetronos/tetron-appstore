@@ -5,6 +5,7 @@ check = "iotop-c"
 category = "Dashboards"
 description = "Simple top-like I/O monitor (implemented in C)"
 homepage = "https://github.com/Tomas-M/iotop"
+needs_root = true
 
 [install.pkg]
 apt = "iotop-c"

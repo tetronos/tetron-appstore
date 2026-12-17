@@ -5,6 +5,7 @@ check = "iftop"
 category = "Dashboards"
 description = "Displays bandwidth usage information on an network interface"
 homepage = "http://www.ex-parrot.com/~pdw/iftop/"
+needs_root = true
 
 [install.pkg]
 apt = "iftop"

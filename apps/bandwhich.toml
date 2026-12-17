@@ -4,6 +4,7 @@ bin = "bandwhich"
 category = "Dashboards"
 description = "Terminal bandwidth utilization tool"
 homepage = "https://github.com/imsnif/bandwhich"
+needs_root = true
 
 [install.recipe]
 install = "brew install bandwhich"

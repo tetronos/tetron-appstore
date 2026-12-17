@@ -22,6 +22,7 @@
     "cli": {"type": "boolean"},
     "requires_cwd": {"type": "boolean"},
     "needs_url": {"type": "boolean"},
+    "needs_root": {"type": "boolean"},
     "group": {"enum": ["apps", "gui", "services"]},
     "store": {"type": "boolean"},
     "notes": {
