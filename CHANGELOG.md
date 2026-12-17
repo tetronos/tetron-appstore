@@ -4,6 +4,8 @@ All notable changes to tetron-appstore. The version follows the tetron core mino
 
 ## [Unreleased]
 
+## [0.15.9] — 2026-12-17
+
 ### Added
 - Apps that only work as root (iftop, nethogs, powertop, cfdisk, termshark and 15 more) are marked with `needs_root`. The Store starts them with sudo, or doas, and keeps an error on the screen until Enter; before, they quit at once.
 
