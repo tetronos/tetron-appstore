@@ -6,5 +6,6 @@ exclude = [
   "iconicfonts",    # patched-font collection, not a runnable app
   "learnbyexample", # collection of separate tutorial apps, no single binary
   "carbonyl",       # Chromium in the terminal; tetron-browser covers the web
+  "helm",           # a timer with the command of Kubernetes Helm, often in the same directory
   "dua-cli",        # same app as dua (command dua)
 ]
