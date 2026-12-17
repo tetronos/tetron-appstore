@@ -4,6 +4,7 @@ bin = "bpftop"
 category = "Dashboards"
 description = "Dynamic real-time view of running eBPF programs."
 homepage = "https://github.com/jfernandez/bpftop"
+needs_root = true
 
 [install.recipe]
 install = "brew install bpftop"

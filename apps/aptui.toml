@@ -4,6 +4,7 @@ bin = "aptui"
 category = "Miscellaneous"
 description = "A TUI package manager for APT-based Linux distributions."
 homepage = "https://github.com/mexirica/aptui"
+needs_root = true
 
 [install.release]
 repo = "mexirica/aptui"

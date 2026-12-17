@@ -4,6 +4,7 @@ bin = "cgdisk"
 category = "Miscellaneous"
 description = "TUI partition editor for manipulating GUID partition tables, and modeled after cfdisk"
 homepage = "https://www.rodsbooks.com/gdisk/cgdisk-walkthrough.html"
+needs_root = true
 
 [install.recipe]
 install = "brew install gptfdisk"

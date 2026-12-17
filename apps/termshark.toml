@@ -4,6 +4,7 @@ bin = "termshark"
 category = "Miscellaneous"
 description = "Terminal UI for tshark"
 homepage = "https://github.com/gcla/termshark"
+needs_root = true
 
 [install.recipe]
 install = "brew install termshark"

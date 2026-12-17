@@ -42,6 +42,9 @@ pub struct CatalogApp {
     /// as w3m). A bare launch gets the configured `web_home` as its argument.
     #[serde(default)]
     pub needs_url: bool,
+    /// The app does not work for a normal user: start it with [`root_script`] (ASCAT-033).
+    #[serde(default)]
+    pub needs_root: bool,
     /// Alternate launch variants of this app (e.g. a "skip permissions" flavor
     /// of an AI coding agent), each surfaced as its own extra launcher entry
     /// when the app is installed. Empty for most apps.
@@ -683,6 +686,32 @@ pub fn needs_url(command: &str) -> bool {
     catalog().iter().any(|c| c.needs_url && c.bin.eq_ignore_ascii_case(base))
 }
 
+/// Whether a bare launch of `command` (a name or a path) needs root (ASCAT-033).
+pub fn needs_root(command: &str) -> bool {
+    let base = command.rsplit('/').next().unwrap_or(command);
+    catalog().iter().any(|c| c.needs_root && c.bin.eq_ignore_ascii_case(base))
+}
+
+/// The shell script that runs `command` as root (ASCAT-033), for `sh -c`. `name` is the
+/// app's name for the messages.
+pub fn root_script(name: &str, command: &str, args: &[String]) -> String {
+    let q = |s: &str| format!("'{}'", s.replace('\'', "'\\''"));
+    let args: String = args.iter().map(|a| format!(" {}", q(a))).collect();
+    format!(
+        r#"n={name}; c={command}; PATH="$PATH:/usr/sbin:/sbin"; p=$(command -v -- "$c") || p=$c
+if [ "$(id -u)" -eq 0 ] || [ -u "$p" ] || getcap "$p" 2>/dev/null | grep -q .; then as=
+elif command -v sudo >/dev/null; then as=sudo
+elif command -v doas >/dev/null; then as=doas
+else printf '%s needs administrator rights, and neither sudo nor doas is installed.\nPress Enter to close. ' "$n"; read -r _; exit 1; fi
+[ -z "$as" ] || printf '%s needs administrator rights. %s may ask for your password.\n' "$n" "$as"
+$as "$p"{args}; s=$?
+case $s in 0|130) ;; *) printf '\n%s ended with an error (exit %s). Press Enter to close. ' "$n" "$s"; read -r _ ;; esac
+exit $s"#,
+        name = q(name),
+        command = q(command),
+    )
+}
+
 /// Cached set of `$PATH` executable names. `None` until first use; replaced by
 /// [`refresh_installed`] after an install so newly-added binaries are detected
 /// without restarting the daemon.
@@ -773,6 +802,61 @@ pub fn add_user_bin_to_path() {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// ASCAT-033: the script with stand-ins for id, sudo and the app.
+    #[cfg(unix)]
+    #[test]
+    fn root_script_runs_the_app_with_sudo() {
+        use std::os::unix::fs::PermissionsExt;
+        let root = std::env::temp_dir().join(format!("tetron-catalog-root-{}", std::process::id()));
+        let exe = |dir: &std::path::Path, name: &str, body: &str, mode: u32| {
+            std::fs::create_dir_all(dir).unwrap();
+            std::fs::write(dir.join(name), format!("#!/bin/sh\n{body}\n")).unwrap();
+            std::fs::set_permissions(dir.join(name), std::fs::Permissions::from_mode(mode)).unwrap();
+        };
+        let (base, with_sudo, with_doas, as_root) = (root.join("base"), root.join("sudo"), root.join("doas"), root.join("root"));
+        exe(&base, "id", "echo 1000", 0o755);
+        exe(&base, "grep", "exit 1", 0o755);
+        exe(&base, "my app", "echo \"ran:$0:$*\"", 0o755);
+        exe(&base, "broken", "exit 3", 0o755);
+        exe(&with_sudo, "sudo", "echo sudo; exec \"$@\"", 0o755);
+        exe(&with_doas, "doas", "echo doas; exec \"$@\"", 0o755);
+        exe(&as_root, "id", "echo 0", 0o755);
+        // PATH is set inside the script's shell so /usr/sbin, which it adds, is the only system one.
+        let run = |dirs: &[&std::path::Path], cmd: &str, args: &[&str]| {
+            let args: Vec<String> = args.iter().map(|a| a.to_string()).collect();
+            let script = root_script("It's", cmd, &args).replace(":/usr/sbin:/sbin", "");
+            let o = std::process::Command::new("/bin/sh")
+                .args(["-c", &script])
+                .env("PATH", std::env::join_paths(dirs).unwrap())
+                .stdin(std::process::Stdio::null())
+                .output()
+                .unwrap();
+            (o.status.code(), String::from_utf8_lossy(&o.stdout).into_owned())
+        };
+        let app = base.join("my app").display().to_string();
+        let (code, out) = run(&[&with_sudo, &with_doas, &base], "my app", &["a b", "c'd"]);
+        assert_eq!(code, Some(0), "{out}");
+        assert!(out.contains("It's needs administrator rights. sudo may ask"), "{out}");
+        assert!(out.ends_with(&format!("sudo\nran:{app}:a b c'd\n")), "the full path, no pause after success: {out}");
+        assert!(run(&[&with_doas, &base], "my app", &[]).1.contains("doas\nran:"));
+        let (code, out) = run(&[&as_root, &with_sudo, &base], "my app", &[]);
+        assert_eq!((code, out.as_str()), (Some(0), format!("ran:{app}:\n").as_str()), "root runs it directly");
+        let (code, out) = run(&[&with_sudo, &base], "broken", &[]);
+        assert!(code == Some(3) && out.contains("It's ended with an error (exit 3). Press Enter"), "{out}");
+        let (code, out) = run(&[&base], "my app", &[]);
+        assert!(code == Some(1) && out.contains("neither sudo nor doas"), "{out}");
+        std::fs::set_permissions(base.join("my app"), std::fs::Permissions::from_mode(0o4755)).unwrap();
+        assert!(!run(&[&with_sudo, &base], "my app", &[]).1.contains("sudo"), "setuid needs no sudo");
+        std::fs::remove_dir_all(&root).unwrap();
+    }
+
+    #[test]
+    fn needs_root_is_by_command() {
+        assert!(needs_root("iftop") && needs_root("/usr/sbin/iftop"));
+        assert!(!needs_root("htop") && !needs_root("no-such-app"));
+        assert!(catalog().iter().all(|a| !(a.needs_root && a.cli)), "a command-line tool gets its help and a shell");
+    }
 
     /// ASCAT-032: a command in a `not_in` directory is another program, unless a copy
     /// elsewhere comes first on PATH.

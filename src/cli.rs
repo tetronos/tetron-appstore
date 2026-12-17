@@ -326,7 +326,13 @@ fn launch(rest: &[String]) -> i32 {
     if !a.launchable() {
         return fail(false, &format!("{} has no command to launch", a.name));
     }
-    match Command::new(&a.bin).args(&rest[1..]).status() {
+    let mut c = Command::new(if a.needs_root { "sh" } else { a.bin.as_str() });
+    if a.needs_root {
+        c.args(["-c", &catalog::root_script(&a.name, &a.bin, &rest[1..])]);
+    } else {
+        c.args(&rest[1..]);
+    }
+    match c.status() {
         Ok(s) => s.code().unwrap_or(1),
         Err(e) => fail(false, &format!("{}: {e}", a.bin)),
     }

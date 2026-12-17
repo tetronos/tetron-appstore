@@ -1336,6 +1336,7 @@
    "description": "Terminal bandwidth utilization tool",
    "homepage": "https://github.com/imsnif/bandwhich",
    "releases": true,
+   "needs_root": true,
    "recipe": {
     "install": "brew install bandwhich",
     "method": "brew",
@@ -1527,6 +1528,7 @@
    "description": "Dynamic real-time view of running eBPF programs.",
    "homepage": "https://github.com/jfernandez/bpftop",
    "releases": true,
+   "needs_root": true,
    "recipe": {
     "install": "brew install bpftop",
     "method": "brew",
@@ -1870,6 +1872,7 @@
    "description": "root level Ncurses interface for sysdig, Linux system exploration and troubleshooting tool with first class support for containers",
    "homepage": "https://github.com/draios/sysdig",
    "releases": true,
+   "needs_root": true,
    "recipe": {
     "install": "brew install sysdig",
     "method": "brew",
@@ -2426,6 +2429,7 @@
    "description": "TUI for controlling and monitoring Framework Computers hardware built in Rust",
    "homepage": "https://github.com/grouzen/framework-tool-tui",
    "releases": true,
+   "needs_root": true,
    "recipe": {
     "install": "brew install framework-tool-tui",
     "method": "brew",
@@ -3073,6 +3077,7 @@
    "category": "Dashboards",
    "description": "Displays bandwidth usage information on an network interface",
    "homepage": "http://www.ex-parrot.com/~pdw/iftop/",
+   "needs_root": true,
    "pkg": {
     "apt": "iftop",
     "dnf": "iftop",
@@ -3097,6 +3102,7 @@
    "category": "Dashboards",
    "description": "Simple top-like I/O monitor (implemented in C)",
    "homepage": "https://github.com/Tomas-M/iotop",
+   "needs_root": true,
    "pkg": {
     "apt": "iotop-c",
     "dnf": "iotop-c"
@@ -3615,6 +3621,7 @@
    "category": "Dashboards",
    "description": "'net top' tool",
    "homepage": "https://github.com/raboof/nethogs",
+   "needs_root": true,
    "recipe": {
     "install": "brew install nethogs",
     "method": "brew",
@@ -3668,6 +3675,7 @@
    "category": "Dashboards",
    "description": "Network scanner",
    "homepage": "https://github.com/Chleba/netscanner",
+   "needs_root": true,
    "recipe": {
     "install": "brew install netscanner",
     "method": "brew",
@@ -3822,6 +3830,7 @@
    "description": "A TUI for sniffing network traffic using eBPF",
    "homepage": "https://github.com/pythops/oryx",
    "releases": true,
+   "needs_root": true,
    "pkg": {
     "pacman": "oryx"
    },
@@ -3974,6 +3983,7 @@
    "category": "Dashboards",
    "description": "Diagnose issues with power consumption and management",
    "homepage": "https://github.com/fenrus75/powertop",
+   "needs_root": true,
    "pkg": {
     "apt": "powertop",
     "dnf": "powertop",
@@ -4362,6 +4372,7 @@
    "description": "A cross-platform network monitoring tool with deep packet inspection",
    "homepage": "https://github.com/domcyrus/rustnet",
    "releases": true,
+   "needs_root": true,
    "recipe": {
     "install": "brew install rustnet",
     "method": "brew",
@@ -5031,6 +5042,7 @@
    "description": "Terminal UI for ufw",
    "homepage": "https://github.com/peltho/tufw",
    "releases": true,
+   "needs_root": true,
    "recipe": {
     "install": "go install github.com/peltho/tufw@latest",
     "method": "go",
@@ -18657,6 +18669,7 @@
    "description": "A TUI package manager for APT-based Linux distributions.",
    "homepage": "https://github.com/mexirica/aptui",
    "releases": true,
+   "needs_root": true,
    "recipe": {
     "install": "go install github.com/mexirica/aptui@latest",
     "method": "go",
@@ -19442,6 +19455,7 @@
    "category": "Miscellaneous",
    "description": "TUI partition editor included in util-linux",
    "homepage": "https://github.com/util-linux/util-linux",
+   "needs_root": true,
    "recipe": {
     "install": "brew install util-linux",
     "method": "brew",
@@ -19469,6 +19483,7 @@
    "category": "Miscellaneous",
    "description": "TUI partition editor for manipulating GUID partition tables, and modeled after cfdisk",
    "homepage": "https://www.rodsbooks.com/gdisk/cgdisk-walkthrough.html",
+   "needs_root": true,
    "recipe": {
     "install": "brew install gptfdisk",
     "method": "brew",
@@ -23595,6 +23610,7 @@
    "category": "Miscellaneous",
    "description": "A TUI to recover overwritten or deleted data.",
    "homepage": "https://github.com/PabloLec/recoverpy",
+   "needs_root": true,
    "recipe": {
     "install": "brew install recoverpy",
     "method": "brew",
@@ -24557,6 +24573,7 @@
    "description": "Terminal UI for tshark",
    "homepage": "https://github.com/gcla/termshark",
    "releases": true,
+   "needs_root": true,
    "recipe": {
     "install": "brew install termshark",
     "method": "brew",
@@ -24988,6 +25005,7 @@
    "category": "Miscellaneous",
    "description": "Something between a CLI and a GUI way of downloading TUIs/CLIs",
    "homepage": "https://github.com/Gcat101/tui-shop",
+   "needs_root": true,
    "recipe": {
     "install": "git clone https://github.com/Gcat101/tui-shop.git && cd tui-shop && chmod +x ./install.sh && sudo ./install.sh",
     "method": "script",
@@ -25157,6 +25175,7 @@
    "description": "Terminal UI for WireGuard and OpenVPN with real-time telemetry, leak detection, and kill switch.",
    "homepage": "https://github.com/Harry-kp/vortix",
    "releases": true,
+   "needs_root": true,
    "recipe": {
     "install": "cargo install vortix",
     "method": "cargo",
@@ -25266,6 +25285,7 @@
    "description": "A TUI for a simple WireGuard VPN setup: peer management, QR codes, setup wizard.",
    "homepage": "https://github.com/andrianbdn/wg-cmd",
    "releases": true,
+   "needs_root": true,
    "recipe": {
     "install": "curl -SL https://github.com/andrianbdn/wg-cmd/releases/download/v0.1.7/wg-cmd-0.1.7-linux-amd64 -o /usr/local/bin/wg-cmd && chmod +x /usr/local/bin/wg-cmd",
     "method": "binary",

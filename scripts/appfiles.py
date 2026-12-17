@@ -20,7 +20,7 @@ COLLECTION_NAMES = ("tetron-wm-tools", "essentials", "recommended", "extras")
 
 # The layout of an app file: top-level keys, then tables, in this order.
 TOP = ("id", "aliases", "name", "bin", "check", "shares_bin", "not_in", "category", "also_in", "only_on", "description", "homepage", "license",
-       "cli", "requires_cwd", "needs_url", "group", "store")
+       "cli", "requires_cwd", "needs_url", "needs_root", "group", "store")
 TABLES = ("notes", "variants", "agent", "install", "source")
 SUB = {
     "notes": ("tip", "how"),

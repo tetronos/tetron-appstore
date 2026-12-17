@@ -4,6 +4,7 @@ bin = "nethogs"
 category = "Dashboards"
 description = "'net top' tool"
 homepage = "https://github.com/raboof/nethogs"
+needs_root = true
 
 [install.recipe]
 install = "brew install nethogs"

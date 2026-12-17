@@ -4,6 +4,7 @@ bin = "rustnet"
 category = "Dashboards"
 description = "A cross-platform network monitoring tool with deep packet inspection"
 homepage = "https://github.com/domcyrus/rustnet"
+needs_root = true
 
 [install.recipe]
 install = "brew install rustnet"

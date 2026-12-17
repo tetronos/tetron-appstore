@@ -5,6 +5,7 @@ check = "powertop"
 category = "Dashboards"
 description = "Diagnose issues with power consumption and management"
 homepage = "https://github.com/fenrus75/powertop"
+needs_root = true
 
 [install.pkg]
 apt = "powertop"

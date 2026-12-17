@@ -4,6 +4,7 @@ bin = "tui-shop"
 category = "Miscellaneous"
 description = "Something between a CLI and a GUI way of downloading TUIs/CLIs"
 homepage = "https://github.com/Gcat101/tui-shop"
+needs_root = true
 
 [install.recipe]
 install = "git clone https://github.com/Gcat101/tui-shop.git && cd tui-shop && chmod +x ./install.sh && sudo ./install.sh"

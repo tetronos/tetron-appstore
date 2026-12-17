@@ -37,7 +37,7 @@ class AppDescriptionFields(Requirement):
     runs), `check` (how the suite installer tells it is present when that is
     not `bin`: a command on PATH, `a|b` for alternatives, `font=NAME`,
     `consolefonts` or `deb:NAME`), `shares_bin` (ASCAT-021), `not_in` (ASCAT-032), `category`, `description`, `homepage`, `license`,
-    `cli`, `requires_cwd`, `needs_url`, `group` (`apps`, `gui` or
+    `cli`, `requires_cwd`, `needs_url`, `needs_root` (ASCAT-033), `group` (`apps`, `gui` or
     `services`), `store` (false for a collection member not shown as a Store
     app; such a file needs only `name`), `[notes]` (`tip`; `how`, what the
     suite installer's method does), `[variants]` and `[agent]`.
@@ -413,4 +413,20 @@ class SameNameProgram(Requirement):
     installs under another command names that command in `bin` instead. The
     field is optional and goes into the catalog entry; older clients ignore it
     (ASCAT-013).
+    """
+
+
+class NeedsRoot(Requirement):
+    """REQUIREMENT-ID: ASCAT-033
+
+    Depends on ASCAT-003. `needs_root = true` marks a full-screen app that does
+    not work for a normal user: it exits, or what it is for needs root. An app
+    that only shows more as root is not marked, nor one that asks for the rights
+    itself. The Store and tetron-wm start a marked app with `root_script` of the
+    tetron-catalog library: it says that the app needs administrator rights and
+    runs it with sudo, else doas, by its full path (sudo may reset PATH). It runs
+    the app directly for root, and when the program is setuid or has file
+    capabilities. An app that ends with an error keeps its message on the screen
+    until Enter; without sudo and doas the script says so. The field is optional
+    and older clients ignore it (ASCAT-013).
     """

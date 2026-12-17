@@ -4,6 +4,7 @@ bin = "tufw"
 category = "Dashboards"
 description = "Terminal UI for ufw"
 homepage = "https://github.com/peltho/tufw"
+needs_root = true
 
 [install.recipe]
 install = "go install github.com/peltho/tufw@latest"
