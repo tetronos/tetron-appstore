@@ -29080,29 +29080,6 @@
    ]
   },
   {
-   "id": "helm",
-   "name": "helm",
-   "bin": "helm",
-   "category": "Productivity",
-   "description": "A minimalistic & customizable pomodoro-like timer for your terminal",
-   "homepage": "https://github.com/0xjuanma/helm",
-   "releases": true,
-   "recipe": {
-    "install": "brew install 0xjuanma/tap/helm",
-    "method": "brew",
-    "verified": true,
-    "os": [
-     "macos",
-     "linux"
-    ]
-   },
-   "tier": "optional",
-   "sources": [
-    "awesome-tuis",
-    "tetron"
-   ]
-  },
-  {
    "id": "hexowl",
    "name": "hexowl",
    "bin": "hexowl",
