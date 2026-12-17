@@ -36,7 +36,7 @@ class AppDescriptionFields(Requirement):
     An app file describes the app with `name`, `bin` (the command it
     runs), `check` (how the suite installer tells it is present when that is
     not `bin`: a command on PATH, `a|b` for alternatives, `font=NAME`,
-    `consolefonts` or `deb:NAME`), `shares_bin` (ASCAT-021), `category`, `description`, `homepage`, `license`,
+    `consolefonts` or `deb:NAME`), `shares_bin` (ASCAT-021), `not_in` (ASCAT-032), `category`, `description`, `homepage`, `license`,
     `cli`, `requires_cwd`, `needs_url`, `group` (`apps`, `gui` or
     `services`), `store` (false for a collection member not shown as a Store
     app; such a file needs only `name`), `[notes]` (`tip`; `how`, what the
@@ -397,4 +397,20 @@ class TetronosCategory(Requirement):
     asset, checks its .sha256 and installs into ~/.local/bin (tetron-appstore
     through its install.sh; casttui through uv). The fields are optional
     (ASCAT-013): the schema stays 1 and older clients ignore them.
+    """
+
+
+class SameNameProgram(Requirement):
+    """REQUIREMENT-ID: ASCAT-032
+
+    Depends on ASCAT-003. Linux distributions ship other programs under the
+    command names of some apps: /usr/bin/edit is the mailcap file opener,
+    /usr/bin/mcat is mtools and /usr/bin/play is SoX. `not_in` lists the
+    directories where the app's command is such another program. The app is not
+    installed when the first copy of its command on PATH is in one of them
+    (links in the directory names are followed, so /bin is /usr/bin); a copy
+    in another directory earlier on PATH is the app. An app that upstream
+    installs under another command names that command in `bin` instead. The
+    field is optional and goes into the catalog entry; older clients ignore it
+    (ASCAT-013).
     """

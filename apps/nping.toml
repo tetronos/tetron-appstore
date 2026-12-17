@@ -1,9 +1,15 @@
 id = "nping"
-name = "nping"
-bin = "nping"
+name = "NBping"
+bin = "nbping"
 category = "Development"
 description = "A TUI concurrent ping tool developed in Rust."
 homepage = "https://github.com/hanshuaikang/NBping"
 
+[install.recipe]
+install = "brew install nbping"
+method = "brew"
+os = ["macos", "linux"]
+verified = true
+
 [source]
-lists = ["terminaltrove"]
+lists = ["terminaltrove", "tetron"]

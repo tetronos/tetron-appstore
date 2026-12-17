@@ -34,7 +34,7 @@ SIZE = {"tetron-wm-tools": "essentials", "essentials": "essentials", "recommende
 # suite installers know tetron-wm-tools by its old name, desktop (ASCAT-014).
 SUITE_NAME = {"tetron-wm-tools": "desktop"}
 TIER = {"essentials": "default", "recommended": "recommended", "extras": "optional"}
-ORDER = ["id", "name", "bin", "variants", "category", "also_in", "only_on", "check", "description", "homepage",
+ORDER = ["id", "name", "bin", "variants", "category", "also_in", "only_on", "check", "not_in", "description", "homepage",
          "releases", "cli", "needs_url", "recipe", "release", "agent", "pkg", "tier", "set", "collection", "sources", "status"]
 RECIPE = ["install", "method", "verified", "os", "requires_cwd", "tip"]
 PACKAGES = ("essentials", "recommended", "extras")
@@ -99,7 +99,7 @@ def catalog_entry(app, coll, repology, released, status=None):
         if app.get(k):
             e[k] = True
     # ASCAT-031: optional fields old clients ignore (schema stays 1).
-    for k in ("also_in", "only_on"):
+    for k in ("also_in", "only_on", "not_in"):
         if app.get(k):
             e[k] = app[k]
     # ASCAT-031: a check that is not a command tells the Store the app is installed.

@@ -1,6 +1,7 @@
 id = "edit"
 name = "Edit"
 bin = "edit"
+not_in = ["/usr/bin"]
 category = "Editors"
 description = "A simple text editor. Pays homage to the classic MS-DOS Editor."
 homepage = "https://github.com/microsoft/edit"

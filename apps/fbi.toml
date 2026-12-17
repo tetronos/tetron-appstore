@@ -5,6 +5,7 @@ check = "fbi"
 category = "Multimedia"
 description = "Linux frame buffer image viewer"
 homepage = "https://www.kraxel.org/blog/linux/fbida/"
+cli = true
 
 [install.pkg]
 apt = "fbi"

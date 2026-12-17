@@ -5,6 +5,7 @@ check = "mosh"
 category = "Miscellaneous"
 description = "Mobile shell that supports roaming and intelligent local echo"
 homepage = "https://mosh.org"
+cli = true
 
 [install.pkg]
 apt = "mosh"
