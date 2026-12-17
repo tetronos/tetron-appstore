@@ -4,6 +4,8 @@ All notable changes to tetron-appstore. The version follows the tetron core mino
 
 ## [Unreleased]
 
+## [0.15.8] — 2026-12-17
+
 ### Removed
 - helm, the timer. It has the command of Kubernetes Helm and can be in the same directory, so the launcher started the wrong program, and its recipe installed Kubernetes Helm. An installed copy keeps working; a `[[launcher]]` entry in tetron-wm brings it back to the launcher.
 
