@@ -1,6 +1,7 @@
 id = "mcat"
 name = "mcat"
 bin = "mcat"
+not_in = ["/usr/bin"]
 category = "Miscellaneous"
 description = "Parse, convert & preview images, videos & markdown in your terminal."
 homepage = "https://github.com/Skardyy/mcat"

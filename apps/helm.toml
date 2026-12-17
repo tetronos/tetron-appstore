@@ -6,7 +6,7 @@ description = "A minimalistic & customizable pomodoro-like timer for your termin
 homepage = "https://github.com/0xjuanma/helm"
 
 [install.recipe]
-install = "brew install helm"
+install = "brew install 0xjuanma/tap/helm"
 method = "brew"
 os = ["macos", "linux"]
 verified = true

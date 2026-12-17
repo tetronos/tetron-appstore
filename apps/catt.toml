@@ -4,6 +4,7 @@ bin = "catt"
 category = "Multimedia"
 description = "Cast All The Things: send videos and music to a Chromecast from the command line"
 homepage = "https://github.com/skorokithakis/catt"
+cli = true
 
 [notes]
 how = "uv tool install catt"

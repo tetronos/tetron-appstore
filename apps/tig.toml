@@ -4,6 +4,7 @@ bin = "tig"
 category = "Development"
 description = "Text-mode interface for git"
 homepage = "https://github.com/jonas/tig"
+requires_cwd = true
 
 [install.recipe]
 install = "brew install tig"

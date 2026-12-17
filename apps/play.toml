@@ -1,6 +1,7 @@
 id = "play"
 name = "play"
 bin = "play"
+not_in = ["/usr/bin"]
 category = "Development"
 description = "A TUI playground to experiment with your favorite programs, such as grep, sed, awk, jq and yq"
 homepage = "https://github.com/paololazzari/play"

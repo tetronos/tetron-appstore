@@ -1,6 +1,6 @@
 id = "moc"
 name = "moc"
-bin = "moc"
+bin = "mocp"
 category = "Miscellaneous"
 description = "console audio player"
 homepage = "https://moc.daper.net/download"

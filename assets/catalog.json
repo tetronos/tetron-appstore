@@ -9557,6 +9557,29 @@
    ]
   },
   {
+   "id": "nping",
+   "name": "NBping",
+   "bin": "nbping",
+   "category": "Development",
+   "description": "A TUI concurrent ping tool developed in Rust.",
+   "homepage": "https://github.com/hanshuaikang/NBping",
+   "releases": true,
+   "recipe": {
+    "install": "brew install nbping",
+    "method": "brew",
+    "verified": true,
+    "os": [
+     "macos",
+     "linux"
+    ]
+   },
+   "tier": "optional",
+   "sources": [
+    "terminaltrove",
+    "tetron"
+   ]
+  },
+  {
    "id": "netbook",
    "name": "netbook",
    "bin": "netbook",
@@ -9698,22 +9721,6 @@
    "description": "A C library to generate ICMP echo requests with a visualization",
    "homepage": "https://github.com/octo/liboping",
    "releases": true,
-   "tier": "optional",
-   "sources": [
-    "terminaltrove"
-   ]
-  },
-  {
-   "id": "nping",
-   "name": "nping",
-   "bin": "nping",
-   "category": "Development",
-   "description": "A TUI concurrent ping tool developed in Rust.",
-   "homepage": "https://github.com/hanshuaikang/NBping",
-   "releases": true,
-   "pkg": {
-    "brew": "nbping"
-   },
    "tier": "optional",
    "sources": [
     "terminaltrove"
@@ -10007,6 +10014,9 @@
    "name": "play",
    "bin": "play",
    "category": "Development",
+   "not_in": [
+    "/usr/bin"
+   ],
    "description": "A TUI playground to experiment with your favorite programs, such as grep, sed, awk, jq and yq",
    "homepage": "https://github.com/paololazzari/play",
    "releases": true,
@@ -11742,7 +11752,8 @@
     "os": [
      "macos",
      "linux"
-    ]
+    ],
+    "requires_cwd": true
    },
    "pkg": {
     "apt": "tig",
@@ -14167,6 +14178,9 @@
    "name": "Edit",
    "bin": "edit",
    "category": "Editors",
+   "not_in": [
+    "/usr/bin"
+   ],
    "description": "A simple text editor. Pays homage to the classic MS-DOS Editor.",
    "homepage": "https://github.com/microsoft/edit",
    "releases": true,
@@ -22120,6 +22134,9 @@
    "name": "mcat",
    "bin": "mcat",
    "category": "Miscellaneous",
+   "not_in": [
+    "/usr/bin"
+   ],
    "description": "Parse, convert & preview images, videos & markdown in your terminal.",
    "homepage": "https://github.com/Skardyy/mcat",
    "releases": true,
@@ -22199,7 +22216,7 @@
   {
    "id": "moc",
    "name": "moc",
-   "bin": "moc",
+   "bin": "mocp",
    "category": "Miscellaneous",
    "description": "console audio player",
    "homepage": "https://moc.daper.net/download",
@@ -22295,6 +22312,7 @@
    "category": "Miscellaneous",
    "description": "Mobile shell that supports roaming and intelligent local echo",
    "homepage": "https://mosh.org",
+   "cli": true,
    "pkg": {
     "apt": "mosh",
     "dnf": "mosh",
@@ -25938,6 +25956,7 @@
    "category": "Multimedia",
    "description": "Cast All The Things: send videos and music to a Chromecast from the command line",
    "homepage": "https://github.com/skorokithakis/catt",
+   "cli": true,
    "recipe": {
     "install": "uv tool install catt",
     "method": "uv",
@@ -26211,6 +26230,7 @@
    "category": "Multimedia",
    "description": "Linux frame buffer image viewer",
    "homepage": "https://www.kraxel.org/blog/linux/fbida/",
+   "cli": true,
    "pkg": {
     "apt": "fbi",
     "dnf": "fbida",
@@ -29068,7 +29088,7 @@
    "homepage": "https://github.com/0xjuanma/helm",
    "releases": true,
    "recipe": {
-    "install": "brew install helm",
+    "install": "brew install 0xjuanma/tap/helm",
     "method": "brew",
     "verified": true,
     "os": [

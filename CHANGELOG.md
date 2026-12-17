@@ -4,6 +4,14 @@ All notable changes to tetron-appstore. The version follows the tetron core mino
 
 ## [Unreleased]
 
+### Fixed
+- Edit, mcat and play no longer count as installed because the system has another program of that name in `/usr/bin` (mailcap's `edit`, mtools' `mcat`, SoX's `play`). App files can say so with `not_in`.
+- nping is now NBping with the command `nbping`, as upstream renamed it, and has an install recipe. nmap's `nping` no longer counts as it.
+- moc is started with its real command, `mocp`; `moc` is a Qt tool.
+- The recipe of helm, the timer, installed Kubernetes Helm. It now installs the timer.
+- mosh, catt and fbi are marked as command-line tools: without arguments they print their usage and exit.
+- tig asks for a folder first: outside a git repository it exits.
+
 ## [0.15.7] — 2026-12-12
 ### Fixed
 - The Store no longer redraws four times a second while nothing happens. It rebuilt and compared the whole screen on every 250 ms wait, and each build filtered the catalog three times, each filter searching the catalog by name once per app. Idle CPU on an Atom N450 netbook: 29.5% of a core before, 0.1% after; 40 Down keys 3.4 s of CPU before, 0.05 s after.

@@ -95,6 +95,9 @@ pub struct CatalogApp {
     /// Empty: installed when `bin` is on `$PATH`.
     #[serde(default)]
     pub check: String,
+    /// Directories where the command `bin` is another program of the same name (ASCAT-032).
+    #[serde(default)]
+    pub not_in: Vec<String>,
 }
 
 impl CatalogApp {
@@ -530,13 +533,25 @@ pub fn deb_installed(name: &str) -> bool {
 
 /// Whether the app is installed: its Debian package for `check = "deb:NAME"`,
 /// the font check for `font=NAME` and `consolefonts`, else its command on
-/// `$PATH` ([`is_installed`]).
+/// `$PATH` ([`is_installed`]), unless that is another program of the same name.
 pub fn app_installed(app: &CatalogApp) -> bool {
     match app.deb_check() {
         Some(n) => deb_installed(n),
         None if !app.launchable() => presence::check_present(&app.check),
-        None => is_installed(&app.bin),
+        None => is_installed(&app.bin) && !is_other_program(app, std::env::var_os("PATH").unwrap_or_default().as_os_str()),
     }
+}
+
+/// Whether the first `app.bin` on `path` is in one of the app's `not_in` directories
+/// (ASCAT-032): that one would start, and it is not the app.
+fn is_other_program(app: &CatalogApp, path: &std::ffi::OsStr) -> bool {
+    if app.not_in.is_empty() {
+        return false;
+    }
+    let real = |d: &std::path::Path| d.canonicalize().unwrap_or_else(|_| d.to_path_buf());
+    std::env::split_paths(path)
+        .find(|d| d.join(&app.bin).is_file())
+        .is_some_and(|d| app.not_in.iter().any(|n| real(n.as_ref()) == real(&d)))
 }
 
 /// The current operating system as a recipe `os` token ("macos", "linux", …).
@@ -758,6 +773,34 @@ pub fn add_user_bin_to_path() {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// ASCAT-032: a command in a `not_in` directory is another program, unless a copy
+    /// elsewhere comes first on PATH.
+    #[cfg(unix)]
+    #[test]
+    fn a_program_of_the_same_name_is_not_the_app() {
+        let root = std::env::temp_dir().join(format!("tetron-catalog-not-in-{}", std::process::id()));
+        let (sys, own, empty) = (root.join("sys"), root.join("own"), root.join("empty"));
+        for d in [&sys, &own, &empty] {
+            std::fs::create_dir_all(d).unwrap();
+        }
+        std::fs::write(sys.join("edit"), "").unwrap();
+        std::fs::write(own.join("edit"), "").unwrap();
+        let link = root.join("link");
+        let _ = std::fs::remove_file(&link);
+        std::os::unix::fs::symlink(&sys, &link).unwrap();
+        let mut app = catalog().iter().find(|a| a.id == "edit").expect("edit in the catalog").clone();
+        assert_eq!(app.not_in, ["/usr/bin"]);
+        app.not_in = vec![sys.display().to_string()];
+        let other = |app: &CatalogApp, dirs: &[&std::path::Path]| is_other_program(app, &std::env::join_paths(dirs).unwrap());
+        assert!(other(&app, &[&sys]));
+        assert!(other(&app, &[&empty, &link, &own]), "through a link, as /bin is");
+        assert!(!other(&app, &[&own, &sys]), "the app comes first");
+        assert!(!other(&app, &[&empty]));
+        app.not_in.clear();
+        assert!(!other(&app, &[&sys]), "no not_in: any copy is the app");
+        std::fs::remove_dir_all(&root).unwrap();
+    }
 
     /// ASCAT-031: the TetronOS suite apps, the metapackages' dpkg check and
     /// TetronOS-only flag, and tetron-browser and tetron-ladybird listed in Web too.
