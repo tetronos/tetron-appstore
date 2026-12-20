@@ -511,7 +511,7 @@ mod tests {
         assert_eq!(&st.categories[..2], [Side::Category("All".into()), Side::Category("TetronOS".into())]);
         assert_eq!(st.categories[2], Side::Collection(catalog::collections()[0].name.clone()), "the collections follow");
         let suite = in_cat(&mut st, "TetronOS");
-        for n in ["casttui", "tetron", "tetron-tui", "tetron-bmctui", "tetron-appstore", "tetron-browser", "tetron-stt", "tetronos-firmware",
+        for n in ["casttui", "tetron", "tetron-tui", "tetron-bmctui", "tetron-amttui", "tetron-netboot", "tetron-appstore", "tetron-browser", "tetron-stt", "tetronos-firmware",
                   "tetronos-desktop"] {
             assert!(suite.iter().any(|x| x == n), "{n} in TetronOS");
         }

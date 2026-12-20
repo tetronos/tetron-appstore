@@ -1,0 +1,25 @@
+id = "tetron-netboot"
+name = "tetron-netboot"
+bin = "tetron-netboot"
+category = "TetronOS"
+cli = true
+description = "Makes a small boot ISO from a big one and sends the rest over HTTP, for slow virtual CDs (Intel AMT, BMC)"
+homepage = "https://github.com/tetronos/tetron-netboot"
+
+[notes]
+how = "apt from the tetronos repository; elsewhere the release binary, plus xorriso"
+
+[install.pkg]
+apt = "tetron-netboot"
+dnf = ""
+pacman = ""
+brew = ""
+
+[install.recipe]
+install = "if command -v apt-get >/dev/null 2>&1; then $S curl -fsSLo /usr/share/keyrings/tetronos-archive-keyring.gpg https://tetronos.github.io/apt/tetronos-archive-keyring.gpg && $S curl -fsSLo /etc/apt/sources.list.d/tetronos.sources https://tetronos.github.io/apt/tetronos.sources && $S apt-get update && $S apt-get install -y tetron-netboot; else { command -v curl >/dev/null 2>&1 && command -v xorriso >/dev/null 2>&1 || { echo 'tetron-netboot needs curl and xorriso; install them with your package manager and try again'; false; }; } && { f=tetron-netboot-linux-$(uname -m); u=https://github.com/tetronos/tetron-netboot/releases/latest/download; d=$(mktemp -d) && cd \"$d\" && curl -fsSLO $u/$f && curl -fsSLO $u/$f.sha256 && sha256sum -c $f.sha256 && mkdir -p ~/.local/bin && install -m 755 $f ~/.local/bin/tetron-netboot && cd / && rm -rf \"$d\"; }; fi"
+method = "binary"
+os = ["linux"]
+verified = true
+
+[source]
+lists = ["tetron"]
