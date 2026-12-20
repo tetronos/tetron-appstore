@@ -4,6 +4,9 @@ All notable changes to tetron-appstore. The version follows the tetron core mino
 
 ## [Unreleased]
 
+### Added
+- Catalog: tetron-amttui (Intel AMT machines) and tetron-netboot (small boot ISOs) in the TetronOS category.
+
 ## [0.15.9] — 2026-12-17
 
 ### Added
