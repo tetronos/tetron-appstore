@@ -1,8 +1,13 @@
 # Changelog
 
-All notable changes to tetron-appstore. The version follows the tetron core minor (0.15.x).
+All notable changes to tetron-appstore. The version follows the tetron core minor (0.16.x).
 
 ## [Unreleased]
+
+## [0.16.0] — 2026-12-27
+
+### Changed
+- The version follows tetron core 0.16. The app list of 0.16 is separate from the one of 0.15, which stays as it is.
 
 ### Added
 - Catalog: tetron-amttui (Intel AMT machines) and tetron-netboot (small boot ISOs) in the TetronOS category.
