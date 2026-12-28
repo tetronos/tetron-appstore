@@ -4872,7 +4872,11 @@
    "sources": [
     "terminaltrove",
     "tetron"
-   ]
+   ],
+   "status": {
+    "debian-13": "ok",
+    "ubuntu-24.04": "ok"
+   }
   },
   {
    "id": "tiptop",
@@ -5013,7 +5017,11 @@
     "awesome-tuis",
     "terminaltrove",
     "tetron"
-   ]
+   ],
+   "status": {
+    "debian-13": "ok",
+    "ubuntu-24.04": "fail"
+   }
   },
   {
    "id": "ttop",
@@ -11727,7 +11735,11 @@
    "tier": "optional",
    "sources": [
     "terminaltrove"
-   ]
+   ],
+   "status": {
+    "debian-13": "ok",
+    "ubuntu-24.04": "ok"
+   }
   },
   {
    "id": "tfjournal",
@@ -11830,7 +11842,11 @@
    "sources": [
     "terminaltrove",
     "tetron"
-   ]
+   ],
+   "status": {
+    "debian-13": "ok",
+    "ubuntu-24.04": "ok"
+   }
   },
   {
    "id": "toad",
@@ -12007,7 +12023,11 @@
    "tier": "optional",
    "sources": [
     "terminaltrove"
-   ]
+   ],
+   "status": {
+    "debian-13": "ok",
+    "ubuntu-24.04": "ok"
+   }
   },
   {
    "id": "turbostream",
@@ -12155,7 +12175,11 @@
    "sources": [
     "terminaltrove",
     "tetron"
-   ]
+   ],
+   "status": {
+    "debian-13": "ok",
+    "ubuntu-24.04": "ok"
+   }
   },
   {
    "id": "up",
@@ -12493,7 +12517,11 @@
    "tier": "optional",
    "sources": [
     "terminaltrove"
-   ]
+   ],
+   "status": {
+    "debian-13": "ok",
+    "ubuntu-24.04": "ok"
+   }
   },
   {
    "id": "xfr",
@@ -14788,7 +14816,11 @@
    "sources": [
     "awesome-tuis",
     "tetron"
-   ]
+   ],
+   "status": {
+    "debian-13": "fail",
+    "ubuntu-24.04": "ok"
+   }
   },
   {
    "id": "toast",
@@ -15754,7 +15786,11 @@
     "awesome-tuis",
     "terminaltrove",
     "tetron"
-   ]
+   ],
+   "status": {
+    "debian-13": "ok",
+    "ubuntu-24.04": "ok"
+   }
   },
   {
    "id": "yazi",
@@ -16942,7 +16978,11 @@
    "sources": [
     "awesome-tuis",
     "tetron"
-   ]
+   ],
+   "status": {
+    "debian-13": "fail",
+    "ubuntu-24.04": "fail"
+   }
   },
   {
    "id": "tui-2048",
@@ -18428,7 +18468,11 @@
     "awesome-tuis",
     "terminaltrove",
     "tetron"
-   ]
+   ],
+   "status": {
+    "debian-13": "ok",
+    "ubuntu-24.04": "ok"
+   }
   },
   {
    "id": "toxic",
@@ -18445,7 +18489,11 @@
    "tier": "optional",
    "sources": [
     "awesome-tuis"
-   ]
+   ],
+   "status": {
+    "debian-13": "ok",
+    "ubuntu-24.04": "ok"
+   }
   },
   {
    "id": "tuisky",
@@ -24784,7 +24832,11 @@
    "sources": [
     "terminaltrove",
     "tetron"
-   ]
+   ],
+   "status": {
+    "debian-13": "ok",
+    "ubuntu-24.04": "fail"
+   }
   },
   {
    "id": "topgrade",
@@ -25099,7 +25151,11 @@
    "tier": "optional",
    "sources": [
     "tetron"
-   ]
+   ],
+   "status": {
+    "debian-13": "ok",
+    "ubuntu-24.04": "ok"
+   }
   },
   {
    "id": "upower",
@@ -25275,7 +25331,11 @@
    "sources": [
     "awesome-tuis",
     "tetron"
-   ]
+   ],
+   "status": {
+    "debian-13": "ok",
+    "ubuntu-24.04": "fail"
+   }
   },
   {
    "id": "wg-commander",
@@ -27769,7 +27829,11 @@
    "sources": [
     "awesome-tuis",
     "tetron"
-   ]
+   ],
+   "status": {
+    "debian-13": "fail",
+    "ubuntu-24.04": "fail"
+   }
   },
   {
    "id": "upiano",
@@ -27895,7 +27959,11 @@
    "sources": [
     "awesome-tuis",
     "tetron"
-   ]
+   ],
+   "status": {
+    "debian-13": "ok",
+    "ubuntu-24.04": "ok"
+   }
   },
   {
    "id": "vv",
@@ -31209,7 +31277,11 @@
    "sources": [
     "awesome-tuis",
     "tetron"
-   ]
+   ],
+   "status": {
+    "debian-13": "ok",
+    "ubuntu-24.04": "ok"
+   }
   },
   {
    "id": "trx",
@@ -31279,7 +31351,11 @@
     "awesome-tuis",
     "terminaltrove",
     "tetron"
-   ]
+   ],
+   "status": {
+    "debian-13": "ok",
+    "ubuntu-24.04": "ok"
+   }
   },
   {
    "id": "tui-deck",
@@ -31640,7 +31716,11 @@
    "sources": [
     "terminaltrove",
     "tetron"
-   ]
+   ],
+   "status": {
+    "debian-13": "ok",
+    "ubuntu-24.04": "ok"
+   }
   },
   {
    "id": "zeit",
@@ -32076,8 +32156,8 @@
     "tetron"
    ],
    "status": {
-    "debian-13": "fail",
-    "ubuntu-24.04": "fail"
+    "debian-13": "skipped",
+    "ubuntu-24.04": "skipped"
    }
   },
   {
