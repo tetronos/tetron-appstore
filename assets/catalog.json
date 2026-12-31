@@ -5059,6 +5059,33 @@
    ]
   },
   {
+   "id": "tui-firewall",
+   "name": "tui-firewall",
+   "bin": "tui-firewall",
+   "category": "Dashboards",
+   "description": "Firewall rules in the terminal: ufw, firewalld, iptables and nftables. Shows each command before it runs.",
+   "homepage": "https://github.com/tui-tools/tui-firewall",
+   "releases": true,
+   "needs_root": true,
+   "recipe": {
+    "install": "go install github.com/tui-tools/tui-firewall/cmd/tui-firewall@latest",
+    "method": "go",
+    "verified": true,
+    "os": [
+     "linux"
+    ]
+   },
+   "release": {
+    "repo": "tui-tools/tui-firewall",
+    "amd64": "tui-firewall_*_linux_amd64.tar.gz",
+    "arm64": "tui-firewall_*_linux_arm64.tar.gz"
+   },
+   "tier": "optional",
+   "sources": [
+    "tetron"
+   ]
+  },
+  {
    "id": "tuicamp",
    "name": "tuicamp",
    "bin": "tuicamp",

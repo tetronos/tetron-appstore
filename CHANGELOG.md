@@ -4,6 +4,9 @@ All notable changes to tetron-appstore. The version follows the tetron core mino
 
 ## [Unreleased]
 
+### Added
+- Catalog: tui-firewall, which shows and changes the rules of ufw, firewalld, iptables and nftables.
+
 ## [0.16.0] — 2026-12-27
 
 ### Changed
