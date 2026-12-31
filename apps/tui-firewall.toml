@@ -1,0 +1,22 @@
+id = "tui-firewall"
+name = "tui-firewall"
+bin = "tui-firewall"
+category = "Dashboards"
+description = "Firewall rules in the terminal: ufw, firewalld, iptables and nftables. Shows each command before it runs."
+homepage = "https://github.com/tui-tools/tui-firewall"
+license = "MIT"
+needs_root = true
+
+[install.release]
+repo = "tui-tools/tui-firewall"
+amd64 = "tui-firewall_*_linux_amd64.tar.gz"
+arm64 = "tui-firewall_*_linux_arm64.tar.gz"
+
+[install.recipe]
+install = "go install github.com/tui-tools/tui-firewall/cmd/tui-firewall@latest"
+method = "go"
+os = ["linux"]
+verified = true
+
+[source]
+lists = ["tetron"]
