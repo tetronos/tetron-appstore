@@ -24,6 +24,9 @@ desktop:apps:mc:mc:mc:mc:midnight-commander
 desktop:apps:vim:vim:vim-enhanced:vim:vim
 desktop:apps:tetron-ladybird:tetron-ladybird:::
 desktop:apps:tetron-appstore:tetron-appstore:::
+desktop:apps:tetron-bmctui:tetron-bmctui:::
+desktop:apps:tetron-amttui:tetron-amttui:::
+desktop:apps:tetron-stt:tetron-stt:::
 desktop:apps:fbi:fbi:fbida:fbida:
 desktop:services:wpctl:wireplumber:wireplumber:wireplumber:
 desktop:services:nmcli:network-manager:NetworkManager:networkmanager:
@@ -177,10 +180,10 @@ extras:apps:kmon:kmon::kmon:
 extras:apps:tdf:::tdf:tdf
 extras:apps:ttt-editor::::
 extras:apps:onionshare-cli:onionshare-cli:::
+desktop:script:catt
+desktop:script:casttui
 recommended:script:pyradio
 recommended:script:yt-dlp
-recommended:script:casttui
-recommended:script:catt
 recommended:script:fresh
 recommended:script:croft
 recommended:script:opencode

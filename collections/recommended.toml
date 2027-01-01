@@ -15,8 +15,6 @@ apps = [
   "yt-dlp",
   "ffmpeg",
   "imagemagick",
-  "casttui",
-  "catt",
   "glow",
   "pandoc",
   "docx2txt",

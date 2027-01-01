@@ -90,7 +90,7 @@ class TheFourCollections(Requirement):
     """REQUIREMENT-ID: ASCAT-007
 
     The collections are `tetron-wm-tools` (the tools tetron-wm's own
-    features call; its old name `desktop` is still read), `essentials`,
+    features call, and the tetron suite's terminal apps; its old name `desktop` is still read), `essentials`,
     `recommended` (advises essentials and tetron-wm-tools) and `extras`
     (advises recommended, essentials and tetron-wm-tools). Each stands
     alone: installing one installs only its own apps.

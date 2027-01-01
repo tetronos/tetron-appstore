@@ -4,6 +4,9 @@ All notable changes to tetron-appstore. The version follows the tetron core mino
 
 ## [Unreleased]
 
+### Changed
+- The tetron-wm-tools collection includes the tetron suite's terminal apps tetron-bmctui, tetron-amttui and tetron-stt, and the casting tools casttui and catt, which were in recommended.
+
 ### Added
 - Catalog: tui-firewall, which shows and changes the rules of ufw, firewalld, iptables and nftables.
 

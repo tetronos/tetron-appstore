@@ -491,7 +491,7 @@ pub fn collection_apps(name: &str) -> Vec<&'static str> {
     collections().iter().find(|c| c.name == name).map(|c| c.apps.iter().map(String::as_str).collect()).unwrap_or_default()
 }
 
-/// The collection of the tools tetron-wm's own features call.
+/// The collection of the tools tetron-wm's own features call and the tetron suite's terminal apps.
 pub const TOOLS: &str = "tetron-wm-tools";
 
 /// A collection's name as this crate knows it: older catalogs and every
