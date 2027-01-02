@@ -4,6 +4,9 @@ All notable changes to tetron-appstore. The version follows the tetron core mino
 
 ## [Unreleased]
 
+### Added
+- tetron-camera, your webcam in the terminal, in the TetronOS category and in the tetron-wm-tools collection.
+
 ## [0.17.0] — 2027-01-01
 
 ### Changed
