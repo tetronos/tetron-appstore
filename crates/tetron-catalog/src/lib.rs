@@ -13,6 +13,7 @@
 //! detection is restricted to this curated set rather than scanning all of `$PATH`.
 
 pub mod install;
+pub mod shellpath;
 pub mod presence;
 pub mod toolchain;
 pub mod update;
@@ -491,7 +492,7 @@ pub fn collection_apps(name: &str) -> Vec<&'static str> {
     collections().iter().find(|c| c.name == name).map(|c| c.apps.iter().map(String::as_str).collect()).unwrap_or_default()
 }
 
-/// The collection of the tools tetron-wm's own features call.
+/// The collection of the tools tetron-wm's own features call and the tetron suite's terminal apps.
 pub const TOOLS: &str = "tetron-wm-tools";
 
 /// A collection's name as this crate knows it: older catalogs and every
@@ -772,30 +773,61 @@ fn path_executables() -> HashSet<String> {
     set
 }
 
-/// `PATH` with `~/.local/bin` appended when it is not on it yet, else `None`.
-/// The suite installer, uv and the Settings Apps choices put apps there
-/// (opencode for the ✦ Assistant among them), but a login that starts
-/// tetron-wm before `~/.profile` runs (the TetronOS console session), or one
-/// that began before the folder existed, has no such entry, so those apps
-/// would read as missing and children could not start them.
-pub fn path_with_user_bin(path: Option<&std::ffi::OsStr>, home: &std::path::Path) -> Option<std::ffi::OsString> {
-    let bin = home.join(".local/bin");
-    let mut dirs: Vec<std::path::PathBuf> = path.map(|p| std::env::split_paths(p).collect()).unwrap_or_default();
-    if dirs.iter().any(|d| d == &bin) {
-        return None;
+/// Set in the environment when [`add_user_bin_to_path`] had to add
+/// `~/.local/bin`: the shell this was started from does not have it.
+pub const USER_BIN_ADDED: &str = "TETRON_USER_BIN_ADDED";
+
+/// The folders apps install into besides the system's (ASSTO-004), in the
+/// order they are searched: `~/.local/bin` (the Store's own, uv and pipx),
+/// Go's, cargo's and Homebrew's. `var` reads an environment variable.
+pub fn app_dirs(home: &std::path::Path, var: impl Fn(&str) -> Option<std::ffi::OsString>) -> Vec<std::path::PathBuf> {
+    use std::path::PathBuf;
+    let set = |k: &str| var(k).filter(|v| !v.is_empty());
+    let mut v = vec![home.join(".local/bin")];
+    v.extend(set("GOBIN").map(PathBuf::from));
+    match set("GOPATH") {
+        Some(p) => v.extend(std::env::split_paths(&p).map(|d| d.join("bin"))),
+        None => v.push(home.join("go/bin")),
     }
-    dirs.push(bin);
-    std::env::join_paths(dirs).ok()
+    v.push(set("CARGO_HOME").map_or_else(|| home.join(".cargo"), PathBuf::from).join("bin"));
+    v.extend(["/opt/homebrew/bin", "/home/linuxbrew/.linuxbrew/bin"].map(PathBuf::from));
+    v.push(home.join(".linuxbrew/bin"));
+    // A relative entry would depend on the folder a program is started in.
+    v.retain(|d| d.is_absolute());
+    v
 }
 
-/// Apply [`path_with_user_bin`] to this process, so the app scan and every
-/// child (terminals, the ✦ Assistant, Settings scripts) see `~/.local/bin`.
-/// Called first thing in `main`, before any thread starts.
-pub fn add_user_bin_to_path() {
-    if let Some(home) = dirs::home_dir() {
-        if let Some(p) = path_with_user_bin(std::env::var_os("PATH").as_deref(), &home) {
-            std::env::set_var("PATH", p);
+/// `path` with the `dirs` it lacks appended, else `None`. Appended, never
+/// put first: nothing in them replaces a command of the system. Folders that
+/// do not exist yet are added too, since an install can make them later.
+pub fn path_with_dirs(path: Option<&std::ffi::OsStr>, dirs: &[std::path::PathBuf]) -> Option<std::ffi::OsString> {
+    let mut all: Vec<std::path::PathBuf> = path.map(|p| std::env::split_paths(p).collect()).unwrap_or_default();
+    let before = all.len();
+    for d in dirs {
+        if !all.contains(d) {
+            all.push(d.clone());
         }
+    }
+    if all.len() == before {
+        return None;
+    }
+    std::env::join_paths(all).ok()
+}
+
+/// Apply [`path_with_dirs`] with [`app_dirs`] to this process, so the app scan
+/// and every child (terminals, the ✦ Assistant, Settings scripts) find apps
+/// where they are. A login that starts tetron-wm before `~/.profile` runs (the
+/// TetronOS console session), or one that began before a folder existed, lacks
+/// even `~/.local/bin`. Called first thing in `main`, before any thread starts.
+pub fn add_user_bin_to_path() {
+    let Some(home) = dirs::home_dir() else { return };
+    let path = std::env::var_os("PATH");
+    let dirs = app_dirs(&home, |k| std::env::var_os(k));
+    if !path.as_deref().is_some_and(|p| std::env::split_paths(p).any(|d| d == dirs[0])) {
+        std::env::set_var(USER_BIN_ADDED, "1");
+    }
+    if let Some(p) = path_with_dirs(path.as_deref(), &dirs) {
+        std::env::set_var("PATH", p);
     }
 }
 
@@ -909,13 +941,28 @@ mod tests {
         assert_eq!(by("tetron").deb_check(), None);
     }
 
+    /// ASSTO-004: the folders of Go, cargo and Homebrew are searched, after
+    /// the system's, and the variables that move them are followed.
     #[test]
-    fn user_bin_is_appended_once() {
+    fn app_dirs_are_appended_once() {
         let h = std::path::Path::new("/home/u");
-        let p = path_with_user_bin(Some(std::ffi::OsStr::new("/usr/local/bin:/usr/bin:/bin")), h).unwrap();
-        assert_eq!(p, "/usr/local/bin:/usr/bin:/bin:/home/u/.local/bin");
-        assert_eq!(path_with_user_bin(Some(std::ffi::OsStr::new("/home/u/.local/bin:/usr/bin")), h), None);
-        assert_eq!(path_with_user_bin(None, h).unwrap(), "/home/u/.local/bin");
+        let plain = app_dirs(h, |_| None);
+        let p = path_with_dirs(Some(std::ffi::OsStr::new("/usr/bin:/bin")), &plain).unwrap();
+        assert_eq!(
+            p,
+            "/usr/bin:/bin:/home/u/.local/bin:/home/u/go/bin:/home/u/.cargo/bin:/opt/homebrew/bin:/home/linuxbrew/.linuxbrew/bin:/home/u/.linuxbrew/bin"
+        );
+        assert_eq!(path_with_dirs(Some(&p), &plain), None, "nothing twice");
+        let some = path_with_dirs(Some(std::ffi::OsStr::new("/home/u/go/bin:/usr/bin")), &plain).unwrap();
+        assert!(some.to_str().unwrap().starts_with("/home/u/go/bin:/usr/bin:/home/u/.local/bin:/home/u/.cargo/bin"), "{some:?}");
+        let moved = app_dirs(h, |k| match k {
+            "GOPATH" => Some("/a:/b".into()),
+            "CARGO_HOME" => Some("/c".into()),
+            "GOBIN" => Some("relative".into()),
+            _ => None,
+        });
+        let moved: Vec<_> = moved.iter().map(|d| d.to_str().unwrap()).collect();
+        assert_eq!(moved[..4], ["/home/u/.local/bin", "/a/bin", "/b/bin", "/c/bin"]);
     }
 
     #[test]

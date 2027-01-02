@@ -1,5 +1,5 @@
 name = "tetron-wm-tools"
-description = "The tools tetron-wm's own features call"
+description = "The tools tetron-wm's features call, and the tetron suite's terminal apps"
 apps = [
   "mpv",
   "chafa",
@@ -25,6 +25,13 @@ apps = [
   "vim",
   "tetron-ladybird",
   "tetron-appstore",
+  "tetron-tui",
+  "tetron-bmctui",
+  "tetron-amttui",
+  "tetron-netboot",
+  "tetron-stt",
+  "catt",
+  "casttui",
   "fbi",
   "wireplumber",
   "network-manager",

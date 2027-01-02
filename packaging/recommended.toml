@@ -50,7 +50,6 @@ recommends = [
   "bat",
   "gh",
   "python3-venv",
-  "tetron-aimode",
   "btop",
   "duf",
   "unar",

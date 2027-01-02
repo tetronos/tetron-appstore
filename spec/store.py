@@ -44,3 +44,28 @@ class CollectionsInStore(Requirement):
     collection install|remove NAME`, the same command as Settings > App
     Collections, in a tetron-wm window or in this terminal.
     """
+
+
+class WhereAppsInstall(Requirement):
+    """REQUIREMENT-ID: ASSTO-004
+
+    Depends on ASSTO-001. An app the Store installs is found afterwards,
+    by the Store, by tetron-wm and by the user's shell. The install command
+    sends Go and cargo recipes to `~/.local/bin` (`GOBIN`,
+    `CARGO_INSTALL_ROOT`; one the user set stays), and npm only
+    when its own global folder is not writable, since nvm refuses a changed
+    one; uv, pipx and the release installer use that folder already, and
+    Homebrew keeps its own. At start both programs append to their PATH,
+    never before the system's folders: `~/.local/bin`, `$GOBIN`, Go's
+    (`$GOPATH`, else `~/go`) and cargo's (`$CARGO_HOME`, else `~/.cargo`)
+    `bin`, and Homebrew's, so apps installed before are found too.
+    The user's shell is set up without a question. The Debian package ships
+    `/etc/profile.d/tetron-apps-path.sh`, which appends the same folders (the
+    Go, cargo and Homebrew ones when they exist) for every sh and bash login;
+    it sorts before the file that starts tetron-wm on the TetronOS console.
+    Elsewhere, and for zsh and fish, which do not read that file, an install
+    into `~/.local/bin` adds one marked line to the shell's own file, once,
+    only when the shell the program was started from lacks the folder and the
+    file does not name it, and says so. A link, a read-only file or
+    `TETRON_APPSTORE_NO_PATH` leaves the file alone and prints the line.
+    """

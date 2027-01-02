@@ -512,6 +512,15 @@ fn install(o: &Opts, st: &mut State) -> i32 {
         if failed.is_empty() { String::new() } else { format!("Still missing: {}\n", failed.join(" ")) }
     );
     out(o, &json!({ "installed": installed, "still_missing": failed, "state_saved": saved.is_ok() }), &text);
+    let path = tetron_catalog::shellpath::setup("them");
+    if !installed.is_empty() && !path.is_empty() {
+        let mut c = Command::new("sh");
+        c.args(["-c", &path]);
+        if o.json {
+            c.stdout(std::process::Stdio::from(std::io::stderr()));
+        }
+        let _ = c.status();
+    }
     if saved.is_err() || !failed.is_empty() {
         1
     } else {

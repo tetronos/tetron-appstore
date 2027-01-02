@@ -62,7 +62,7 @@ class DesktopCollectionOwnedHere(Requirement):
     """REQUIREMENT-ID: ASPUB-004
 
     `collections/tetron-wm-tools.toml` lists the tools tetron-wm's own
-    features call. tetron-wm builds `tetron-wm-desktop` itself, reading the
+    features call, and the tetron suite's terminal apps (ASCAT-007). tetron-wm builds `tetron-wm-desktop` itself, reading the
     tetron-wm-tools collection's `recommends` from the catalog release at its own release
     time, so data flows one way: from this repository to tetron-wm.
     """

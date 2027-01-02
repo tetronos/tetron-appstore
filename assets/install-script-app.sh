@@ -265,6 +265,16 @@ asset_digest() {  # REPO GLOB: "name url sha256" of the latest release's asset m
     keep && /"digest":/ { d = $0; sub(/.*"sha256:/, "", d); sub(/".*/, "", d) }
     keep && /"browser_download_url":/ { u = $0; sub(/.*"browser_download_url": *"/, "", u); sub(/".*/, "", u); print n, u, d; exit }'
 }
+# tar unpacks .xz with the xz program, which a minimal system lacks.
+need_xz() {
+  have xz && return 0
+  log "installing xz, which unpacks this download"
+  if have apt-get; then $SUDO apt-get update -qq; $SUDO env DEBIAN_FRONTEND=noninteractive apt-get install -y xz-utils
+  elif have dnf; then $SUDO dnf install -y xz
+  elif have pacman; then $SUDO pacman -S --needed --noconfirm xz
+  fi </dev/null
+  have xz
+}
 install_from_release() {  # CHECK REPO AMD64 ARM64
   local check="$1" repo="$2" glob name url want tmp got bin
   [ "$IS_LINUX" = 1 ] || { fail "$check: release builds are for Linux" "$check"; return; }
@@ -282,6 +292,7 @@ install_from_release() {  # CHECK REPO AMD64 ARM64
   case "$name" in
     *.deb) $SUDO env DEBIAN_FRONTEND=noninteractive apt-get install -y "$tmp/$name" || fail "$check: apt could not install $name" "$check" ;;
     *.tar.gz|*.tar.xz)
+      case "$name" in *.xz) need_xz || warn "$check: xz is missing and could not be installed" ;; esac
       mkdir -p "$tmp/x" "$HOME/.local/bin"
       bin=""
       tar -xf "$tmp/$name" -C "$tmp/x" && bin="$(find "$tmp/x" -type f -name "$check" | head -1)"

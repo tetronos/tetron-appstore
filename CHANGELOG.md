@@ -1,10 +1,28 @@
 # Changelog
 
-All notable changes to tetron-appstore. The version follows the tetron core minor (0.16.x).
+All notable changes to tetron-appstore. The version follows the tetron core minor (0.17.x).
 
 ## [Unreleased]
 
+## [0.17.0] — 2027-01-01
+
+### Changed
+- The version follows tetron core 0.17. The app list of 0.17 is separate from the one of 0.16, which stays as it is.
+- The tetron-wm-tools collection includes the tetron suite's terminal apps tetron-tui, tetron-bmctui, tetron-amttui, tetron-netboot and tetron-stt, and the casting tools casttui and catt, which were in recommended.
+- dfdu, which shows what fills the disk and what is safe to remove, is in essentials (it was in extras).
+- ai-mode is in extras (it was in recommended): Google's AI is easy to use in tetron-ladybird now.
+- Caligula, which writes an ISO to a USB stick and checks the copy, is in recommended and installs from its release; before, it needed Homebrew.
+
+### Fixed
+- Apps installed with Go or cargo are found: they now go to `~/.local/bin`, as do npm ones where npm's own folder needs root. Before, they ended in `~/go/bin` or `~/.cargo/bin` and the Store said "not installed". Apps already there, and those of Homebrew, are found too. Your own shell finds them too: the Debian package sets the path for every login, and elsewhere the Store adds one line to your shell's file and says so (`TETRON_APPSTORE_NO_PATH=1` stops that).
+- lazycut installs on Debian and Ubuntu without Homebrew, together with ffmpeg and chafa.
+- An app whose release is a `.tar.xz`, such as dfdu, installs on a system without xz: the Store installs xz first.
+- erdtree counts as installed: its command is `erd`.
+- tewi installs with uv; before, the Store had no way to install it.
+
 ### Added
+- Catalog: syncthingtui (Syncthing in the terminal) and EtchTUI (writes an ISO to a USB stick), both in extras.
+- tui-firewall is in recommended.
 - Catalog: tui-firewall, which shows and changes the rules of ufw, firewalld, iptables and nftables.
 
 ## [0.16.0] — 2026-12-27

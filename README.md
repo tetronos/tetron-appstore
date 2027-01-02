@@ -18,6 +18,8 @@ Type to search; `from:trove`, `from:awesome` or `from:tetron` shows one list. Ar
 
 Every Store action is also a command, for scripts and terminals without the full screen: `search`, `categories`, `info`, `install`, `launch`, `open`, `update` and `collection` (the commands Settings > App Collections in tetron-wm runs). The ones that report take `--json`. `tetron-appstore help` lists them with the Store keys; `tetron-appstore help COMMAND` gives one.
 
+Apps go to your system's package folders or to `~/.local/bin`. If your shell does not search that folder, the `.deb` sets it for every login, and elsewhere the Store adds one line to your shell's file and tells you. `TETRON_APPSTORE_NO_PATH=1` leaves your files alone.
+
 ## Catalog
 
 The catalog merges imported lists (awesome-tuis https://github.com/rothgar/awesome-tuis, Terminal Trove https://terminaltrove.com), our own list of corrections and additions, and a user list on your machine that updates never overwrite. Later sources win: awesome-tuis, then Terminal Trove, then ours, then yours.

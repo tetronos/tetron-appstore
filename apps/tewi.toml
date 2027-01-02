@@ -5,5 +5,14 @@ category = "Miscellaneous"
 description = "Text-based interface for the Transmission BitTorrent daemon."
 homepage = "https://github.com/anlar/tewi"
 
+[notes]
+how = "uv tool install tewi-torrent"
+
+[install.recipe]
+install = "{ command -v uv >/dev/null 2>&1 || { echo 'tewi needs uv: https://docs.astral.sh/uv/'; false; }; } && uv tool install tewi-torrent"
+method = "uv"
+os = ["linux", "macos"]
+verified = true
+
 [source]
 lists = ["terminaltrove"]
