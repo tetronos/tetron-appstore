@@ -1,10 +1,13 @@
 # Changelog
 
-All notable changes to tetron-appstore. The version follows the tetron core minor (0.16.x).
+All notable changes to tetron-appstore. The version follows the tetron core minor (0.17.x).
 
 ## [Unreleased]
 
+## [0.17.0] — 2027-01-01
+
 ### Changed
+- The version follows tetron core 0.17. The app list of 0.17 is separate from the one of 0.16, which stays as it is.
 - The tetron-wm-tools collection includes the tetron suite's terminal apps tetron-tui, tetron-bmctui, tetron-amttui, tetron-netboot and tetron-stt, and the casting tools casttui and catt, which were in recommended.
 - dfdu, which shows what fills the disk and what is safe to remove, is in essentials (it was in extras).
 - ai-mode is in extras (it was in recommended): Google's AI is easy to use in tetron-ladybird now.
