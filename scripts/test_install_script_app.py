@@ -45,8 +45,8 @@ class InstallScriptApp(unittest.TestCase):
         (api / "latest").write_text(json.dumps({"assets": [
             {"name": asset.name, "digest": f"sha256:{sha}", "browser_download_url": f"file://{asset}"}]}, indent=1))
 
-    def run_script(self, *args):
-        env = dict(os.environ, HOME=str(self.home), TETRON_GH_API=f"file://{self.tmp}/api")
+    def run_script(self, *args, **extra):
+        env = dict(os.environ, HOME=str(self.home), TETRON_GH_API=f"file://{self.tmp}/api", **extra)
         return subprocess.run(["bash", str(SCRIPT), *args], env=env, capture_output=True, text=True)
 
     @unittest.skipUnless(platform.system() == "Linux" and platform.machine() in ("x86_64", "aarch64"), "Linux release path")
@@ -61,6 +61,24 @@ class InstallScriptApp(unittest.TestCase):
         self.serve(kind="tar.xz")
         r = self.run_script("release", "demo", "o/r", "demo-*-linux.tar.xz", "demo-*-linux.tar.xz")
         self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertTrue(os.access(self.home / ".local/bin/demo", os.X_OK))
+
+    @unittest.skipUnless(platform.system() == "Linux" and platform.machine() in ("x86_64", "aarch64"), "Linux release path")
+    def test_release_tar_xz_brings_xz_when_missing(self):
+        self.serve(kind="tar.xz")
+        bindir = self.tmp / "bin"
+        bindir.mkdir()
+        for c in ("bash", "sh", "uname", "id", "curl", "sed", "tr", "awk", "mktemp", "sha256sum", "cut", "mkdir",
+                  "tar", "find", "head", "install", "rm", "ln", "env"):
+            (bindir / c).symlink_to(shutil.which(c))
+        (bindir / "sudo").write_text('#!/bin/sh\nexec "$@"\n')
+        (bindir / "apt-get").write_text(f'#!/bin/sh\necho "$*" >> {self.tmp}/apt\n'
+                                        f'[ "$1" = install ] && ln -s {shutil.which("xz")} {bindir}/xz\nexit 0\n')
+        for c in ("sudo", "apt-get"):
+            (bindir / c).chmod(0o755)
+        r = self.run_script("release", "demo", "o/r", "demo-*-linux.tar.xz", "demo-*-linux.tar.xz", PATH=str(bindir))
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertIn("install -y xz-utils", (self.tmp / "apt").read_text())
         self.assertTrue(os.access(self.home / ".local/bin/demo", os.X_OK))
 
     @unittest.skipUnless(platform.system() == "Linux" and platform.machine() in ("x86_64", "aarch64"), "Linux release path")

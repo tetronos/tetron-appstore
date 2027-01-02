@@ -16,6 +16,7 @@ All notable changes to tetron-appstore. The version follows the tetron core mino
 ### Fixed
 - Apps installed with Go or cargo are found: they now go to `~/.local/bin`, as do npm ones where npm's own folder needs root. Before, they ended in `~/go/bin` or `~/.cargo/bin` and the Store said "not installed". Apps already there, and those of Homebrew, are found too. Your own shell finds them too: the Debian package sets the path for every login, and elsewhere the Store adds one line to your shell's file and says so (`TETRON_APPSTORE_NO_PATH=1` stops that).
 - lazycut installs on Debian and Ubuntu without Homebrew, together with ffmpeg and chafa.
+- An app whose release is a `.tar.xz`, such as dfdu, installs on a system without xz: the Store installs xz first.
 - erdtree counts as installed: its command is `erd`.
 - tewi installs with uv; before, the Store had no way to install it.
 
