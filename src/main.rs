@@ -199,6 +199,8 @@ impl App {
 }
 
 fn main() -> std::io::Result<()> {
+    // Before any thread: apps count as installed and start from where they are (ASSTO-004).
+    tetron_catalog::add_user_bin_to_path();
     let args: Vec<String> = std::env::args().skip(1).collect();
     if args.first().is_some_and(|a| cli::is_command(a)) {
         std::process::exit(cli::run(&args));

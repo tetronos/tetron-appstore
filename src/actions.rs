@@ -93,7 +93,8 @@ pub fn activate(t: &mut impl Suspend, app: &CatalogApp) -> String {
         }
         (true, false) if app.cli => {
             let script = format!("{} --help; printf '\\nPress Enter to return to the Store '; read _", sh_quote(&app.bin));
-            run_here(t, "sh", &["-lc".into(), script])
+            // Not a login shell: that resets the PATH main set.
+            run_here(t, "sh", &["-c".into(), script])
         }
         (true, false) if app.needs_root => run_here(t, "sh", &["-c".into(), tetron_catalog::root_script(&app.name, &app.bin, &[])]),
         (true, false) => run_here(t, &app.bin, &[]),

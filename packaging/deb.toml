@@ -28,3 +28,11 @@ mode = "0755"
 src = "../README.md"
 dst = "usr/share/doc/tetron-appstore/README.md"
 mode = "0644"
+
+# Apps in ~/.local/bin and the folders of Go, cargo and Homebrew are on the
+# PATH of login shells (ASSTO-004). The name sorts before tetronos-session.sh,
+# which starts tetron-wm from the same folder on the TetronOS console.
+[[files]]
+src = "tetron-apps-path.sh"
+dst = "etc/profile.d/tetron-apps-path.sh"
+mode = "0644"

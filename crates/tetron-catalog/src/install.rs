@@ -16,6 +16,17 @@ fn pkg_name(n: &str) -> Option<&str> {
 /// `sudo` unless already root, as `$S` for the package manager branches.
 const SUDO_VAR: &str = "S=sudo; [ \"$(id -u)\" -eq 0 ] && S=; ";
 
+/// Where the recipes install (ASSTO-004): `~/.local/bin`, also for Go and
+/// cargo, whose own folders are on few PATHs. A folder the user chose stays.
+/// The folders are searched here too: a login shell resets PATH.
+const DEST: &str = "export GOBIN=\"${GOBIN:-$HOME/.local/bin}\" CARGO_INSTALL_ROOT=\"${CARGO_INSTALL_ROOT:-$HOME/.local}\" \
+PATH=\"$PATH:$HOME/.local/bin:${CARGO_HOME:-$HOME/.cargo}/bin\"; ";
+
+/// npm the same, only where its own folder needs root (Debian's /usr/local):
+/// one that is writable (nvm, Homebrew) keeps working as the user set it up.
+const NPM_DEST: &str = "_p=\"$(npm prefix -g 2>/dev/null)\"; \
+if [ -e \"$_p/lib\" ]; then [ -w \"$_p/lib\" ]; else [ -w \"$_p\" ]; fi || export npm_config_prefix=\"$HOME/.local\"; ";
+
 /// The host package manager branches for `p` (WMCAT-005), host order: Homebrew
 /// on macOS, then apt, dnf, pacman. Each is `(condition, command)`; a condition
 /// holds when that manager exists and has the package, so a name missing on
@@ -72,9 +83,10 @@ fn release_branch(app: &CatalogApp) -> Option<(String, String)> {
 /// It always ends by naming the homepage so the user can finish by hand.
 pub fn install_command(app: &CatalogApp) -> String {
     let done = format!(
-        "echo; echo '────────'; echo 'Done. If it succeeded, {name} is now in your launcher.'; {prebuilt}\
+        "echo; echo '────────'; echo 'Done. If it succeeded, {name} is now in your launcher.'; {path}{prebuilt}\
 echo 'Close this window (x) when finished.'; exec \"$SHELL\"",
         name = app.name,
+        path = path_lines(app),
         prebuilt = prebuilt_lines(app),
     );
     let recipe = app.recipe.as_ref().filter(|r| r.verified && !r.install.is_empty());
@@ -88,14 +100,15 @@ echo 'Close this window (x) when finished.'; exec \"$SHELL\"",
     };
     let upstream = upstream.map(|(method, cmd)| {
         let pre = crate::toolchain::preamble(&app.name, &method, &app.homepage);
-        format!("{pre}{cmd}")
+        let npm = if crate::toolchain::Toolchain::for_method(&method) == Some(crate::toolchain::Toolchain::Node) { NPM_DEST } else { "" };
+        format!("{pre}{npm}{cmd}")
     });
     let mut native = native_branches(&app.pkg);
     native.extend(release_branch(app));
     if upstream.is_none() && native.is_empty() {
         return fallback_command(app);
     }
-    let mut sh = format!("clear; {SUDO_VAR}echo 'Installing {name} …'; echo; ", name = app.name);
+    let mut sh = format!("clear; {SUDO_VAR}{DEST}echo 'Installing {name} …'; echo; ", name = app.name);
     if native.is_empty() {
         sh.push_str(&format!("{}; ", upstream.unwrap()));
     } else {
@@ -109,6 +122,14 @@ echo 'Close this window (x) when finished.'; exec \"$SHELL\"",
     }
     sh.push_str(&done);
     sh
+}
+
+/// [`crate::shellpath::setup`] when the app is now in `~/.local/bin`.
+fn path_lines(app: &CatalogApp) -> String {
+    match (pkg_name(&app.bin), crate::shellpath::setup(&app.bin)) {
+        (Some(b), s) if !s.is_empty() => format!("if [ -x \"$HOME/.local/bin/{b}\" ]; then {s}fi; "),
+        _ => String::new(),
+    }
 }
 
 /// Shell lines naming the releases page (WMCAT-006), or nothing.
@@ -137,7 +158,7 @@ fn fallback_command(app: &CatalogApp) -> String {
             .collect()
     };
     format!(
-        "clear; {SUDO_VAR}echo 'Installing {name} — trying the package manager, then cargo, go and brew…'; echo; \
+        "clear; {SUDO_VAR}{DEST}echo 'Installing {name} — trying the package manager, then cargo, go and brew…'; echo; \
 {native}cargo install {bin} \
 || go install {gopath}@latest \
 || ( {brew_env}; command -v brew >/dev/null 2>&1 && brew install {bin} ) \
@@ -187,6 +208,50 @@ mod tests {
         assert!(c.contains("$S apt-get install -y demo-tui") && c[up..].contains("cargo install demo"), "{c}");
         assert!(c.contains("S=sudo; [ \"$(id -u)\" -eq 0 ] && S=;"), "root needs no sudo: {c}");
         assert!(!c[up..].contains("brew install"), "Linux reaches no brew when upstream exists: {c}");
+    }
+
+    /// ASSTO-004: run for real with stand-in tools, a Go, a cargo and an npm
+    /// recipe install into ~/.local/bin; a folder the user chose stays, and so
+    /// does an npm folder that is writable.
+    #[cfg(unix)]
+    #[test]
+    fn recipes_install_into_the_users_bin() {
+        use std::os::unix::fs::PermissionsExt;
+        let root = std::env::temp_dir().join(format!("tetron-catalog-dest-{}", std::process::id()));
+        let (bin, own, sys) = (root.join("bin"), root.join("own"), root.join("sys"));
+        for d in [&bin, &own.join("lib"), &sys.join("lib")] {
+            std::fs::create_dir_all(d).unwrap();
+        }
+        std::fs::set_permissions(sys.join("lib"), std::fs::Permissions::from_mode(0o555)).unwrap();
+        for (t, body) in [
+            ("go", "echo GOT $GOBIN"),
+            ("cargo", "echo GOT $CARGO_INSTALL_ROOT"),
+            ("npm", "[ \"$1\" = prefix ] && echo $NPM_OWN || echo GOT ${npm_config_prefix:-own}"),
+            ("clear", ":"),
+        ] {
+            let f = bin.join(t);
+            std::fs::write(&f, format!("#!/bin/sh\n{body}\n")).unwrap();
+            std::fs::set_permissions(&f, std::fs::Permissions::from_mode(0o755)).unwrap();
+        }
+        let got = |method: &str, env: &[(&str, &str)]| {
+            let c = install_command(&app(&format!(r#","recipe":{{"install":"{method} install demo","method":"{method}","verified":true}}"#)));
+            parses(&c);
+            let o = std::process::Command::new("sh").args(["-c", &c]).env_clear()
+                .env("PATH", format!("{}:/usr/bin:/bin", bin.display())).env("HOME", "/h").env("SHELL", "true")
+                .envs(env.iter().copied()).output().unwrap();
+            let o = String::from_utf8_lossy(&o.stdout).into_owned();
+            o.lines().find_map(|l| l.strip_prefix("GOT ")).unwrap_or_else(|| panic!("{o}")).to_string()
+        };
+        assert_eq!(got("go", &[]), "/h/.local/bin");
+        assert_eq!(got("go", &[("GOBIN", "/mine")]), "/mine");
+        assert_eq!(got("cargo", &[]), "/h/.local");
+        assert_eq!(got("npm", &[("NPM_OWN", own.to_str().unwrap())]), "own");
+        // Root can write anywhere, so there the folder stays as well.
+        if !std::process::Command::new("test").arg("-w").arg(sys.join("lib")).status().unwrap().success() {
+            assert_eq!(got("npm", &[("NPM_OWN", sys.to_str().unwrap())]), "/h/.local");
+        }
+        std::fs::set_permissions(sys.join("lib"), std::fs::Permissions::from_mode(0o755)).unwrap();
+        std::fs::remove_dir_all(&root).unwrap();
     }
 
     /// ASSTO-001: an app with a release installs from it on Linux after the
