@@ -1,0 +1,24 @@
+id = "tetron-camera"
+name = "tetron-camera"
+bin = "tetron-camera"
+category = "TetronOS"
+description = "Webcam in the terminal: preview, photos and video with sound, by mouse or keys"
+homepage = "https://github.com/tetronos/tetron-camera"
+
+[notes]
+how = "apt from the tetronos repository; elsewhere the release binary, plus ffmpeg"
+
+[install.pkg]
+apt = "tetron-camera"
+dnf = ""
+pacman = ""
+brew = ""
+
+[install.recipe]
+install = "if command -v apt-get >/dev/null 2>&1; then $S curl -fsSLo /usr/share/keyrings/tetronos-archive-keyring.gpg https://tetronos.github.io/apt/tetronos-archive-keyring.gpg && $S curl -fsSLo /etc/apt/sources.list.d/tetronos.sources https://tetronos.github.io/apt/tetronos.sources && $S apt-get update && $S apt-get install -y tetron-camera; else { command -v curl >/dev/null 2>&1 && command -v ffmpeg >/dev/null 2>&1 || { echo 'tetron-camera needs curl and ffmpeg; install them with your package manager and try again'; false; }; } && { f=tetron-camera-linux-$(uname -m); u=https://github.com/tetronos/tetron-camera/releases/latest/download; d=$(mktemp -d) && cd \"$d\" && curl -fsSLO $u/$f && curl -fsSLO $u/$f.sha256 && sha256sum -c $f.sha256 && mkdir -p ~/.local/bin && install -m 755 $f ~/.local/bin/tetron-camera && cd / && rm -rf \"$d\"; }; fi"
+method = "binary"
+os = ["linux"]
+verified = true
+
+[source]
+lists = ["tetron"]

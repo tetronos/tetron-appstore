@@ -29,6 +29,7 @@ apps = [
   "tetron-bmctui",
   "tetron-amttui",
   "tetron-netboot",
+  "tetron-camera",
   "tetron-stt",
   "catt",
   "casttui",

@@ -28,6 +28,7 @@ desktop:apps:tetron-tui:tetron-tui:::
 desktop:apps:tetron-bmctui:tetron-bmctui:::
 desktop:apps:tetron-amttui:tetron-amttui:::
 desktop:apps:tetron-netboot:tetron-netboot:::
+desktop:apps:tetron-camera:tetron-camera:::
 desktop:apps:tetron-stt:tetron-stt:::
 desktop:apps:fbi:fbi:fbida:fbida:
 desktop:services:wpctl:wireplumber:wireplumber:wireplumber:
