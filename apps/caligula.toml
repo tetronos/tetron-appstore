@@ -2,8 +2,13 @@ id = "caligula"
 name = "Caligula"
 bin = "caligula"
 category = "Miscellaneous"
-description = "A user-friendly, lightweight TUI for imaging disks."
+description = "Writes an ISO or disk image to a USB stick and checks the copy afterwards."
 homepage = "https://github.com/ifd3f/caligula"
+
+[install.release]
+repo = "ifd3f/caligula"
+amd64 = "caligula-x86_64-linux"
+arm64 = "caligula-aarch64-linux"
 
 [install.recipe]
 install = "brew tap philocalyst/tap && brew install caligula"

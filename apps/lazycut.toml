@@ -5,9 +5,13 @@ category = "Multimedia"
 description = "A simple terminal UI for video trimming."
 homepage = "https://github.com/ozemin/lazycut"
 
+[notes]
+how = "go install; needs ffmpeg and chafa, which apt installs first on Debian and Ubuntu"
+
 [install.recipe]
-install = "brew install lazycut"
-method = "brew"
+install = "{ command -v ffmpeg >/dev/null 2>&1 && command -v chafa >/dev/null 2>&1 || { command -v apt-get >/dev/null 2>&1 && $S apt-get install -y ffmpeg chafa; } || { echo 'lazycut needs ffmpeg and chafa; install them with your package manager and try again'; false; }; } && GOBIN=\"$HOME/.local/bin\" go install github.com/ozemin/lazycut@latest"
+method = "go"
+os = ["macos", "linux"]
 verified = true
 
 [source]

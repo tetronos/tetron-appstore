@@ -1,0 +1,24 @@
+id = "syncthingtui"
+name = "syncthingtui"
+bin = "syncthingtui"
+category = "Miscellaneous"
+description = "Syncthing in the terminal: folders, devices, alerts and settings, with nearly everything the web page has."
+homepage = "https://github.com/evidlo/syncthingtui"
+license = "GPL-3.0"
+
+[notes]
+tip = "Needs a running Syncthing (package syncthing); it finds the address and key in Syncthing's own config.xml."
+
+[install.release]
+repo = "evidlo/syncthingtui"
+amd64 = "syncthingtui"
+arm64 = ""
+
+[install.recipe]
+install = "GOBIN=\"$HOME/.local/bin\" go install github.com/evidlo/syncthingtui/cmd/syncthingtui@latest"
+method = "go"
+os = ["linux", "macos"]
+verified = true
+
+[source]
+lists = ["tetron"]

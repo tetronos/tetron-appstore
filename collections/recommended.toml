@@ -3,6 +3,8 @@ description = "More good terminal apps for daily work"
 advises = ["essentials", "tetron-wm-tools"]
 apps = [
   "termshark",
+  "tui-firewall",
+  "caligula",
   "powertop",
   "aerc",
   "newsboat",
@@ -35,7 +37,6 @@ apps = [
   "github-cli",
   "python3-venv",
   "opencode",
-  "ai-mode",
   "btop",
   "duf",
   "unar",

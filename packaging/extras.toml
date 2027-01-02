@@ -55,6 +55,7 @@ recommends = [
   "qemu-system-x86",
   "qemu-utils",
   "ovmf",
+  "tetron-aimode",
   "btfs",
   "kmon",
   "onionshare-cli",

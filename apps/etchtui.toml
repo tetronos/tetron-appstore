@@ -1,0 +1,19 @@
+id = "etchtui"
+name = "EtchTUI"
+bin = "etchtui"
+category = "Miscellaneous"
+description = "Writes an ISO file to a USB stick: pick the file, pick the stick, type its name to confirm."
+homepage = "https://github.com/euswl/EtchTUI"
+
+[notes]
+tip = "Erases the whole stick. It does not check the copy afterwards; Caligula does."
+how = "cargo install from github.com/euswl/EtchTUI"
+
+[install.recipe]
+install = "cargo install --git https://github.com/euswl/EtchTUI --root \"$HOME/.local\""
+method = "cargo"
+os = ["linux"]
+verified = true
+
+[source]
+lists = ["tetron"]
